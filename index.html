@@ -64,6 +64,10 @@ header .go{font-weight:700;font-size:.95rem;text-decoration:none;min-height:44px
 
 .paper{background:var(--paper);color:#17130f;border-radius:36px 36px 0 0;position:relative}
 .truth{padding:110px 0 120px}
+.photo{margin:72px 0 0}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.photo figcaption{margin-top:12px;font-size:.82rem;color:#7a7269}
+@media(min-width:800px){.photo img{aspect-ratio:2/1;object-position:50% 25%}.who .photo img{aspect-ratio:21/9;object-position:50% 30%}}
 .truth p.big{font-size:clamp(1.9rem,4.8vw,3.5rem);line-height:1.18;letter-spacing:-.032em;font-weight:700;max-width:19em}
 .truth .big span{transition:opacity .25s}
 .js .truth .big span{opacity:.16}
@@ -233,6 +237,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
       <p>Crear una página parecía cosa de programadores. Hoy la inteligencia artificial ayuda a armar la estructura y los textos a partir de una <strong>buena descripción del negocio</strong>.</p>
       <p>Lo que hace la diferencia es saber <strong>pedirle bien, revisar lo que entrega y presentarlo</strong> a quien lo necesita. Eso es lo que practicas aquí.</p>
     </div>
+    <figure class="photo"><img src="duena.jpg" width="1080" height="710" loading="lazy" alt="Dueña de una panadería mirando su celular detrás del mostrador"><figcaption>Imagen ilustrativa creada con IA.</figcaption></figure>
   </div>
 </section>
 
@@ -322,6 +327,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
         <li>Tienes menos de 18 años.</li>
       </ul></div>
     </div>
+    <figure class="photo"><img src="aprendiz.jpg" width="1006" height="668" loading="lazy" alt="Joven practicando en su computadora en la mesa de la cocina"><figcaption>Imagen ilustrativa creada con IA. No es un alumno ni un testimonio.</figcaption></figure>
   </div>
 </section>
 
@@ -364,7 +370,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
     <details><summary>¿Hay que pagar otras herramientas?</summary><p>Muchas herramientas de IA tienen planes gratuitos con límites, que pueden cambiar. Un dominio propio o un plan de pago son gastos aparte y opcionales para aprender.</p></details>
     <details><summary>¿Voy a ganar dinero con esto?</summary><p>No lo podemos garantizar. Aprendes a crear y a presentar un servicio. Que alguien lo contrate depende de tu práctica, tu zona, tu precio y cada negocio.</p></details>
     <details><summary>¿Cómo recibo el acceso?</summary><p>Después de que se confirma el pago, Hotmart envía el acceso al correo que usaste en la compra. Revisa también la carpeta de spam.</p></details>
-    <details><summary>¿Cómo pido el reembolso?</summary><p>Dentro de los 7 días desde la compra, desde tu cuenta de Hotmart o escribiendo a (correo de soporte por confirmar).</p></details>
+    <details><summary>¿Cómo pido el reembolso?</summary><p>Dentro de los 7 días desde la compra, desde tu cuenta de Hotmart o con el contacto de soporte que aparece en el correo de tu compra.</p></details>
   </div>
 </section>
 
@@ -380,7 +386,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
 
 <footer>
   <div class="w">
-    <p>Contacto: (correo de soporte por confirmar)</p>
+    <p>Soporte: usa el contacto de soporte que aparece en el correo de tu compra.</p>
     <div class="links">
       <button type="button" data-open="d-reem">Reembolso</button>
       <button type="button" data-open="d-priv">Privacidad</button>
@@ -393,8 +399,8 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
 
 <div class="bar" id="bar"><div><b>US$12</b><span>7 días de garantía</span></div><a class="btn" data-checkout href="#oferta">Quiero entrar</a></div>
 
-<dialog id="d-reem" aria-label="Política de reembolso"><h3>Reembolso</h3><p>Tienes 7 días desde la compra para pedir la devolución total, sin explicar el motivo.</p><p>Pídelo desde tu cuenta de Hotmart o escribe a (correo de soporte por confirmar) con el correo que usaste al comprar.</p><p>El plazo en que el dinero aparece depende del medio de pago.</p><form method="dialog"><button>Cerrar</button></form></dialog>
-<dialog id="d-priv" aria-label="Política de privacidad"><h3>Privacidad</h3><p>Los datos de compra los recoge y procesa Hotmart según su propia política. Recibimos lo necesario para darte acceso y soporte.</p><p>Si aceptas las cookies, usamos el píxel de Meta para medir los anuncios. Puedes rechazarlo y comprar igual.</p><p>Para consultar, corregir o borrar tus datos, escribe a (correo de soporte por confirmar).</p><form method="dialog"><button>Cerrar</button></form></dialog>
+<dialog id="d-reem" aria-label="Política de reembolso"><h3>Reembolso</h3><p>Tienes 7 días desde la compra para pedir la devolución total, sin explicar el motivo.</p><p>Pídelo desde tu cuenta de Hotmart o con el contacto de soporte que aparece en el correo de tu compra.</p><p>El plazo en que el dinero aparece depende del medio de pago.</p><form method="dialog"><button>Cerrar</button></form></dialog>
+<dialog id="d-priv" aria-label="Política de privacidad"><h3>Privacidad</h3><p>Los datos de compra los recoge y procesa Hotmart según su propia política. Recibimos lo necesario para darte acceso y soporte.</p><p>Si aceptas las cookies, usamos el píxel de Meta para medir los anuncios. Puedes rechazarlo y comprar igual.</p><p>Para consultar, corregir o borrar tus datos, usa el contacto de soporte que aparece en el correo de tu compra.</p><form method="dialog"><button>Cerrar</button></form></dialog>
 <dialog id="d-term" aria-label="Términos de uso"><h3>Términos</h3><p>El acceso es personal. No se permite revender ni compartir el material.</p><p>El contenido es educativo y no promete ingresos, clientes ni resultados.</p><p>Las herramientas de terceros tienen sus propias condiciones y precios.</p><p>Debes tener 18 años o más para comprar.</p><form method="dialog"><button>Cerrar</button></form></dialog>
 
 <div class="toast" id="toast" role="status" hidden>Vista previa: el pago todavía no está conectado.</div>
