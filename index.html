@@ -37,10 +37,10 @@ p{text-wrap:pretty}
 .btn:active{transform:scale(.97)}
 .fine{font-size:.875rem;color:var(--mut)}
 
-header{position:absolute;inset:0 0 auto;z-index:5}
-header .w{display:flex;align-items:center;justify-content:space-between;height:78px}
+header{position:fixed;inset:0 0 auto;z-index:30;background:rgba(10,10,10,.78);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.07)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:1.12rem;min-height:44px}
-.brand img{width:28px;height:auto}
+.brand img{width:30px;height:30px;object-fit:contain;border-radius:7px}
 .brand i{font-style:normal;color:var(--or)}
 .brand span{white-space:nowrap}header .go{white-space:nowrap}
 @media(max-width:480px){.brand{gap:8px;font-size:.9rem}.brand img{width:24px}header .go{font-size:.85rem}}
@@ -83,7 +83,7 @@ header .go{font-weight:700;font-size:.95rem;text-decoration:none;min-height:44px
 .demo header,.head{position:static}
 .demo .head p{color:var(--mut);margin-top:18px;max-width:46ch}
 .stage{display:grid;grid-template-columns:minmax(0,1fr);margin-top:40px}
-.pin{position:sticky;top:0;z-index:2;background:var(--ink);padding:14px 0 10px;box-shadow:0 22px 22px -6px var(--ink)}
+.pin{position:sticky;top:64px;z-index:2;background:var(--ink);padding:14px 0 10px;box-shadow:0 22px 22px -6px var(--ink)}
 .phone{width:min(300px,76vw,calc(56svh*.517));aspect-ratio:300/580;margin-inline:auto;container-type:inline-size;border-radius:12%/6.4%;background:#201c19;padding:3%;box-shadow:0 0 0 1px var(--line),0 40px 70px -30px #000}
 .screen{height:100%;border-radius:10%/5%;overflow:hidden;background:#fbf7f2;color:#2a1f1a;position:relative;font-size:4.8cqw;line-height:1.4}
 .scene{position:absolute;inset:0;padding:9% 7%;display:flex;flex-direction:column;gap:.8em;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .5s var(--ease)}
@@ -182,6 +182,13 @@ footer button,footer a{background:none;border:0;color:#fff;font:600 .9rem J,sans
 
 .bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 22px;border-radius:99px;background:rgba(22,18,15,.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -10px #000;transform:translateY(160%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
 .bar.show{transform:none;visibility:visible}
+footer{padding-bottom:104px}
+.site .mono{display:inline-flex;align-items:center;gap:.5em}.site .mono i{width:1.5em;height:1.5em;border-radius:.45em;background:#5a2a17;color:#ffe9d2;font:italic 400 .95em/1.5em Georgia,serif;text-align:center}
+.rev{position:absolute;left:5%;right:5%;bottom:4%;background:#15110f;color:#fff;border-radius:1.1em;padding:1em 1.1em 1.05em;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.rev h4{font-size:.8em;letter-spacing:.08em;text-transform:uppercase;color:#f0b98a;margin-bottom:.7em;font-weight:800}
+.rev li{list-style:none;display:flex;gap:.65em;align-items:center;padding:.22em 0;font-size:.94em;line-height:1.25}
+.s2 .art{margin-bottom:0}
+.rev li:before{content:"✓";flex:none;width:1.35em;height:1.35em;border-radius:50%;background:var(--or);color:#140800;font-weight:800;font-size:.85em;display:grid;place-items:center}
 .bar b{display:block;font-size:1.15rem;line-height:1.1}
 .bar span{font-size:.76rem;color:var(--mut)}
 .bar .btn{min-height:50px;padding:12px 22px;font-size:.98rem;box-shadow:none}
@@ -279,16 +286,15 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
             <div class="bub ai">Listo. Armo la portada, los productos y el botón de pedidos.</div>
           </div>
           <div class="scene site s1">
-            <div class="top"><span>La Espiga</span><span>☰</span></div>
+            <div class="top"><span class="mono"><i>E</i>La Espiga</span><span>☰</span></div>
             <div class="art">Pan<br>del día.<small>Recién salido del horno, desde las 6 h.</small></div>
             <div class="tx"><div class="li"><span>Pan y bollería</span><span>6–20 h</span></div><div class="li"><span>Tortas</span><span>Por encargo</span></div></div>
             <div class="wa">Pedir por WhatsApp</div>
           </div>
           <div class="scene site s2">
-            <div class="top"><span>La Espiga</span><span>☰</span></div>
+            <div class="top"><span class="mono"><i>E</i>La Espiga</span><span>☰</span></div>
             <div class="art">Pan<br>del día.<small>Recién salido del horno, desde las 6 h.</small></div>
-            
-            <ul class="chk"><li>Horario confirmado</li><li>Número de WhatsApp probado</li><li>Textos sin errores</li><li>Fotos reales del local</li></ul>
+            <div class="rev"><h4>Antes de publicar</h4><ul><li>Horario confirmado</li><li>Número de WhatsApp probado</li><li>Textos sin errores</li><li>Fotos reales del local</li></ul></div>
           </div>
         </div>
       </div></div>
@@ -487,7 +493,7 @@ function frame(){
   var mark=h*(innerWidth<860?.84:.55),cur=0;steps.forEach(function(s,i){if(s.getBoundingClientRect().top<mark)cur=i});
   steps.forEach(function(s,i){s.classList.toggle("on",i===cur)});screen.dataset.s=cur;
   var o=off.getBoundingClientRect(),m=demo.getBoundingClientRect();if(o.top<h*.8&&o.bottom>0)once("OfferView");
-  bar.classList.toggle("show",hero.getBoundingClientRect().bottom<h*.35&&!(o.top<h*.6&&o.bottom>h*.4)&&!(m.top<h*.7&&m.bottom>h*.5)&&foot.getBoundingClientRect().top>h);
+  bar.classList.add("show");
 }
 function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
 addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);frame();
