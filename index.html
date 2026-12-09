@@ -26,6 +26,7 @@ a{color:inherit}
 .w{width:min(1120px,100% - 40px);margin-inline:auto}
 h1,h2,h3{line-height:1.04;letter-spacing:-.035em;font-weight:800;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(2.55rem,7.4vw,5.1rem)}
+@media(min-width:900px){h1{font-size:clamp(3rem,5.2vw,4.5rem)}.kicker{margin-bottom:12px}.hero .lead{margin-top:0}.hero .cta{margin-top:22px}.chips{margin-top:18px}}
 h2{font-size:clamp(2.1rem,5.4vw,3.8rem)}
 h3{font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.025em}
 p{text-wrap:pretty}
@@ -198,6 +199,23 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
 .consent button:first-child{background:#17130f;color:#fff}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .truth .big span,.js .step{opacity:1}}
+
+.kicker{font-weight:700;color:var(--or);font-size:1rem;line-height:1.35;margin-bottom:16px;max-width:36ch;letter-spacing:-.01em}
+.chips,.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips{margin-top:22px}
+.chips li{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:.88rem;font-weight:600;color:#e9e3dc;background:rgba(255,255,255,.04)}
+.trust li{font-size:.84rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.trust li:before{content:"✓";color:var(--or);font-weight:800}
+.cta.mid{margin-top:52px;align-items:flex-start}
+.cta.mid .fine{color:#645d55}
+.offer li span{display:block}
+.offer li b{font-weight:700;display:block}
+.offer li small{display:block;color:var(--mut);font-size:.9rem;margin-top:2px;line-height:1.4}
+.pay3w{max-width:560px;margin:64px auto 0;text-align:left}
+.pay3w h3{font-size:1.2rem;margin-bottom:18px;text-align:center}
+.pay3{list-style:none;display:grid;gap:14px;counter-reset:p}
+.pay3 li{counter-increment:p;display:flex;gap:16px;align-items:flex-start;color:#d9d3cc;font-size:1rem}
+.pay3 li:before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--or);color:#140800;font-weight:800;display:grid;place-items:center;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -206,7 +224,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
 <header>
   <div class="w">
     <a class="brand" href="#main"><img src="mark.png" alt="" width="28" height="28"><span>Máquina de Clientes con <i>IA</i></span></a>
-    <a class="go" href="#oferta">Ver la oferta</a>
+    <a class="go" href="#oferta">Entrar · US$12</a>
   </div>
 </header>
 
@@ -214,13 +232,15 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
 <section class="hero">
   <div class="w">
     <div class="h-t">
+      <p class="kicker" id="kicker">Un curso de entrada para aprender haciendo, sin programar.</p>
       <h1><span><b>5 servicios con IA.</b></span><span><b>Los negocios de tu ciudad</b></span><span><b class="or">los necesitan hoy.</b></span></h1>
     </div>
     <div class="h-a">
-      <p class="lead">Páginas web, videos, ganchos y propuestas, hechos con inteligencia artificial y sin programar. Aprende a hacerlos y a llevarlos a la puerta de un negocio. No es para mirar: es para practicar.</p>
+      <p class="lead">Páginas web, videos, ganchos y propuestas con IA. Sin programar. Aprendes haciendo y sales con algo que mostrar.</p>
+      <ul class="chips" aria-label="Los 5 servicios"><li>Páginas web</li><li>Videos sin cara</li><li>Ganchos</li><li>IA desde cero</li><li>Presentar el servicio</li></ul>
       <div class="cta">
         <a class="btn" data-checkout href="#oferta">Quiero los 5 servicios por US$12 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="fine">Pago único · 7 días de garantía · Compra procesada por Hotmart</p>
+        <ul class="trust" aria-label="Condiciones"><li>Pago único</li><li>7 días de garantía</li><li>Pago por Hotmart</li><li>Sin mensualidades</li></ul>
       </div>
     </div>
     <div class="h-v">
@@ -292,6 +312,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
       <li class="mod"><span class="num" aria-hidden="true">4</span><h3>IA desde cero</h3><div><p>Quien sabe pedirle a la IA ahorra horas. Aprendes a dar contexto, pedir bien y corregir lo que sale mal.</p><p class="get">Al terminar: instrucciones que puedes reutilizar.</p></div></li>
       <li class="mod"><span class="num" aria-hidden="true">5</span><h3>Del servicio al cliente</h3><div><p>Saber hacerlo no alcanza: hay que presentarlo. Eliges a quién escribir, muestras un ejemplo y explicas tu propuesta sin presionar.</p><p class="get">Al terminar: tu mensaje de presentación y tu propuesta.</p></div></li>
     </ol>
+    <div class="cta mid"><a class="btn" data-checkout href="#oferta">Quiero los 5 servicios por US$12 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="fine">Son US$2,40 por servicio · Pago único · 7 días de garantía</p></div>
   </div>
 </section>
 
@@ -337,19 +358,26 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
   <div class="w">
     <h2 id="h-offer">5 servicios. Un solo pago. Sin mensualidades.</h2>
     <ul>
-      <li>Agente de sitios para partir de la descripción de un negocio</li>
-      <li>Servicio 1: páginas web con inteligencia artificial</li>
-      <li>Servicio 2: videos sin mostrar tu cara</li>
-      <li>Servicio 3: ganchos para tus videos</li>
-      <li>Servicio 4: IA desde cero</li>
-      <li>Servicio 5: del servicio al cliente</li>
-      <li>7 días de garantía</li>
+      <li><span><b>Agente de sitios</b><small>Parte de la descripción de un negocio y te guía paso a paso.</small></span></li>
+      <li><span><b>Servicio 1 · Páginas web con IA</b><small>Al terminar: tu primera página de muestra.</small></span></li>
+      <li><span><b>Servicio 2 · Videos sin mostrar tu cara</b><small>Al terminar: un video corto armado por ti.</small></span></li>
+      <li><span><b>Servicio 3 · Ganchos para tus videos</b><small>Al terminar: varias aperturas listas para probar.</small></span></li>
+      <li><span><b>Servicio 4 · IA desde cero</b><small>Al terminar: instrucciones que puedes reutilizar.</small></span></li>
+      <li><span><b>Servicio 5 · Del servicio al cliente</b><small>Al terminar: tu mensaje de presentación y tu propuesta.</small></span></li>
+      <li><span><b>7 días de garantía</b><small>Si no te sirve, pides el reembolso.</small></span></li>
     </ul>
     <p class="price"><sup>US$</sup>12</p>
-    <p class="fine">Precio de lanzamiento · Pago único · Entras hoy y empiezas hoy</p>
+    <p class="fine">Son US$2,40 por servicio · Pago único · Sin mensualidades</p>
     <div class="cta">
       <a class="btn" data-checkout href="#oferta">Quiero entrar ahora <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="fine">Pago seguro en Hotmart. Allí ves los medios de pago disponibles y el total final.</p>
+    </div>
+    <div class="pay3w"><h3>Qué pasa después de pagar</h3>
+    <ol class="pay3">
+      <li><span>Pagas en Hotmart, con los medios de pago que te muestre para tu país.</span></li>
+      <li><span>Hotmart te envía el acceso al correo de tu compra (revisa también spam).</span></li>
+      <li><span>Entras y haces tu primera página de muestra con el agente de sitios.</span></li>
+    </ol>
     </div>
   </div>
 </section>
@@ -359,7 +387,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
     <p class="seal" aria-hidden="true">7<small>días de garantía</small></p>
     <div>
       <h2 id="h-guar">Si no te sirve, te devolvemos todo.</h2>
-      <p>Tienes 7 días para entrar, mirar todo por dentro y decidir. Si no es para ti, pides el reembolso en Hotmart o escribiendo a nuestro correo y recibes lo que pagaste, según las reglas de la plataforma. El riesgo es nuestro.</p>
+      <p>Tienes 7 días para entrar, mirar todo por dentro y decidir. Si no es para ti, pides el reembolso desde tu cuenta de Hotmart o escribiendo a marlondarjr@gmail.com. No tienes que explicar el motivo. Recibes lo que pagaste, según las reglas de la plataforma. El riesgo es nuestro.</p>
     </div>
   </div>
 </section>
@@ -369,6 +397,9 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
     <h2 id="h-faq">Preguntas frecuentes</h2>
     <details><summary>¿Por qué cuesta tan poco?</summary><p>Porque es un curso de entrada, pensado para que empieces sin arriesgar mucho. Con los 7 días de garantía, probarlo casi no te cuesta.</p></details>
     <details><summary>¿Qué voy a poder ofrecer al terminar?</summary><p>Cinco servicios que se combinan: una página de muestra, un video corto, aperturas para tus videos, instrucciones de IA que funcionan y un mensaje de presentación. Tú decides qué ofrecer, a quién y a qué precio.</p></details>
+    <details><summary>¿Esto es real? ¿Es seguro pagar?</summary><p>El pago lo procesa Hotmart, una plataforma de ventas digitales, y tienes 7 días para pedir el reembolso. No prometemos ingresos: es un curso para aprender y practicar.</p></details>
+    <details><summary>¿Funciona si no vivo en una ciudad grande?</summary><p>El método parte de describir un negocio, y hay negocios locales en cualquier ciudad. Los ejemplos son de negocios de barrio. Qué ofrecer, a quién y a qué precio lo decides tú.</p></details>
+    <details><summary>¿Puedo avanzar a mi ritmo?</summary><p>Sí. Las lecciones son cortas y las ves cuando puedas, desde tu cuenta.</p></details>
     <details><summary>¿Necesito saber programar?</summary><p>No. El curso parte de cero y usas la inteligencia artificial para armar la página. Sí necesitas leer con atención y revisar el resultado.</p></details>
     <details><summary>¿Qué necesito para practicar?</summary><p>Internet y, de preferencia, una computadora. Las lecciones se pueden mirar desde el celular, pero crear y revisar páginas es más cómodo en una pantalla grande.</p></details>
     <details><summary>¿Hay que pagar otras herramientas?</summary><p>Muchas herramientas de IA tienen planes gratuitos con límites, que pueden cambiar. Un dominio propio o un plan de pago son gastos aparte y opcionales para aprender.</p></details>
@@ -419,7 +450,9 @@ var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.cal
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
 /* píxel só depois do aceite */
-function pixel(){if(!PIXEL||window.fbq)return;var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version="2.0";n.queue=[];window._fbq=n;var s=d.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",PIXEL);n("track","PageView")}
+function pixel(){if(!PIXEL||window.fbq)return;var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version="2.0";n.queue=[];window._fbq=n;var s=d.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",PIXEL);n("track","PageView");n("track","ViewContent",{content_name:"Máquina de Clientes con IA",value:12,currency:"USD"})}
+function ev(n,d){if(window.fbq)fbq("trackCustom",n,d||{})}
+var sent={};function once(n){if(!sent[n]){sent[n]=1;ev(n)}}
 if(PIXEL){var c=store("consent");if(c==="si")pixel();else if(!c)$("#consent").hidden=false}
 $$("[data-consent]").forEach(function(b){b.onclick=function(){store("consent",b.dataset.consent);$("#consent").hidden=true;if(b.dataset.consent==="si")pixel()}});
 
@@ -431,9 +464,14 @@ $$("[data-checkout]").forEach(function(a){
   else a.addEventListener("click",function(){ if(a.closest("#oferta")){$("#toast").hidden=false;clearTimeout(t);t=setTimeout(function(){$("#toast").hidden=true},2600)} });
 });
 
+/* mensagem do anúncio = primeira frase da página */
+var G={resultado:"Esta página la hizo una IA, sin programar. Tú puedes aprender a hacerlas.",provoca:"Tu ciudad está llena de negocios sin página. ¿Por qué no tú?",pregunta:"¿Qué pasa cuando alguien busca un negocio en Google y no lo encuentra?"};
+var gq=new URLSearchParams(location.search).get("g");
+if(gq&&Object.prototype.hasOwnProperty.call(G,gq))$("#kicker").textContent=G[gq];
+
 /* vídeo */
 var v=$("#vsl"),p=$("#play");
-p.onclick=function(){p.hidden=true;v.controls=true;var r=v.play();if(r)r.catch(function(){p.hidden=false})};
+p.onclick=function(){once("VideoPlay");p.hidden=true;v.controls=true;var r=v.play();if(r)r.catch(function(){p.hidden=false})};
 v.onended=function(){p.hidden=false;v.controls=false};
 
 $$("[data-open]").forEach(function(b){b.onclick=function(){var m=d.getElementById(b.dataset.open);m.showModal();m.onclick=function(e){if(e.target===m)m.close()}}});
@@ -443,12 +481,12 @@ var big=$("#big");big.setAttribute("aria-label",big.textContent);
 big.innerHTML=big.textContent.split(" ").map(function(w){return '<span aria-hidden="true">'+w+"</span>"}).join(" ");
 var words=[].slice.call(big.children),steps=$$(".step"),screen=$("#screen"),bar=$("#bar"),hero=$(".hero"),off=$("#oferta"),foot=$("footer"),demo=$(".stage"),tick=false;
 function frame(){
-  tick=false;var h=innerHeight,r=big.getBoundingClientRect();
+  tick=false;if(scrollY+innerHeight>=d.documentElement.scrollHeight*.75)once("Scroll75");var h=innerHeight,r=big.getBoundingClientRect();
   var k=Math.max(0,Math.min(1,(h*.86-r.top)/(r.height+h*.34)));
   var n=Math.round(k*words.length);words.forEach(function(w,i){w.classList.toggle("on",i<n)});
   var mark=h*(innerWidth<860?.84:.55),cur=0;steps.forEach(function(s,i){if(s.getBoundingClientRect().top<mark)cur=i});
   steps.forEach(function(s,i){s.classList.toggle("on",i===cur)});screen.dataset.s=cur;
-  var o=off.getBoundingClientRect(),m=demo.getBoundingClientRect();
+  var o=off.getBoundingClientRect(),m=demo.getBoundingClientRect();if(o.top<h*.8&&o.bottom>0)once("OfferView");
   bar.classList.toggle("show",hero.getBoundingClientRect().bottom<h*.35&&!(o.top<h*.6&&o.bottom>h*.4)&&!(m.top<h*.7&&m.bottom>h*.5)&&foot.getBoundingClientRect().top>h);
 }
 function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
