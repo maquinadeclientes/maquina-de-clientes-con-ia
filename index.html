@@ -24,6 +24,7 @@
 <link rel="canonical" href="https://maquinadeclientes.github.io/maquina-de-clientes-con-ia/">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="poster.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
 @font-face{font-family:J;src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--ink:#0a0908;--ink2:#151210;--paper:#f4f1ec;--or:#ff6a00;--or2:#ff8a2b;--mut:#a9a29a;--mut2:#645d55;--line:rgba(255,255,255,.12);--ease:cubic-bezier(.22,1,.36,1)}
@@ -211,10 +212,26 @@ dialog h3{margin-bottom:16px}
 dialog p{margin-bottom:12px;font-size:.96rem;color:#4d463f}
 dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;border:0;background:#17130f;color:#fff;font:700 1rem J,sans-serif;cursor:pointer}
 .toast{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:40;background:#fff;color:#111;padding:14px 20px;border-radius:14px;width:max-content;max-width:calc(100% - 30px);font-weight:600;font-size:.92rem;box-shadow:0 16px 40px #0008}
-.consent{position:fixed;left:12px;right:12px;bottom:90px;z-index:30;max-width:440px;background:#fff;color:#17130f;border-radius:18px;padding:18px;font-size:.9rem}
-.consent div{display:flex;gap:10px;margin-top:12px}
-.consent button{flex:1;min-height:46px;border-radius:99px;border:1px solid #17130f;background:#fff;font:700 .92rem J,sans-serif;cursor:pointer}
+.consent{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:25;max-width:460px;display:flex;align-items:center;gap:12px;background:#fff;color:#17130f;border-radius:16px;padding:8px 8px 8px 14px;font-size:.78rem;line-height:1.25;box-shadow:0 14px 34px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.consent.in{opacity:1;transform:none}
+.consent[hidden]{display:none}
+.consent p{flex:1;min-width:0}
+.consent div{display:flex;gap:6px;flex:none}
+.consent button{min-height:44px;min-width:72px;padding:0 12px;border-radius:99px;border:1.5px solid #17130f;background:#fff;color:#17130f;font:700 .82rem J,sans-serif;cursor:pointer}
 .consent button:first-child{background:#17130f;color:#fff}
+@media(min-width:700px){.consent{left:auto;right:24px;bottom:104px}}
+.ex{padding:70px 0 80px;background:var(--ink)}
+.ex[hidden]{display:none}
+.ex h2{font-size:clamp(1.7rem,4.4vw,2.6rem);letter-spacing:-.03em}
+.ex .sub{color:var(--mut);margin-top:10px;max-width:34em}
+.ex-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 8px;margin:0 -20px;scrollbar-width:none}
+.ex-row::-webkit-scrollbar{display:none}
+.ex-card{flex:0 0 min(72%,300px);scroll-snap-align:center;display:block;text-decoration:none;color:inherit;border-radius:22px;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);padding:10px 10px 16px}
+.ex-card img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:14px;background:#000}
+.ex-card b{display:block;margin-top:12px;font-size:1.02rem}
+.ex-card span{display:block;color:var(--mut);font-size:.85rem;margin-top:2px}
+.ex-card u{display:inline-block;margin-top:8px;color:var(--or2);font-weight:700;font-size:.88rem}
+@media(min-width:860px){.ex-row{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:30px 0 0;margin:0}.ex-card{flex:none}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .truth .big span,.js .step{opacity:1}}
 
@@ -263,10 +280,18 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
     </div>
     <div class="h-v">
       <div class="player">
-        <video id="vsl" src="vsl.mp4" poster="poster.jpg" preload="none" playsinline aria-label="Video de presentación, con subtítulos"></video>
+        <video id="vsl" src="vsl.mp4" poster="poster.webp" preload="none" playsinline aria-label="Video de presentación, con subtítulos"></video>
         <button class="play" id="play" type="button"><span class="o"><svg width="30" height="30" viewBox="0 0 24 24" fill="#140800" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Mira en 80 segundos cómo funciona</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="ex" id="ejemplos" aria-labelledby="h-ex" hidden>
+  <div class="w">
+    <h2 id="h-ex">Ejemplos hechos con el método del curso</h2>
+    <p class="sub">Son demos que armamos para mostrar el proceso. No son clientes reales ni resultados garantizados.</p>
+    <div class="ex-row" id="ex-row"></div>
   </div>
 </section>
 
@@ -277,7 +302,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
       <p>Antes, resolver eso pedía un programador, un presupuesto y semanas de espera. Hoy la inteligencia artificial arma la base en minutos a partir de una <strong>buena descripción del negocio</strong>.</p>
       <p>Lo que falta es alguien que sepa <strong>pedirle bien, revisar lo que entrega y presentarlo</strong> al dueño. Ese puedes ser tú. Aquí practicas cinco servicios y aprendes a juntarlos en un solo paquete.</p>
     </div>
-    <figure class="photo"><img src="duena.jpg" width="1080" height="710" loading="lazy" alt="Dueña de una panadería mirando su celular detrás del mostrador"><figcaption>Imagen ilustrativa creada con IA.</figcaption></figure>
+    <figure class="photo"><img src="duena.webp" width="1080" height="710" loading="lazy" alt="Dueña de una panadería mirando su celular detrás del mostrador"><figcaption>Imagen ilustrativa creada con IA.</figcaption></figure>
   </div>
 </section>
 
@@ -367,7 +392,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
         <li>Tienes menos de 18 años.</li>
       </ul></div>
     </div>
-    <figure class="photo"><img src="aprendiz.jpg" width="1006" height="668" loading="lazy" alt="Joven practicando en su computadora en la mesa de la cocina"><figcaption>Imagen ilustrativa creada con IA. No es un alumno ni un testimonio.</figcaption></figure>
+    <figure class="photo"><img src="aprendiz.webp" width="1006" height="668" loading="lazy" alt="Joven practicando en su computadora en la mesa de la cocina"><figcaption>Imagen ilustrativa creada con IA. No es un alumno ni un testimonio.</figcaption></figure>
   </div>
 </section>
 
@@ -457,7 +482,7 @@ dialog button{margin-top:10px;min-height:48px;padding:0 26px;border-radius:99px;
 <dialog id="d-term" aria-label="Términos de uso"><h3>Términos</h3><p>El acceso es personal. No se permite revender ni compartir el material.</p><p>El contenido es educativo y no promete ingresos, clientes ni resultados.</p><p>Las herramientas de terceros tienen sus propias condiciones y precios.</p><p>Debes tener 18 años o más para comprar.</p><form method="dialog"><button>Cerrar</button></form></dialog>
 
 <div class="toast" id="toast" role="status" hidden>Vista previa: el pago todavía no está conectado.</div>
-<div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden>Usamos cookies de Meta para medir nuestros anuncios.<div><button type="button" data-consent="si">Aceptar</button><button type="button" data-consent="no">Rechazar</button></div></div>
+<div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden><p>Usamos cookies de Meta para medir nuestros anuncios.</p><div><button type="button" data-consent="si">Aceptar</button><button type="button" data-consent="no">Rechazar</button></div></div>
 
 <script>
 (function(){
@@ -466,18 +491,21 @@ var d=document, root=d.documentElement; root.classList.add("js");
 var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.call(d.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
-/* píxel só depois do aceite */
-function pixel(){if(!PIXEL||window.fbq)return;var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version="2.0";n.queue=[];window._fbq=n;var s=d.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",PIXEL);n("track","PageView");n("track","ViewContent",{content_name:"Máquina de Clientes con IA",value:12,currency:"USD"})}
-function ev(n,d){if(window.fbq)fbq("trackCustom",n,d||{})}
-var sent={};function once(n){if(!sent[n]){sent[n]=1;ev(n)}}
-if(PIXEL){var c=store("consent");if(c==="si")pixel();else if(!c)$("#consent").hidden=false}
-$$("[data-consent]").forEach(function(b){b.onclick=function(){store("consent",b.dataset.consent);$("#consent").hidden=true;if(b.dataset.consent==="si")pixel()}});
+/* píxel só depois do aceite; eventos desta visita ficam na memória e só saem se a pessoa aceitar */
+var queue=[],sent={};
+function pixel(){if(!PIXEL||window.fbq)return;var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version="2.0";n.queue=[];window._fbq=n;var s=d.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",PIXEL);n("track","PageView");n("track","ViewContent",{content_name:"Máquina de Clientes con IA",content_type:"product",value:12,currency:"USD"});queue.forEach(function(e){n("trackCustom",e)});queue=[]}
+function ev(n){if(window.fbq)fbq("trackCustom",n);else queue.push(n)}
+function once(n){if(!sent[n]){sent[n]=1;ev(n)}}
+var consentBox=$("#consent");
+function showConsent(){consentBox.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){consentBox.classList.add("in")})})}
+if(PIXEL){var c=store("consent");if(c==="si")pixel();else if(!c)setTimeout(showConsent,900)}
+$$("[data-consent]").forEach(function(b){b.onclick=function(){store("consent",b.dataset.consent);consentBox.hidden=true;if(b.dataset.consent==="si")pixel();else queue=[]}});
 
 /* checkout (repassa utm/src do anúncio) */
 var t;
 $$("[data-checkout]").forEach(function(a){
   if(CHECKOUT){try{var u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString()}catch(e){a.href=CHECKOUT}
-    a.addEventListener("click",function(){if(window.fbq)fbq("track","InitiateCheckout",{value:12,currency:"USD"})})}
+    a.addEventListener("click",function(){if(window.fbq)fbq("track","InitiateCheckout",{content_name:"Máquina de Clientes con IA",value:12,currency:"USD"},{eventID:"ic"+Date.now()})})}
   else a.addEventListener("click",function(){ if(a.closest("#oferta")){$("#toast").hidden=false;clearTimeout(t);t=setTimeout(function(){$("#toast").hidden=true},2600)} });
 });
 
@@ -485,6 +513,10 @@ $$("[data-checkout]").forEach(function(a){
 var G={resultado:"Esta página la hizo una IA, sin programar. Tú puedes aprender a hacerlas.",provoca:"Tu ciudad está llena de negocios sin página. ¿Por qué no tú?",pregunta:"¿Qué pasa cuando alguien busca un negocio en Google y no lo encuentra?"};
 var gq=new URLSearchParams(location.search).get("g");
 if(gq&&Object.prototype.hasOwnProperty.call(G,gq))$("#kicker").textContent=G[gq];
+
+/* ejemplos: llenar cuando existan las 3 demos { name, tag, img, url } */
+var EXAMPLES=[];
+if(EXAMPLES.length){var row=$("#ex-row");EXAMPLES.forEach(function(x){var a=d.createElement("a");a.className="ex-card";a.href=x.url;a.target="_blank";a.rel="noopener";var i=d.createElement("img");i.src=x.img;i.alt="Demo de página para "+x.name;i.width=540;i.height=960;i.loading="lazy";var b=d.createElement("b");b.textContent=x.name;var t=d.createElement("span");t.textContent=x.tag;var u=d.createElement("u");u.textContent="Ver la demo →";a.append(i,b,t,u);a.addEventListener("click",function(){once("ExampleClick")});row.appendChild(a)});$("#ejemplos").hidden=false}
 
 /* vídeo */
 var v=$("#vsl"),p=$("#play");
