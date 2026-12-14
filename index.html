@@ -495,7 +495,11 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 var queue=[],sent={};
 function pixel(){if(!PIXEL||window.fbq)return;var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version="2.0";n.queue=[];window._fbq=n;var s=d.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",PIXEL);n("track","PageView");n("track","ViewContent",{content_name:"Máquina de Clientes con IA",content_type:"product",value:12,currency:"USD"});queue.forEach(function(e){n("trackCustom",e)});queue=[]}
 function ev(n){if(window.fbq)fbq("trackCustom",n);else queue.push(n)}
-function once(n){if(!sent[n]){sent[n]=1;ev(n)}}
+/* contador sem cookie (Supabase): nao grava nada no aparelho nem dado pessoal; roda sem o "Aceptar" */
+var CQ=new URLSearchParams(location.search),CU=navigator.userAgent,CM={VideoPlay:"video_play",Scroll75:"scroll75",OfferView:"oferta_vista"};
+function conta(e){try{var c=function(k,m){var x=(CQ.get(k)||"").slice(0,m);return x||null};fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({evento:e,utm_source:c("utm_source",100),utm_content:c("utm_content",150),sck:c("sck",100),tem_fbclid:CQ.has("fbclid"),aparelho:/Android/i.test(CU)?"android":/iPhone|iPad/i.test(CU)?"ios":"outro"})}).catch(function(){})}catch(x){}}
+conta("visita");
+function once(n){if(!sent[n]){sent[n]=1;ev(n);if(CM[n])conta(CM[n])}}
 var consentBox=$("#consent");
 function showConsent(){consentBox.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){consentBox.classList.add("in")})})}
 if(PIXEL){var c=store("consent");if(c==="si")pixel();else if(!c)setTimeout(showConsent,900)}
@@ -505,7 +509,7 @@ $$("[data-consent]").forEach(function(b){b.onclick=function(){store("consent",b.
 var t;
 $$("[data-checkout]").forEach(function(a){
   if(CHECKOUT){try{var u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString()}catch(e){a.href=CHECKOUT}
-    a.addEventListener("click",function(){if(window.fbq)fbq("track","InitiateCheckout",{content_name:"Máquina de Clientes con IA",value:12,currency:"USD"},{eventID:"ic"+Date.now()})})}
+    a.addEventListener("click",function(){conta("clique_comprar");if(window.fbq)fbq("track","InitiateCheckout",{content_name:"Máquina de Clientes con IA",value:12,currency:"USD"},{eventID:"ic"+Date.now()})})}
   else a.addEventListener("click",function(){ if(a.closest("#oferta")){$("#toast").hidden=false;clearTimeout(t);t=setTimeout(function(){$("#toast").hidden=true},2600)} });
 });
 
