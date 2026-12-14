@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>La Brasa de los Andes · Parrilla al Carbón, Guayaquil (Demo)</title>
+  <meta name="description" content="Cortes al carbón, smash burgers y costillas ahumadas en Guayaquil. Demo interactivo de Máquina de Clientes con IA.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600;700&family=Rubik:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brasa.css">
+  <link rel="preload" as="image" href="img/brasa-picanha.webp">
+  <style>
+    .demo-back{position:fixed;left:18px;bottom:18px;z-index:75;background:rgba(11,8,7,.9);backdrop-filter:blur(10px);color:#F7F1E8;border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:99px;font:700 13px/1 Figtree,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+    .demo-back:hover{background:#F2A83B;color:#140D0A;border-color:#F2A83B}
+    .vaga{bottom:10vh}
+    .fecho-produtos img{filter:drop-shadow(18px 26px 22px rgba(0,0,0,.45))}
+    .flut{display:none}
+    .monte-zona{top:35%;height:26%}
+    .atmos-banner{background:#140D0A;padding:0 var(--margem) clamp(70px,10vh,110px)}
+    .atmos-box{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);max-width:1160px;margin:0 auto}
+    .atmos-box img{width:100%;aspect-ratio:21/9;object-fit:cover}
+    .atmos-cap{position:absolute;left:24px;bottom:24px;background:rgba(11,8,7,.84);backdrop-filter:blur(10px);color:#F7F1E8;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600}
+  </style>
+</head>
+<body>
+
+<a class="demo-back" href="../index.html#ejemplos">← Volver a Máquina de Clientes con IA</a>
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo">LA BRASA</a>
+  <div class="menu-links">
+    <a href="#linha">La Carta</a>
+    <a href="#monte">Arma tu orden</a>
+    <a href="#destaque">El Carbón</a>
+  </div>
+  <a class="menu-selecao" href="#fecho">Tu orden <b id="conta-selecao">0</b></a>
+  <a class="botao botao-acento" href="../index.html#oferta">Crear sitios así (US$12)</a>
+</nav>
+
+<main>
+<header class="topo" id="topo" data-variante="1">
+  <div class="topo-fundo" aria-hidden="true">
+    <div class="topo-brilho"></div>
+    <div class="palavra">BRASA</div>
+    <div class="faixa-curva"></div>
+  </div>
+
+  <div class="vaga" id="vaga">
+    <div class="viajante" id="viajante">
+      <img class="produto ativo" data-v="1" data-inteiro src="img/brasa-picanha.webp" alt="Picaña a la Brasa">
+      <img class="produto" data-v="2" data-inteiro src="img/brasa-burger.webp" alt="Double Smash Cheddar">
+      <img class="produto" data-v="3" data-inteiro src="img/brasa-costilla.webp" alt="Costilla Ahumada 8h">
+    </div>
+  </div>
+
+  <div class="topo-texto">
+    <h1 class="rotulo">La Brasa de los Andes <span>· Guayaquil</span></h1>
+    <div class="variante-textos">
+      <div class="variante-texto ativo" data-v="1">
+        <p class="variante-nome">Picaña <em>a la Brasa</em></p>
+        <p class="variante-desc">350 g sellada sobre carbón de algarrobo, sal en escamas, romero fresco y chimichurri artesanal.</p>
+      </div>
+      <div class="variante-texto" data-v="2">
+        <p class="variante-nome">Double <em>Smash</em></p>
+        <p class="variante-desc">Doble carne madurada a la plancha ardiente, cheddar fundido, cebolla caramelizada y pan brioche tostado.</p>
+      </div>
+      <div class="variante-texto" data-v="3">
+        <p class="variante-nome">Costilla <em>Ahumada 8h</em></p>
+        <p class="variante-desc">Ahumada lento con leña andina y glaseado de panela con ají suave. Se deshace al tenedor.</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <a class="botao botao-acento" href="#linha">Ver carta · Desde US$11,90</a>
+    </div>
+  </div>
+
+  <div class="topo-lado">
+    <p class="lado-titulo">Tres favoritos <br>del fuego</p>
+    <div class="trocador" role="group" aria-label="Cambiar el plato destacado">
+      <button type="button" data-v="1" data-cor="#6E1D11" data-cor-luz="#B84226" aria-pressed="true"><img src="img/brasa-picanha.webp" alt=""><span>Picaña a la Brasa</span></button>
+      <button type="button" data-v="2" data-cor="#7A440E" data-cor-luz="#C47822" aria-pressed="false"><img src="img/brasa-burger.webp" alt=""><span>Double Smash</span></button>
+      <button type="button" data-v="3" data-cor="#2B1812" data-cor-luz="#6B3A28" aria-pressed="false"><img src="img/brasa-costilla.webp" alt=""><span>Costilla Ahumada</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="apresenta" id="apresenta">
+  <div class="parada" id="parada-1" data-parada>
+    <img class="produto ativo" data-v="1" data-inteiro src="img/brasa-picanha.webp" alt="" loading="lazy">
+    <img class="produto" data-v="2" data-inteiro src="img/brasa-burger.webp" alt="" loading="lazy">
+    <img class="produto" data-v="3" data-inteiro src="img/brasa-costilla.webp" alt="" loading="lazy">
+  </div>
+  <div class="apresenta-texto">
+    <h2 class="titulo" data-letras>Fuego real <em>sin atajos.</em></h2>
+    <p class="mao" data-revela="surgir" data-atraso="250">carbón encendido desde las 11h</p>
+    <ul class="pontos">
+      <li data-revela="subir"><b>1</b><div><strong>Cortes madurados 21 días</strong><span>Textura tierna y marmoleo intenso sellado a alta temperatura.</span></div></li>
+      <li data-revela="subir" data-atraso="120"><b>2</b><div><strong>Salsas hechas cada mañana</strong><span>Chimichurri fresco, ají de tomate de árbol y barbacoa de panela.</span></div></li>
+      <li data-revela="subir" data-atraso="240"><b>3</b><div><strong>Reserva o delivery por WhatsApp</strong><span>Tu mesa confirmada en segundos o tu pedido caliente en casa.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="atmos-banner">
+  <div class="atmos-box" data-revela="subir">
+    <img src="img/brasa-hero.webp" alt="Parrilla al carbón La Brasa de los Andes en Guayaquil" loading="lazy">
+    <span class="atmos-cap">Cortes madurados sellados sobre carbón de algarrobo · Urdesa Central, Guayaquil</span>
+  </div>
+</div>
+
+<section class="linha" id="linha">
+  <div class="linha-topo">
+    <h2 class="titulo tinta" data-letras>Elige tu corte</h2>
+    <p class="mao mao-escura" data-revela="surgir" data-atraso="250">toca el + para sumar a tu mesa o delivery</p>
+  </div>
+  <div class="cartoes">
+    <article class="cartao" style="--cor:#6E1D11">
+      <div class="cartao-produto">
+        <img src="img/brasa-picanha.webp" alt="Picaña a la Brasa" data-inteiro loading="lazy">
+      </div>
+      <p class="cartao-linha">350 g · US$16,50</p>
+      <h3>Picaña a la Brasa</h3>
+      <p>Sellada al carbón con moro cremoso y chimichurri fresco.</p>
+      <button type="button" class="mais" data-item="Picaña a la Brasa (US$16,50)" aria-pressed="false" aria-label="Añadir Picaña"></button>
+    </article>
+    <article class="cartao" style="--cor:#7A440E">
+      <div class="cartao-produto">
+        <img src="img/brasa-burger.webp" alt="Double Smash Burger" data-inteiro loading="lazy">
+      </div>
+      <p class="cartao-linha">Con papas · US$11,90</p>
+      <h3>Double Smash</h3>
+      <p>Doble carne, cheddar maduro, cebolla caramelizada y brioche.</p>
+      <button type="button" class="mais" data-item="Double Smash (US$11,90)" aria-pressed="false" aria-label="Añadir Double Smash"></button>
+    </article>
+    <article class="cartao" style="--cor:#2B1812">
+      <div class="cartao-produto">
+        <img src="img/brasa-costilla.webp" alt="Costilla Ahumada 8h" data-inteiro loading="lazy">
+      </div>
+      <p class="cartao-linha">Ahumada 8h · US$17,90</p>
+      <h3>Costilla BBQ</h3>
+      <p>Glaseado de panela andina, maduro asado y ensalada fresca.</p>
+      <button type="button" class="mais" data-item="Costilla Ahumada 8h (US$17,90)" aria-pressed="false" aria-label="Añadir Costilla"></button>
+    </article>
+  </div>
+</section>
+
+<section class="monte" id="monte">
+  <div class="monte-palavra" aria-hidden="true"><span>PARRILLA</span></div>
+  <div class="monte-grade">
+    <div class="monte-produto">
+      <div class="monte-zona" id="monte-zona" aria-hidden="true"></div>
+      <img class="ativo" data-v="1" src="img/brasa-picanha.webp" alt="Picaña a la Brasa" data-inteiro loading="lazy">
+      <img data-v="2" src="img/brasa-burger.webp" alt="Double Smash" data-inteiro loading="lazy">
+      <img data-v="3" src="img/brasa-costilla.webp" alt="Costilla Ahumada" data-inteiro loading="lazy">
+    </div>
+    <div class="monte-lado">
+      <h2 class="titulo tinta" data-letras>Arma tu plato</h2>
+      <p class="mao mao-escura" data-revela="surgir" data-atraso="250">elige tus extras al instante</p>
+      <div class="opcoes" role="group" aria-label="Extras de la parrilla">
+        <button type="button" data-img="img/brasa-picanha.webp" data-nome="Término medio"><img src="img/brasa-picanha.webp" alt="" loading="lazy">Término medio</button>
+        <button type="button" data-img="img/brasa-burger.webp" data-nome="Extra cheddar"><img src="img/brasa-burger.webp" alt="" loading="lazy">Extra cheddar</button>
+        <button type="button" data-img="img/brasa-costilla.webp" data-nome="Moro de lenteja"><img src="img/brasa-costilla.webp" alt="" loading="lazy">Moro de lenteja</button>
+        <button type="button" data-img="img/brasa-picanha.webp" data-nome="Chimichurri extra"><img src="img/brasa-picanha.webp" alt="" loading="lazy">Chimichurri extra</button>
+      </div>
+      <p class="monte-resumo" aria-live="polite"><span>Tu plato:</span> <b id="monte-texto" data-base="Picaña a la Brasa">Picaña a la Brasa, clásico</b></p>
+      <div class="monte-acoes">
+        <button type="button" class="botao botao-escuro" id="monte-guardar">Guardar en orden</button>
+        <button type="button" class="botao botao-fio-escuro" id="monte-limpar">Empezar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="destaque" id="destaque" data-presa data-telas="2.4" data-etapas="4">
+  <div class="palco">
+    <div class="destaque-miolo">
+      <div class="destaque-texto">
+        <p class="cartao-linha">Ritual en Urdesa Central</p>
+        <h2 class="titulo">Así sale de <em>la parrilla</em></h2>
+        <ul class="acende">
+          <li>Carbón de algarrobo</li>
+          <li>21 días de maduración</li>
+          <li>Sellado a fuego vivo</li>
+          <li>Directo a tu mesa</li>
+        </ul>
+      </div>
+      <div class="destaque-produto">
+        <img src="img/brasa-picanha.webp" alt="Picaña a la Brasa" data-inteiro loading="lazy" data-gira>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" id="fecho">
+  <p class="selo-fecho" data-revela="surgir">Urdesa Central · Guayaquil, Ecuador</p>
+  <h2 class="titulo" data-letras>Tu mesa lista <em>esta noche</em></h2>
+  <div class="fecho-produtos">
+    <img src="img/brasa-burger.webp" alt="Double Smash" data-revela="subir" data-inteiro loading="lazy">
+    <img src="img/brasa-picanha.webp" alt="Picaña" data-revela="subir" data-atraso="140" data-inteiro loading="lazy">
+    <img src="img/brasa-costilla.webp" alt="Costilla BBQ" data-revela="subir" data-atraso="280" data-inteiro loading="lazy">
+  </div>
+  <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Tu selección está vacía. Toca el + de cualquier plato para armar tu orden.</p>
+  <div class="fecho-acoes">
+    <a class="botao botao-acento" href="../index.html#oferta">Aprender a crear sitios así por US$12 →</a>
+    <button type="button" class="botao botao-fio" id="copiar-selecao">Copiar mi orden</button>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-colunas">
+    <div>
+      <p class="marca">LA BRASA</p>
+      <p>Parrilla al carbón y cocina contemporánea en Guayaquil.</p>
+    </div>
+    <div>
+      <h3>La Carta</h3>
+      <a href="#linha">Picaña a la Brasa</a>
+      <a href="#linha">Double Smash</a>
+      <a href="#linha">Costilla Ahumada 8h</a>
+    </div>
+    <div>
+      <h3>Aviso</h3>
+      <p class="aviso">Sitio concepto demostrativo creado con Máquina de Clientes con IA. Negocio ficticio; imágenes generadas con IA.</p>
+    </div>
+  </div>
+  <div class="rodape-palavra" aria-hidden="true">BRASA</div>
+</footer>
+
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+
+<script src="paramo.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PÃ¡ramo Tostadores Â· CafÃ© de Especialidad, Cuenca (Demo)</title>
+  <meta name="description" content="CafÃ© de altura tostado en Cuenca, Ecuador. Sitio demo interactivo creado con MÃ¡quina de Clientes con IA.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600;700&family=Rubik:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="paramo.css">
+  <link rel="preload" as="image" href="img/paramo-bourbon.webp">
+  <style>
+    .demo-back{position:fixed;left:18px;bottom:18px;z-index:75;background:rgba(17,11,8,.88);backdrop-filter:blur(10px);color:#F6F0E6;border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:99px;font:700 13px/1 Figtree,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .demo-back:hover{background:#F2B138;color:#1C130F;border-color:#F2B138}
+    .fecho-produtos img{filter:drop-shadow(18px 26px 22px rgba(0,0,0,.42))}
+    .atmos-banner{background:#1C130F;padding:0 var(--margem) clamp(70px,10vh,110px)}
+    .atmos-box{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);max-width:1160px;margin:0 auto}
+    .atmos-box img{width:100%;aspect-ratio:21/9;object-fit:cover}
+    .atmos-cap{position:absolute;left:24px;bottom:24px;background:rgba(17,11,8,.84);backdrop-filter:blur(10px);color:#F6F0E6;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600}
+  </style>
+</head>
+<body>
+
+<a class="demo-back" href="../index.html#ejemplos">â† Volver a MÃ¡quina de Clientes con IA</a>
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo">PÃRAMO</a>
+  <div class="menu-links">
+    <a href="#linha">Los orÃ­genes</a>
+    <a href="#monte">Arma el tuyo</a>
+    <a href="#destaque">El tueste</a>
+  </div>
+  <a class="menu-selecao" href="#fecho">Tu selecciÃ³n <b id="conta-selecao">0</b></a>
+  <a class="botao botao-acento" href="../index.html#oferta">Crear sitios asÃ­ (US$12)</a>
+</nav>
+
+<main>
+<header class="topo" id="topo" data-variante="1">
+  <div class="topo-fundo" aria-hidden="true">
+    <div class="topo-brilho"></div>
+    <div class="palavra">PÃRAMO</div>
+
+    <div class="flutuantes ativo" data-v="1">
+      <div class="flut f1" style="--d:28"><img src="img/bean-real.webp" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/bean-real-2.webp" alt=""></div>
+      <div class="flut f3" style="--d:40"><img src="img/bean-real-2.webp" alt=""></div>
+      <div class="flut f4" style="--d:12"><img src="img/bean-real.webp" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="2">
+      <div class="flut f1" style="--d:28"><img src="img/bean-real.webp" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/bean-real.webp" alt=""></div>
+      <div class="flut f3" style="--d:40"><img src="img/bean-real-2.webp" alt=""></div>
+      <div class="flut f4" style="--d:12"><img src="img/bean-real-2.webp" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="3">
+      <div class="flut f1" style="--d:28"><img src="img/bean-real-2.webp" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/bean-real-2.webp" alt=""></div>
+      <div class="flut f3" style="--d:40"><img src="img/bean-real-2.webp" alt=""></div>
+      <div class="flut f4" style="--d:12"><img src="img/bean-real.webp" alt=""></div>
+    </div>
+    <div class="faixa-curva"></div>
+  </div>
+
+  <div class="vaga" id="vaga">
+    <div class="viajante" id="viajante">
+      <img class="produto ativo" data-v="1" data-inteiro src="img/paramo-bourbon.webp" alt="PÃ¡ramo Bourbon Rosado 250g">
+      <img class="produto" data-v="2" data-inteiro src="img/paramo-loja.webp" alt="PÃ¡ramo Loja Altura 250g">
+      <img class="produto" data-v="3" data-inteiro src="img/paramo-pichincha.webp" alt="PÃ¡ramo Pichincha Natural 250g">
+    </div>
+  </div>
+
+  <div class="topo-texto">
+    <h1 class="rotulo">PÃ¡ramo Tostadores <span>Â· Cuenca, 250 g</span></h1>
+    <div class="variante-textos">
+      <div class="variante-texto ativo" data-v="1">
+        <p class="variante-nome">Bourbon <em>Rosado</em></p>
+        <p class="variante-desc">Cosecha de altura a 1.850 m. Notas dulces de panela, frutos rojos y final cÃ­trico limpio.</p>
+      </div>
+      <div class="variante-texto" data-v="2">
+        <p class="variante-nome">Loja <em>Altura</em></p>
+        <p class="variante-desc">Tueste medio para espresso y moka. Cuerpo cremoso con notas de cacao oscuro y canela.</p>
+      </div>
+      <div class="variante-texto" data-v="3">
+        <p class="variante-nome">Pichincha <em>Natural</em></p>
+        <p class="variante-desc">Secado lento al sol andino. Dulzor intenso a durazno maduro ideal para mÃ©todos filtrados V60.</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <a class="botao botao-acento" href="#linha">Elegir mi origen Â· US$9,50</a>
+    </div>
+  </div>
+
+  <div class="topo-lado">
+    <p class="lado-titulo">Tres orÃ­genes <br>ecuatorianos</p>
+    <div class="trocador" role="group" aria-label="Cambiar el origen destacado">
+      <button type="button" data-v="1" data-cor="#6B1D36" data-cor-luz="#B03A5E" aria-pressed="true"><img src="img/paramo-bourbon.webp" alt=""><span>Bourbon Rosado</span></button>
+      <button type="button" data-v="2" data-cor="#4A2715" data-cor-luz="#8B4D2B" aria-pressed="false"><img src="img/paramo-loja.webp" alt=""><span>Loja Altura</span></button>
+      <button type="button" data-v="3" data-cor="#1E4A32" data-cor-luz="#3D855E" aria-pressed="false"><img src="img/paramo-pichincha.webp" alt=""><span>Pichincha Natural</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="apresenta" id="apresenta">
+  <div class="parada" id="parada-1" data-parada>
+    <img class="produto ativo" data-v="1" data-inteiro src="img/paramo-bourbon.webp" alt="" loading="lazy">
+    <img class="produto" data-v="2" data-inteiro src="img/paramo-loja.webp" alt="" loading="lazy">
+    <img class="produto" data-v="3" data-inteiro src="img/paramo-pichincha.webp" alt="" loading="lazy">
+    <img class="em-volta e1" src="img/bean-real.webp" alt="" loading="lazy" data-revela="crescer">
+    <img class="em-volta e2" src="img/bean-real-2.webp" alt="" loading="lazy" data-revela="crescer" data-atraso="120">
+  </div>
+  <div class="apresenta-texto">
+    <h2 class="titulo" data-letras>Tostado cada martes <em>en Cuenca.</em></h2>
+    <p class="mao" data-revela="surgir" data-atraso="250">sin pasar meses en una percha</p>
+    <ul class="pontos">
+      <li data-revela="subir"><b>1</b><div><strong>Directo de fincas andinas</strong><span>Microlotes seleccionados en Loja y Pichincha arriba de 1.750 m.</span></div></li>
+      <li data-revela="subir" data-atraso="120"><b>2</b><div><strong>Fecha de tueste real</strong><span>Cada bolsa lleva el dÃ­a exacto en que saliÃ³ del tambor.</span></div></li>
+      <li data-revela="subir" data-atraso="240"><b>3</b><div><strong>Molido para tu cafetera</strong><span>Grano entero, espresso, prensa francesa o V60 al instante.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="atmos-banner">
+  <div class="atmos-box" data-revela="subir">
+    <img src="img/paramo-hero.webp" alt="Cafetería y panadería artesanal Páramo Tostadores en Cuenca" loading="lazy">
+    <span class="atmos-cap">Café de altura + panadería de masa madre horneada cada mañana · Calle Larga, Cuenca</span>
+  </div>
+</div>
+
+<section class="linha" id="linha">
+  <div class="linha-topo">
+    <h2 class="titulo tinta" data-letras>Elige tu origen</h2>
+    <p class="mao mao-escura" data-revela="surgir" data-atraso="250">toca el + para armar tu pedido</p>
+  </div>
+  <div class="cartoes">
+    <article class="cartao" style="--cor:#6B1D36">
+      <div class="cartao-produto">
+        <img src="img/paramo-bourbon.webp" alt="Bourbon Rosado" data-inteiro loading="lazy">
+        <img class="solto" src="img/bean-real-2.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">Proceso Lavado Â· US$9,50</p>
+      <h3>Bourbon Rosado</h3>
+      <p>Panela artesanal, frutos rojos y acidez brillante.</p>
+      <button type="button" class="mais" data-item="Bourbon Rosado (US$9,50)" aria-pressed="false" aria-label="AÃ±adir Bourbon Rosado"></button>
+    </article>
+    <article class="cartao" style="--cor:#4A2715">
+      <div class="cartao-produto">
+        <img src="img/paramo-loja.webp" alt="Loja Altura" data-inteiro loading="lazy">
+        <img class="solto" src="img/bean-real.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">Tueste Medio Â· US$9,50</p>
+      <h3>Loja Altura</h3>
+      <p>Cacao oscuro, canela tibia y crema espesa en espresso.</p>
+      <button type="button" class="mais" data-item="Loja Altura (US$9,50)" aria-pressed="false" aria-label="AÃ±adir Loja Altura"></button>
+    </article>
+    <article class="cartao" style="--cor:#1E4A32">
+      <div class="cartao-produto">
+        <img src="img/paramo-pichincha.webp" alt="Pichincha Natural" data-inteiro loading="lazy">
+        <img class="solto" src="img/bean-real.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">Secado Natural Â· US$10,50</p>
+      <h3>Pichincha Natural</h3>
+      <p>Dulzor frutal a durazno maduro y aroma floral.</p>
+      <button type="button" class="mais" data-item="Pichincha Natural (US$10,50)" aria-pressed="false" aria-label="AÃ±adir Pichincha Natural"></button>
+    </article>
+  </div>
+</section>
+
+<section class="monte" id="monte">
+  <div class="monte-palavra" aria-hidden="true"><span>TUESTE</span></div>
+  <div class="monte-grade">
+    <div class="monte-produto">
+      <div class="monte-zona" id="monte-zona" aria-hidden="true"></div>
+      <img class="ativo" data-v="1" src="img/paramo-bourbon.webp" alt="Bourbon Rosado" data-inteiro loading="lazy">
+      <img data-v="2" src="img/paramo-loja.webp" alt="Loja Altura" data-inteiro loading="lazy">
+      <img data-v="3" src="img/paramo-pichincha.webp" alt="Pichincha Natural" data-inteiro loading="lazy">
+    </div>
+    <div class="monte-lado">
+      <h2 class="titulo tinta" data-letras>Arma tu pedido</h2>
+      <p class="mao mao-escura" data-revela="surgir" data-atraso="250">toca y mira cÃ³mo cae</p>
+      <div class="opcoes" role="group" aria-label="Personaliza tu cafÃ©">
+        <button type="button" data-img="img/bean-real.webp" data-nome="Grano entero"><img src="img/bean-real.webp" alt="" loading="lazy">Grano entero</button>
+        <button type="button" data-img="img/bean-real-2.webp" data-nome="Molido V60"><img src="img/bean-real-2.webp" alt="" loading="lazy">Molido V60</button>
+        <button type="button" data-img="img/bean-real-2.webp" data-nome="Nota cÃ­trica"><img src="img/bean-real-2.webp" alt="" loading="lazy">Perfil cÃ­trico</button>
+        <button type="button" data-img="img/bean-real.webp" data-nome="Toque especiado"><img src="img/bean-real.webp" alt="" loading="lazy">Toque especiado</button>
+      </div>
+      <p class="monte-resumo" aria-live="polite"><span>El tuyo:</span> <b id="monte-texto" data-base="Bourbon Rosado">Bourbon Rosado, clÃ¡sico</b></p>
+      <div class="monte-acoes">
+        <button type="button" class="botao botao-escuro" id="monte-guardar">Guardar en pedido</button>
+        <button type="button" class="botao botao-fio-escuro" id="monte-limpar">Empezar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="destaque" id="destaque" data-presa data-telas="2.5" data-etapas="4">
+  <div class="palco">
+    <div class="destaque-miolo">
+      <div class="destaque-texto">
+        <p class="cartao-linha">Por dentro de cada bolsa</p>
+        <h2 class="titulo">Lo que hace <em>la diferencia</em></h2>
+        <ul class="acende">
+          <li>100% ArÃ¡bica de altura</li>
+          <li>Tostado en pequeÃ±os lotes</li>
+          <li>VÃ¡lvula de frescura real</li>
+          <li>EnvÃ­o en el dÃ­a en Cuenca</li>
+        </ul>
+      </div>
+      <div class="destaque-produto">
+        <img src="img/paramo-loja.webp" alt="Bolsa PÃ¡ramo Loja Altura" data-inteiro loading="lazy" data-gira>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" id="fecho">
+  <p class="selo-fecho" data-revela="surgir">Calle Larga Â· Cuenca, Ecuador</p>
+  <h2 class="titulo" data-letras>PÃ¡ramo <em>en tu taza</em></h2>
+  <div class="fecho-produtos">
+    <img src="img/paramo-loja.webp" alt="Loja Altura" data-revela="subir" data-inteiro loading="lazy">
+    <img src="img/paramo-bourbon.webp" alt="Bourbon Rosado" data-revela="subir" data-atraso="140" data-inteiro loading="lazy">
+    <img src="img/paramo-pichincha.webp" alt="Pichincha Natural" data-revela="subir" data-atraso="280" data-inteiro loading="lazy">
+  </div>
+  <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Tu selecciÃ³n estÃ¡ vacÃ­a. Toca el + de cualquier cafÃ© para guardarlo.</p>
+  <div class="fecho-acoes">
+    <a class="botao botao-acento" href="../index.html#oferta">Aprender a crear sitios asÃ­ por US$12 â†’</a>
+    <button type="button" class="botao botao-fio" id="copiar-selecao">Copiar mi pedido</button>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-colunas">
+    <div>
+      <p class="marca">PÃRAMO</p>
+      <p>TostadurÃ­a de especialidad en el centro histÃ³rico de Cuenca.</p>
+    </div>
+    <div>
+      <h3>OrÃ­genes</h3>
+      <a href="#linha">Bourbon Rosado</a>
+      <a href="#linha">Loja Altura</a>
+      <a href="#linha">Pichincha Natural</a>
+    </div>
+    <div>
+      <h3>Aviso</h3>
+      <p class="aviso">Sitio concepto demostrativo creado con MÃ¡quina de Clientes con IA. Negocio ficticio; imÃ¡genes generadas con IA.</p>
+    </div>
+  </div>
+  <div class="rodape-palavra" aria-hidden="true">PÃRAMO</div>
+</footer>
+
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+
+<script src="paramo.js" defer></script>
+</body>
+</html>
+
+

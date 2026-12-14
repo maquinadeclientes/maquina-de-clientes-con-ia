@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17171C"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="plat" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C8C6C2"/>
+    </linearGradient>
+    <linearGradient id="ember" x1="28" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7844"/>
+      <stop offset="100%" stop-color="#E8501A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.5"/>
+  <!-- Architectural precision geometric M mark -->
+  <path d="M15 47V17h7.5L32 33.5 28 40 21.5 29.2V47H15z" fill="url(#plat)"/>
+  <path d="M41.5 17H49v30h-6.5V29.2L35.2 41.2 31.4 35 41.5 17z" fill="url(#plat)"/>
+  <polygon points="32,33.5 41.5,17 44.5,17 34.4,35.6" fill="url(#ember)"/>
+</svg>
