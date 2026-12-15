@@ -106,7 +106,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--ink)}
 body{font-family:var(--sans);background:var(--ink);color:#F5F4EF;font-size:16px;line-height:1.54;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
-img,video{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:10px 16px;border-radius:8px}
@@ -533,28 +534,196 @@ header .go:hover{background:#fff}
 .guar-strip h3{color:#fff;font-size:1.02rem;margin-bottom:4px}
 .guar-strip p{color:#C1C5CF;font-size:.86rem;line-height:1.5}
 
-/* VISUAL PROOF: MIRA POR DENTRO (REAL PRODUCT TANGIBILITY) */
-.inside-wrap{margin-top:42px;padding-top:34px;border-top:1px solid var(--line-l)}
-.inside-head{margin-bottom:18px}
-.inside-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.65rem,5.4vw,2.45rem);line-height:1.04;color:var(--dark);letter-spacing:-.02em}
+/* APPLE / STRIPE RETINA INTERACTIVE SHOWCASE: MIRA POR DENTRO (100% VECTOR + MOBILE-FIRST) */
+.inside-wrap{margin-top:44px;padding-top:36px;border-top:1px solid var(--line-l)}
+.inside-head{display:grid;gap:10px;margin-bottom:20px}
+@media(min-width:860px){.inside-head{grid-template-columns:1.1fr .9fr;align-items:end;gap:32px;margin-bottom:24px}}
+.inside-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.78rem,6.2vw,2.65rem);line-height:1.02;color:var(--dark);letter-spacing:-.022em}
 .inside-head h3 em{font-style:italic;color:var(--accent)}
-.inside-head p{margin-top:6px;color:var(--mut-d);font-size:.92rem;max-width:60ch}
-.inside-grid{display:grid;gap:16px}
-@media(min-width:860px){.inside-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
-.inside-card{background:#fff;border:1px solid var(--line-l);border-radius:16px;overflow:hidden;box-shadow:0 16px 34px -22px rgba(10,11,15,.22);display:flex;flex-direction:column}
-.inside-card img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#0C0D12;border-bottom:1px solid var(--line-l)}
-.inside-cap{padding:14px 16px 16px}
-.inside-cap span{display:block;font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-.inside-cap b{display:block;font-size:.94rem;color:var(--dark);line-height:1.25;margin-bottom:4px}
-.inside-cap p{font-size:.82rem;color:var(--mut-d);line-height:1.45}
+.inside-head p{color:var(--mut-d);font-size:.91rem;line-height:1.5;max-width:54ch}
+
+.in-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:14px;
+  background:#E7E5DC;border:1px solid rgba(10,11,15,.08);margin-bottom:16px
+}
+.in-tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:48px;padding:8px 6px;border:0;border-radius:10px;background:transparent;
+  color:#4B505C;font:700 .78rem/1.15 var(--sans);cursor:pointer;text-align:center;
+  transition:background .22s var(--ease),color .22s,box-shadow .22s
+}
+.in-tab small{font-size:.64rem;font-weight:600;color:#727784;display:block}
+.in-tab[aria-selected="true"]{
+  background:#0B0C10;color:#fff;box-shadow:0 8px 20px -8px rgba(10,11,15,.55)
+}
+.in-tab[aria-selected="true"] small{color:#FF927A}
+@media(min-width:640px){
+  .in-tabs{display:inline-grid;grid-template-columns:repeat(3,auto);gap:6px}
+  .in-tab{flex-direction:row;gap:8px;padding:10px 18px;font-size:.84rem;min-height:44px}
+  .in-tab small{font-size:.71rem}
+}
+
+.in-window{
+  border-radius:20px;overflow:hidden;background:#0B0D12;color:#F5F4EF;
+  border:1px solid rgba(10,11,15,.18);
+  box-shadow:0 30px 64px -26px rgba(10,11,15,.42),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.in-chrome{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;background:#12151E;border-bottom:1px solid rgba(255,255,255,.08)
+}
+.in-dots{display:flex;gap:6px;flex:none}
+.in-dots i{width:9px;height:9px;border-radius:50%;display:block}
+.in-dots i:nth-child(1){background:#EF4444}
+.in-dots i:nth-child(2){background:#F59E0B}
+.in-dots i:nth-child(3){background:#10B981}
+.in-url{
+  flex:1;min-width:0;text-align:center;font-size:.71rem;font-weight:600;color:#9CA3B2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)
+}
+.in-live{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#34D399
+}
+.in-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 8px #34D399}
+
+.in-panel{padding:18px 14px 20px}
+@media(min-width:680px){.in-panel{padding:24px 24px 26px}}
+.in-panel[hidden]{display:none!important}
+
+/* Tab 1: Hotmart Club Vector UI */
+.club-banner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:14px;margin-bottom:16px;
+  background:linear-gradient(135deg,#171A24,#0D0F15);border:1px solid rgba(255,255,255,.09);border-top:2px solid var(--accent)
+}
+.club-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.club-brand svg{width:28px;height:28px;flex:none;color:#fff}
+.club-brand b{display:block;font-size:.94rem;color:#fff;line-height:1.2}
+.club-brand span{display:block;font-size:.71rem;color:#FF856B;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.club-stat{
+  font-size:.72rem;font-weight:700;color:#D4D8E2;padding:5px 11px;border-radius:99px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)
+}
+.club-grid{display:grid;gap:10px}
+@media(min-width:640px){.club-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media(min-width:960px){.club-grid{grid-template-columns:repeat(3,1fr)}}
+.club-mod{
+  padding:14px;border-radius:13px;background:#141721;border:1px solid rgba(255,255,255,.08);
+  border-left:3px solid var(--accent);display:flex;flex-direction:column;gap:5px
+}
+.club-mod .cm-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.club-mod .cm-id{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FF856B}
+.club-mod .cm-file{font-size:.63rem;font-weight:700;color:#9CA3B2;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.06)}
+.club-mod h4{font-size:.9rem;font-weight:700;color:#fff;line-height:1.25}
+.club-mod p{font-size:.77rem;color:#A5ABB8;line-height:1.4}
+
+/* Tab 2: Live Interactive Mini-CRM (Mobile-First Cards -> Desktop Table) */
+.crm-head-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px
+}
+.crm-head-bar b{font-size:.9rem;color:#fff}
+.crm-hint{
+  font-size:.72rem;font-weight:700;color:#F3D9A4;padding:4px 10px;border-radius:99px;
+  background:rgba(230,194,128,.12);border:1px solid rgba(230,194,128,.32)
+}
+.crm-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+@media(min-width:640px){.crm-kpis{grid-template-columns:repeat(4,1fr);gap:10px}}
+.crm-kpi{padding:11px 12px;border-radius:12px;background:#141721;border:1px solid rgba(255,255,255,.08)}
+.crm-kpi span{display:block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8F96A6}
+.crm-kpi strong{display:block;font-family:var(--serif);font-size:1.75rem;line-height:1.05;color:#fff;margin-top:2px}
+.crm-kpi.k-demo strong{color:#FF7B5C}
+.crm-kpi.k-seg strong{color:#FBBF24}
+.crm-kpi.k-ok strong{color:#34D399}
+.crm-rows{display:grid;gap:8px}
+.crm-row{
+  display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;
+  padding:12px 14px;border-radius:12px;background:#141721;border:1px solid rgba(255,255,255,.08)
+}
+@media(min-width:720px){.crm-row{grid-template-columns:1.5fr auto auto auto;gap:16px}}
+.crm-biz b{display:block;font-size:.88rem;color:#fff;line-height:1.2}
+.crm-biz span{display:block;font-size:.73rem;color:#949BA8}
+.crm-tk{font-weight:800;font-size:.84rem;color:#E8EBF2;white-space:nowrap}
+.crm-st{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid transparent;
+  font:800 .72rem var(--sans);cursor:pointer;white-space:nowrap;
+  transition:transform .15s,filter .15s
+}
+.crm-st:active{transform:scale(.95)}
+.crm-st[data-s="demo"]{background:rgba(229,62,29,.20);border-color:rgba(255,98,66,.45);color:#FF9C85}
+.crm-st[data-s="seg"]{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.42);color:#FCD34D}
+.crm-st[data-s="ok"]{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.45);color:#6EE7B7}
+.crm-st[data-s="new"]{background:rgba(148,163,184,.16);border-color:rgba(148,163,184,.35);color:#CBD5E1}
+.crm-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:6px 10px;border-radius:8px;background:rgba(22,163,74,.18);border:1px solid rgba(52,211,153,.35);
+  color:#86EFAC;font-size:.71rem;font-weight:700;white-space:nowrap
+}
+.crm-foot{margin-top:10px;font-size:.73rem;color:#8D94A4;text-align:center}
+
+/* Tab 3: Prompt Maestro + 10 Files Manifest */
+.pack-grid{display:grid;gap:14px}
+@media(min-width:820px){.pack-grid{grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}}
+.prompt-card{
+  border-radius:14px;background:#0F1118;border:1px solid rgba(255,255,255,.10);overflow:hidden
+}
+.prompt-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;background:#171A25;border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:.71rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FF856B
+}
+.prompt-bar span{color:#9CA3B2;font-weight:700}
+.prompt-code{
+  padding:14px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:.76rem;line-height:1.58;color:#D6DAE6;white-space:pre-wrap
+}
+.prompt-code em{font-style:normal;color:#FF856B;font-weight:700}
+.prompt-code b{color:#6EE7B7;font-weight:700}
+.files-list{list-style:none;display:grid;gap:7px}
+.files-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border-radius:10px;background:#141721;border:1px solid rgba(255,255,255,.07);
+  font-size:.8rem;color:#E8EBF2
+}
+.files-list li b{font-weight:600;line-height:1.25}
+.f-ext{
+  flex:none;font-size:.64rem;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;
+  background:rgba(229,62,29,.18);color:#FF9C85;border:1px solid rgba(229,62,29,.35)
+}
+.f-ext.zip{background:rgba(52,211,153,.14);color:#6EE7B7;border-color:rgba(52,211,153,.35)}
 
 /* GODFATHER OFFER RATIONALE BOX (TRANSPARENCY) */
 .rationale-box{
-  margin:18px auto 22px;padding:16px 18px;border-radius:14px;text-align:left;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--accent2)
+  margin:16px auto 20px;padding:15px 16px;border-radius:14px;text-align:left;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--accent2)
 }
-.rationale-box strong{display:block;font-size:.84rem;color:#fff;margin-bottom:4px;letter-spacing:-.01em}
+.rationale-box strong{display:block;font-size:.85rem;color:#fff;margin-bottom:5px;letter-spacing:-.01em;line-height:1.3}
 .rationale-box p{font-size:.83rem;color:#C4C8D4;line-height:1.5}
+
+/* MOBILE-FIRST ERGONOMICS POLISH (< 640px) */
+@media(max-width:639px){
+  .w{width:min(1140px,100% - 26px)}
+  .hero{padding:66px 0 22px}
+  h1{font-size:clamp(2.12rem,9.1vw,2.75rem)}
+  .player-wrap{max-width:276px}
+  .metrics-strip{padding:0 0 28px}
+  .metrics-grid{padding:12px 8px;gap:6px}
+  .ex,.system,.offer{padding:48px 0 54px}
+  .faq{padding:48px 0 60px}
+  .ds-stage{min-height:262px;padding:18px 14px 62px}
+  .ds-img{height:min(215px,52vw)}
+  .ds-body{padding:18px 16px 20px;gap:13px}
+  .club-mod{padding:11px 12px}
+  .in-chrome{padding:9px 12px}
+  .in-live{display:none}
+  .offer-card{padding:20px 16px;border-radius:18px}
+  .bar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px 8px 7px 14px;border-radius:14px;gap:10px}
+  .bar-top b{font-size:1.05rem}
+  .bar-sub{font-size:.66rem}
+  .bar .btn{min-height:42px;padding:9px 14px;font-size:.83rem;border-radius:10px}
+}
 
 /* 5. FAQ (CLEAN MOBILE ACCORDION) */
 .faq{padding:64px 0 72px}
@@ -849,37 +1018,118 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       <li class="mod" data-revela><span class="num">05</span><h3>Guiones de contacto + Plantilla CRM</h3><div><p>Qué escribir exactamente para mostrar tu demo sin sonar insistente y llevar el control de cada negocio.</p><span class="get">✓ Incluye: Plantilla CRM interactiva descargable (web + Excel/Sheets)</span></div></li>
     </ol>
 
-    <!-- PRUEBA TANGIBLE: MIRA POR DENTRO LO QUE RECIBES HOY -->
+    <!-- PRUEBA TANGIBLE RETINA INTERACTIVA: MIRA POR DENTRO LO QUE RECIBES HOY -->
     <div class="inside-wrap" data-revela>
       <div class="inside-head">
-        <h3>Mira por dentro <em>lo que recibes al instante.</em></h3>
-        <p>No es teoría suelta: apenas confirmas tu acceso en Hotmart, entras a tu área de miembros organizada con los 6 módulos, tu CRM descargable y todos los prompts copiables.</p>
+        <div>
+          <h3>Mira por dentro <em>lo que recibes al instante.</em></h3>
+        </div>
+        <p>Toca las 3 pestañas abajo para recorrer tu área de miembros en Hotmart Club, probar la Plantilla CRM interactiva y revisar los archivos descargables.</p>
       </div>
-      <div class="inside-grid">
-        <figure class="inside-card">
-          <img src="img/inside-club.webp" width="840" height="560" loading="lazy" decoding="async" alt="Área de miembros oficial en Hotmart Club con 6 módulos y 10 clases publicadas">
-          <figcaption class="inside-cap">
-            <span>Hotmart Club · Acceso inmediato</span>
-            <b>6 módulos y 10 clases listas</b>
-            <p>Ruta directa paso a paso optimizada para estudiar y ejecutar desde tu celular o PC.</p>
-          </figcaption>
-        </figure>
-        <figure class="inside-card">
-          <img src="img/inside-crm.webp" width="840" height="560" loading="lazy" decoding="async" alt="Plantilla CRM interactiva para seguimiento de negocios locales y WhatsApp">
-          <figcaption class="inside-cap">
-            <span>Herramienta descargable</span>
-            <b>Plantilla CRM + WhatsApp en 1 clic</b>
-            <p>Controla cada negocio contactado, estado de la muestra enviada y seguimiento diario.</p>
-          </figcaption>
-        </figure>
-        <figure class="inside-card">
-          <img src="img/inside-prompts.webp" width="840" height="560" loading="lazy" decoding="async" alt="7 guías ejecutivas en PDF y 3 archivos ZIP con prompts listos para copiar">
-          <figcaption class="inside-cap">
-            <span>Material listo para copiar</span>
-            <b>7 guías PDF + 3 packs ZIP</b>
-            <p>Prompt Maestro del Agente, 30 ganchos de 3 segundos, 20 prompts y guiones completos.</p>
-          </figcaption>
-        </figure>
+
+      <div class="in-tabs" role="tablist" aria-label="Vista interna del sistema">
+        <button class="in-tab" type="button" role="tab" aria-selected="true" data-in-tab="club">Hotmart Club <small>6 módulos</small></button>
+        <button class="in-tab" type="button" role="tab" aria-selected="false" data-in-tab="crm">CRM en Vivo <small>Interactivo</small></button>
+        <button class="in-tab" type="button" role="tab" aria-selected="false" data-in-tab="pack">PDFs + ZIP <small>10 archivos</small></button>
+      </div>
+
+      <div class="in-window">
+        <div class="in-chrome">
+          <div class="in-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="in-url" id="inUrl">club.hotmart.com · Máquina de Clientes con IA</div>
+          <span class="in-live">Acceso 24/7</span>
+        </div>
+
+        <!-- PANEL 1: HOTMART CLUB (VECTOR RETINA) -->
+        <div class="in-panel" id="in-club" role="tabpanel">
+          <div class="club-banner">
+            <div class="club-brand">
+              <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <polygon points="10,84 24,16 40,16 26,84" fill="currentColor"/>
+                <polygon points="36,46 47,16 62,16 46,64" fill="currentColor"/>
+                <polygon points="58,84 72,16 90,16 76,84" fill="currentColor"/>
+                <polygon points="38,84 42,70 54,70 50,84" fill="#E53E1D"/>
+              </svg>
+              <div>
+                <b>Máquina de Clientes con IA</b>
+                <span>6 Módulos · 10 Clases Publicadas · Hotmart Club</span>
+              </div>
+            </div>
+            <span class="club-stat">✓ Listo en celular o PC</span>
+          </div>
+          <div class="club-grid">
+            <div class="club-mod"><div class="cm-top"><span class="cm-id">Módulo 01</span><span class="cm-file">PDF + ZIP</span></div><h4>Agente de Sitios Web con IA</h4><p>Prompt Maestro paso a paso para generar muestras nivel agencia en 15–20 min.</p></div>
+            <div class="club-mod"><div class="cm-top"><span class="cm-id">Módulo 02</span><span class="cm-file">Guía PDF</span></div><h4>Publicación Gratis & Checklist</h4><p>Cómo subir tu muestra en vivo sin pagar hosting y verificarla en celular.</p></div>
+            <div class="club-mod"><div class="cm-top"><span class="cm-id">Módulo 03</span><span class="cm-file">Manual PDF</span></div><h4>Videos Cortos Sin Rostro</h4><p>Producción vertical rápida con IA para atraer negocios locales sin grabarte.</p></div>
+            <div class="club-mod"><div class="cm-top"><span class="cm-id">Módulo 04</span><span class="cm-file">30 Moldes</span></div><h4>Biblioteca de 30 Ganchos (3s)</h4><p>Estructuras probadas de apertura para frenar el scroll en Reels y anuncios.</p></div>
+            <div class="club-mod"><div class="cm-top"><span class="cm-id">Módulo 05</span><span class="cm-file">PDF + ZIP</span></div><h4>IA Desde Cero + 20 Prompts</h4><p>Banco reutilizable de prompts copiables para textos, ofertas y visuales limpios.</p></div>
+            <div class="club-mod"><div class="cm-top"><span class="cm-id">Módulo 06</span><span class="cm-file">CRM + Demos</span></div><h4>Guiones + Plantilla CRM</h4><p>Mensajes sin presión para WhatsApp, CRM interactivo descargable y 3 demos.</p></div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: LIVE CLICKABLE MINI-CRM -->
+        <div class="in-panel" id="in-crm" role="tabpanel" hidden>
+          <div class="crm-head-bar">
+            <b>Plantilla CRM Interactiva (Web + Excel/Sheets)</b>
+            <span class="crm-hint">👆 Toca un estado para probarlo</span>
+          </div>
+          <div class="crm-kpis">
+            <div class="crm-kpi"><span>Prospectos</span><strong id="kTot">4</strong></div>
+            <div class="crm-kpi k-demo"><span>Demo enviada</span><strong id="kDemo">1</strong></div>
+            <div class="crm-kpi k-seg"><span>Seguimiento</span><strong id="kSeg">2</strong></div>
+            <div class="crm-kpi k-ok"><span>Cerrados</span><strong id="kOk">1</strong></div>
+          </div>
+          <div class="crm-rows" id="crmRows">
+            <div class="crm-row">
+              <div class="crm-biz"><b>Café Alto Origen</b><span>Cafetería · Solo Instagram</span></div>
+              <span class="crm-tk">US$200</span>
+              <button class="crm-st" type="button" data-s="demo">Demo enviada ↻</button>
+              <span class="crm-wa">WhatsApp 1-clic</span>
+            </div>
+            <div class="crm-row">
+              <div class="crm-biz"><b>Clínica Sonrisa Sur</b><span>Odontología · Sin agenda</span></div>
+              <span class="crm-tk">US$300</span>
+              <button class="crm-st" type="button" data-s="seg">En seguimiento ↻</button>
+              <span class="crm-wa">WhatsApp 1-clic</span>
+            </div>
+            <div class="crm-row">
+              <div class="crm-biz"><b>Parrilla El Fogón</b><span>Restaurante · Carta PDF</span></div>
+              <span class="crm-tk">US$250</span>
+              <button class="crm-st" type="button" data-s="seg">En seguimiento ↻</button>
+              <span class="crm-wa">WhatsApp 1-clic</span>
+            </div>
+            <div class="crm-row">
+              <div class="crm-biz"><b>Barbería Distrito 8</b><span>Barbería · Reservas</span></div>
+              <span class="crm-tk">US$180</span>
+              <button class="crm-st" type="button" data-s="ok">Cerrado 50% ↻</button>
+              <span class="crm-wa">WhatsApp 1-clic</span>
+            </div>
+          </div>
+          <p class="crm-foot">Vista demostrativa interactiva — al entrar descargas tu propia plantilla editable para usar en celular o computadora.</p>
+        </div>
+
+        <!-- PANEL 3: PROMPT MAESTRO + 10 ARCHIVOS REALES -->
+        <div class="in-panel" id="in-pack" role="tabpanel" hidden>
+          <div class="pack-grid">
+            <div class="prompt-card">
+              <div class="prompt-bar">Agente de Sitios · Prompt Maestro <span>.PDF + .ZIP</span></div>
+              <div class="prompt-code"><em>[ROL]</em> Director de Diseño Web Mobile-First (LATAM)
+<em>[NEGOCIO]</em> [Nombre + Rubro + Ciudad del cliente]
+<em>[ESTÁNDAR]</em> Estética limpia, carga &lt; 2s, cero texto genérico
+<em>[CONVERSIÓN]</em> Catálogo claro + <b>botón directo a WhatsApp</b>
+<em>[SALIDA]</em> 1 archivo HTML listo para abrir en celular hoy.</div>
+            </div>
+            <ul class="files-list">
+              <li><b>01. Agente de Sitios Web — Prompt Maestro</b><span class="f-ext">PDF + ZIP</span></li>
+              <li><b>02. Guía de Publicación Gratis & Checklist QA</b><span class="f-ext">PDF</span></li>
+              <li><b>03. Manual de Videos Cortos Sin Rostro</b><span class="f-ext">PDF</span></li>
+              <li><b>04. Biblioteca de 30 Ganchos de 3 Segundos</b><span class="f-ext">PDF</span></li>
+              <li><b>05. Banco de 20 Prompts Reutilizables</b><span class="f-ext">PDF + ZIP</span></li>
+              <li><b>06. Guiones de Contacto y Propuesta WhatsApp</b><span class="f-ext">PDF</span></li>
+              <li><b>07. Plantilla CRM Completa (Web + Excel/CSV)</b><span class="f-ext zip">ZIP</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1201,7 +1451,55 @@ v.onended=function(){
   if(pBox) pBox.classList.remove("playing");
 };
 
-// 6) MICRO-EVENTOS DE FAQ
+// 6) INTERACTIVE "MIRA POR DENTRO" TABS + LIVE CLICKABLE MINI-CRM
+var inUrls = {
+  club: "club.hotmart.com · Máquina de Clientes con IA",
+  crm: "plantilla-crm-interactiva.html · Vista en vivo",
+  pack: "descargas-incluidas · 7 PDFs + 3 Packs ZIP"
+};
+$$("[data-in-tab]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var k = btn.dataset.inTab;
+    $$("[data-in-tab]").forEach(function(b){ b.setAttribute("aria-selected", String(b === btn)); });
+    ["club","crm","pack"].forEach(function(id){
+      var pEl = $("#in-" + id);
+      if(pEl) pEl.hidden = (id !== k);
+    });
+    var uEl = $("#inUrl");
+    if(uEl && inUrls[k]) uEl.textContent = inUrls[k];
+    once("in_tab_" + k, "Inside_Tab_Click", null, { tab: k }, false);
+  });
+});
+var crmCycle = [
+  { k:"demo", lbl:"Demo enviada ↻" },
+  { k:"seg",  lbl:"En seguimiento ↻" },
+  { k:"ok",   lbl:"Cerrado 50% ↻" },
+  { k:"new",  lbl:"Contactar hoy ↻" }
+];
+function syncCrmKpis(){
+  var sts = $$("#crmRows .crm-st");
+  var cDemo=0, cSeg=0, cOk=0;
+  sts.forEach(function(b){
+    var s = b.dataset.s;
+    if(s==="demo") cDemo++; else if(s==="seg") cSeg++; else if(s==="ok") cOk++;
+  });
+  if($("#kTot")) $("#kTot").textContent = String(sts.length);
+  if($("#kDemo")) $("#kDemo").textContent = String(cDemo);
+  if($("#kSeg")) $("#kSeg").textContent = String(cSeg);
+  if($("#kOk")) $("#kOk").textContent = String(cOk);
+}
+$$("#crmRows .crm-st").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var cur = crmCycle.findIndex(function(x){ return x.k === btn.dataset.s; });
+    var nxt = crmCycle[(cur + 1) % crmCycle.length];
+    btn.dataset.s = nxt.k;
+    btn.textContent = nxt.lbl;
+    syncCrmKpis();
+    once("crm_demo_tap", "CRM_Demo_Interact", null, { state: nxt.k }, false);
+  });
+});
+
+// 7) MICRO-EVENTOS DE FAQ
 $$("details").forEach(function(dt, i){
   dt.addEventListener("toggle", function(){
     if(dt.open){
