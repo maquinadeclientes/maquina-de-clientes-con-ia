@@ -1,246 +1,751 @@
-﻿<!DOCTYPE html>
-<html lang="es-EC">
+﻿<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init','1139251765610400');
-    fbq('track','PageView');
-    fbq('trackCustom','Demo_View',{demo:'aura-dental'});
-  </script>
-  <title>Clínica Dental Aura · Odontología Digital 3D, Quito (Demo)</title>
-  <meta name="description" content="Alineadores invisibles, escáner 3D y estética dental en Quito. Sitio concepto interactivo de Máquina de Clientes con IA.">
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600;700&family=Rubik:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="aura.css">
-  <link rel="preload" as="image" href="img/aura-alineador.webp">
-  <style>
-    .demo-back{position:fixed;left:18px;bottom:18px;z-index:75;background:rgba(7,23,25,.9);backdrop-filter:blur(10px);color:#F7F8F7;border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:99px;font:700 13px/1 Figtree,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-    .demo-back:hover{background:#7CE0D3;color:#062426;border-color:#7CE0D3}
-    .flut{display:none}
-    .fecho-produtos img{filter:drop-shadow(18px 26px 22px rgba(0,0,0,.38))}
-    .clinic-banner{background:#0A2426;padding:0 var(--margem) clamp(70px,10vh,110px)}
-    .clinic-banner-box{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);max-width:1160px;margin:0 auto}
-    .clinic-banner-box img{width:100%;aspect-ratio:21/9;object-fit:cover}
-    .clinic-banner-cap{position:absolute;left:24px;bottom:24px;background:rgba(7,23,25,.82);backdrop-filter:blur(10px);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Clínica Dental Aura · Odontología Digital 3D &amp; Estética Natural (Demo)</title>
+<meta name="description" content="Alineadores invisibles, escáner intraoral 3D y diseño natural de sonrisa sin dolor. Sitio concepto interactivo creado con Máquina de Clientes con IA.">
+
+<link rel="preload" href="img/aura-clinic-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1139251765610400');
+fbq('track','PageView');
+fbq('trackCustom','Demo_View',{demo:'aura-dental-v2'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
+
+<style>
+:root{
+  --bg:#FAF8F4;
+  --surface:#FFFFFF;
+  --surface2:#F2EFE9;
+  --ink:#0C1D20;
+  --mut:#596567;
+  --teal:#0F766E;
+  --teal-soft:rgba(15,118,110,.09);
+  --gold:#B68F54;
+  --cta1:#22C55E;
+  --cta2:#15803D;
+  --line:rgba(12,29,32,.10);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{width:min(1160px,100% - 32px);margin-inline:auto}
+
+/* Top subtle Course Demo Bar */
+.demo-strip{
+  background:#090A0E;color:#E5E7EB;border-bottom:1px solid rgba(255,255,255,.10);
+  position:sticky;top:0;z-index:50
+}
+.demo-strip .w{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 0}
+.demo-back{
+  display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:#D1D5DB;
+  text-decoration:none;white-space:nowrap
+}
+.demo-back:hover{color:#fff}
+.demo-note{display:none;font-size:.74rem;color:#9CA3AF}
+@media(min-width:760px){.demo-note{display:inline}}
+.demo-buy{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));color:#042411;
+  font-size:.75rem;font-weight:800;text-decoration:none;white-space:nowrap;
+  box-shadow:0 6px 18px -6px rgba(34,197,94,.6);transition:filter .2s,transform .18s
+}
+.demo-buy:hover{filter:brightness(1.07);transform:translateY(-1px)}
+
+/* Clinic Header */
+.clinic-nav{
+  background:rgba(250,248,244,.88);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--line);position:sticky;top:44px;z-index:40
+}
+.clinic-nav .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;background:var(--ink);color:#FAF8F4;
+  display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;letter-spacing:-.02em
+}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt b{font-size:.94rem;font-weight:800;letter-spacing:.08em;color:var(--ink)}
+.logo-txt span{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.nav-links{display:none;gap:26px;font-size:.86rem;font-weight:600;color:var(--mut)}
+.nav-links a{text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+@media(min-width:860px){.nav-links{display:flex}}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;
+  background:var(--ink);color:#FAF8F4;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;
+  transition:background .2s,transform .18s
+}
+.nav-cta:hover{background:var(--teal)}
+
+/* Typography */
+h1,h2{font-family:var(--serif);font-weight:400;line-height:.98;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--teal)}
+h1{font-size:clamp(2.5rem,9vw,4.8rem)}
+h2{font-size:clamp(2rem,6.6vw,3.5rem)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;
+  background:var(--teal-soft);border:1px solid rgba(15,118,110,.20);
+  color:var(--teal);font-size:.71rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:block}
+
+/* Buttons */
+.btn-dark{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 24px;
+  border-radius:14px;background:var(--ink);color:#FAF8F4;font:700 .93rem/1 var(--sans);
+  text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .18s,box-shadow .2s;
+  box-shadow:0 16px 32px -14px rgba(12,29,32,.55)
+}
+.btn-dark:hover{background:var(--teal);transform:translateY(-2px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 22px;
+  border-radius:14px;background:transparent;color:var(--ink);font:700 .9rem/1 var(--sans);
+  text-decoration:none;border:1.5px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s
+}
+.btn-ghost:hover{border-color:var(--ink);background:#fff}
+
+/* 1. LUXURY EDITORIAL HERO */
+.hero{padding:36px 0 54px}
+@media(min-width:900px){.hero{padding:56px 0 76px}}
+.hero-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:48px}}
+.hero-lead{font-size:.98rem;color:var(--mut);max-width:48ch;margin-top:14px;line-height:1.58}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-actions .btn-dark,.hero-actions .btn-ghost{width:100%}
+@media(min-width:520px){.hero-actions .btn-dark,.hero-actions .btn-ghost{width:auto}}
+
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)
+}
+.stat b{display:block;font-family:var(--serif);font-size:1.75rem;line-height:1;color:var(--ink)}
+.stat span{display:block;font-size:.73rem;color:var(--mut);margin-top:4px;font-weight:600}
+
+.hero-media{position:relative}
+.hero-photo-wrap{
+  border-radius:26px;overflow:hidden;border:1px solid rgba(12,29,32,.08);
+  box-shadow:0 32px 64px -26px rgba(12,29,32,.32);background:#E9E4DA
+}
+.hero-photo-wrap img{width:100%;aspect-ratio:16/11;object-fit:cover}
+@media(min-width:920px){.hero-photo-wrap img{aspect-ratio:4/3.3}}
+.hero-float{
+  position:absolute;left:14px;right:14px;bottom:14px;padding:13px 16px;border-radius:16px;
+  background:rgba(12,29,32,.84);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  border:1px solid rgba(255,255,255,.16);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.hf-left b{display:block;font-size:.82rem;font-weight:700}
+.hf-left span{display:block;font-size:.71rem;color:#C8D4D6;margin-top:1px}
+.hf-badge{
+  padding:5px 10px;border-radius:99px;background:rgba(182,143,84,.22);border:1px solid rgba(182,143,84,.55);
+  color:#F6DFAF;font-size:.7rem;font-weight:800;white-space:nowrap
+}
+
+/* 2. INTERACTIVE PROTOCOL EXPLORER */
+.sec{padding:58px 0;border-top:1px solid var(--line)}
+@media(min-width:900px){.sec{padding:84px 0}}
+.sec-head{display:grid;gap:10px;margin-bottom:28px;max-width:680px}
+.sec-head p{color:var(--mut);font-size:.95rem}
+
+.proto-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.proto-tabs button{
+  padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;
+  color:var(--mut);font:700 .82rem var(--sans);cursor:pointer;transition:all .2s var(--ease)
+}
+.proto-tabs button[aria-selected="true"]{
+  background:var(--ink);color:#FAF8F4;border-color:var(--ink);box-shadow:0 10px 22px -10px rgba(12,29,32,.55)
+}
+
+.proto-card{
+  display:grid;gap:0;border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);
+  box-shadow:0 24px 52px -30px rgba(12,29,32,.22)
+}
+@media(min-width:860px){.proto-card{grid-template-columns:1.05fr .95fr}}
+.proto-img-box{position:relative;background:#ECE7DE;min-height:260px;overflow:hidden}
+.proto-img-box img{width:100%;height:100%;object-fit:cover;transition:opacity .28s var(--ease),transform .5s var(--ease)}
+.proto-img-box img.fade{opacity:.25;transform:scale(1.03)}
+.proto-pill{
+  position:absolute;left:16px;top:16px;padding:6px 12px;border-radius:99px;
+  background:rgba(12,29,32,.82);backdrop-filter:blur(10px);color:#fff;font-size:.72rem;font-weight:700
+}
+.proto-info{padding:26px 22px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+@media(min-width:860px){.proto-info{padding:38px}}
+.proto-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.proto-meta span{
+  padding:4px 10px;border-radius:8px;background:var(--surface2);color:var(--ink);font-size:.74rem;font-weight:700
+}
+.proto-info h3{font-family:var(--serif);font-size:clamp(1.85rem,6vw,2.6rem);font-weight:400;line-height:1.04}
+.proto-info p{color:var(--mut);font-size:.93rem;margin-top:8px}
+.proto-list{list-style:none;display:grid;gap:7px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink)}
+.proto-list li::before{content:"✓ ";color:var(--teal);font-weight:800}
+
+/* 3. EDITORIAL PROMISE + NATURAL SMILE PORTRAIT */
+.exp-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.exp-grid{grid-template-columns:.88fr 1.12fr;gap:56px}}
+.portrait-frame{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 28px 56px -24px rgba(12,29,32,.28)}
+.portrait-frame img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 18%}
+.portrait-cap{
+  position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:99px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:var(--ink);font-size:.74rem;font-weight:800;
+  box-shadow:0 8px 20px rgba(0,0,0,.15)
+}
+.pillars{display:grid;gap:14px;margin-top:24px}
+.pillar{
+  display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;
+  padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line)
+}
+.p-num{
+  width:42px;height:42px;border-radius:12px;background:var(--teal-soft);color:var(--teal);
+  display:grid;place-items:center;font-weight:800;font-size:.85rem
+}
+.pillar h4{font-size:.98rem;font-weight:800;color:var(--ink)}
+.pillar p{font-size:.87rem;color:var(--mut);margin-top:3px}
+
+/* 4. INTERACTIVE APPOINTMENT & WHATSAPP SIMULATOR */
+.book-wrap{
+  border-radius:28px;background:var(--ink);color:#FAF8F4;padding:28px 20px;
+  box-shadow:0 30px 64px -26px rgba(12,29,32,.55);display:grid;gap:26px
+}
+@media(min-width:860px){.book-wrap{grid-template-columns:1.1fr .9fr;padding:44px;gap:40px;align-items:start}}
+.book-wrap h2{color:#fff}
+.book-wrap h2 em{color:#5EEAD4}
+.book-sub{color:#B8C7CA;font-size:.92rem;margin-top:8px}
+.step-lbl{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5EEAD4;margin:18px 0 9px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:9px 14px;border-radius:11px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);
+  color:#E5ECEE;font:600 .82rem var(--sans);cursor:pointer;transition:all .18s
+}
+.chip[aria-pressed="true"]{background:#5EEAD4;color:#052826;border-color:#5EEAD4;font-weight:800}
+.name-inp{
+  width:100%;padding:12px 15px;border-radius:12px;background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(255,255,255,.16);color:#fff;font:500 .9rem var(--sans);outline:none
+}
+.name-inp:focus{border-color:#5EEAD4}
+
+.wa-card{
+  border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:22px;display:flex;flex-direction:column;gap:14px
+}
+.wa-head{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;font-weight:700;color:#5EEAD4;text-transform:uppercase;letter-spacing:.08em}
+.wa-bubble{
+  padding:15px;border-radius:14px;background:#0F2E2A;border:1px solid rgba(94,234,212,.25);
+  font-size:.86rem;line-height:1.52;color:#EBF7F5;white-space:pre-line
+}
+.btn-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:13px;
+  background:#5EEAD4;color:#042422;font:800 .9rem var(--sans);border:0;cursor:pointer;transition:filter .2s,transform .18s
+}
+.btn-wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.wa-note{font-size:.73rem;color:#99AFB3;text-align:center}
+
+/* 5. REVIEWS + FAQ */
+.rev-grid{display:grid;gap:14px}
+@media(min-width:780px){.rev-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.rev{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.9rem}
+.rev p{font-size:.89rem;color:var(--ink);line-height:1.55}
+.rev footer{font-size:.78rem;color:var(--mut);font-weight:700}
+
+.faq-list{max-width:780px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:700;font-size:.95rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--teal);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
+
+/* 6. COURSE CONVERSION CLOSER (ELECTRIC EMERALD) */
+.course-closer{
+  background:#090A0E;color:#fff;padding:56px 0 64px;border-top:1px solid rgba(255,255,255,.10)
+}
+.cc-box{
+  max-width:860px;margin-inline:auto;padding:30px 22px;border-radius:26px;text-align:center;
+  background:linear-gradient(180deg,#12171D 0%,#0B0D12 100%);
+  border:1px solid rgba(34,197,94,.38);box-shadow:0 28px 60px -24px rgba(0,0,0,.9)
+}
+@media(min-width:640px){.cc-box{padding:42px 38px}}
+.cc-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;
+  background:rgba(34,197,94,.14);border:1px solid rgba(74,222,128,.35);color:#86EFAC;
+  font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px
+}
+.cc-box h2{color:#fff;font-size:clamp(1.9rem,6vw,3rem)}
+.cc-box h2 em{color:#4ADE80}
+.cc-box p{color:#C1C7D0;font-size:.93rem;max-width:54ch;margin:10px auto 22px}
+.btn-emerald{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 28px;
+  border-radius:14px;background:linear-gradient(180deg,var(--cta1) 0%,var(--cta2) 100%);
+  color:#042411;font:800 .98rem/1.15 var(--sans);text-decoration:none;
+  box-shadow:0 18px 36px -12px rgba(34,197,94,.75),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:filter .2s,transform .18s;width:100%;max-width:410px
+}
+.btn-emerald:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.cc-trust{font-size:.75rem;color:#9CA3AF;margin-top:12px}
+.cc-disc{font-size:.74rem;color:#6B7280;margin-top:26px;text-align:center}
+
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:.84rem;font-weight:700;
+  box-shadow:0 16px 36px rgba(0,0,0,.35);border:1px solid rgba(94,234,212,.35)
+}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
 
-<a class="demo-back" href="../index.html#ejemplos">← Volver a Máquina de Clientes con IA</a>
-
-<nav class="menu" aria-label="Principal">
-  <a class="marca" href="#topo">AURA</a>
-  <div class="menu-links">
-    <a href="#linha">Protocolos</a>
-    <a href="#monte">Tu valoración</a>
-    <a href="#destaque">Tecnología 3D</a>
-  </div>
-  <a class="menu-selecao" href="#fecho">Tu plan <b id="conta-selecao">0</b></a>
-  <a class="botao botao-acento" href="../index.html#oferta">Crear sitios así (US$12)</a>
-</nav>
-
-<main>
-<header class="topo" id="topo" data-variante="1">
-  <div class="topo-fundo" aria-hidden="true">
-    <div class="topo-brilho"></div>
-    <div class="palavra">AURA</div>
-    <div class="faixa-curva"></div>
-  </div>
-
-  <div class="vaga" id="vaga">
-    <div class="viajante" id="viajante">
-      <img class="produto ativo" data-v="1" data-inteiro src="img/aura-alineador.webp" alt="Alineadores Invisibles Aura">
-      <img class="produto" data-v="2" data-inteiro src="img/aura-escaner.webp" alt="Escáner Intraoral 3D">
-      <img class="produto" data-v="3" data-inteiro src="img/aura-estetica.webp" alt="Estética y Blanqueamiento Aura">
-    </div>
-  </div>
-
-  <div class="topo-texto">
-    <h1 class="rotulo">Clínica Dental Aura <span>· Quito, La Carolina</span></h1>
-    <div class="variante-textos">
-      <div class="variante-texto ativo" data-v="1">
-        <p class="variante-nome">Alineadores <em>Invisibles</em></p>
-        <p class="variante-desc">Ortodoncia transparente diseñada en 3D. Sin brackets metálicos y con simulación antes de empezar.</p>
-      </div>
-      <div class="variante-texto" data-v="2">
-        <p class="variante-nome">Escáner <em>Digital 3D</em></p>
-        <p class="variante-desc">Diagnóstico completo en 5 minutos sin pastas ni moldes incómodos. Ves tu sonrisa en pantalla al instante.</p>
-      </div>
-      <div class="variante-texto" data-v="3">
-        <p class="variante-nome">Estética <em>Conservadora</em></p>
-        <p class="variante-desc">Blanqueamiento sin sensibilidad y carillas naturales que respetan la estructura real de tus dientes.</p>
-      </div>
-    </div>
-    <div class="topo-acoes">
-      <a class="botao botao-acento" href="#linha">Elegir mi tratamiento</a>
-    </div>
-  </div>
-
-  <div class="topo-lado">
-    <p class="lado-titulo">Tres pilares <br>de precisión</p>
-    <div class="trocador" role="group" aria-label="Cambiar el tratamiento destacado">
-      <button type="button" data-v="1" data-cor="#0E4B4E" data-cor-luz="#1E7D82" aria-pressed="true"><img src="img/aura-alineador.webp" alt=""><span>Alineadores 3D</span></button>
-      <button type="button" data-v="2" data-cor="#142E4C" data-cor-luz="#2A5A8F" aria-pressed="false"><img src="img/aura-escaner.webp" alt=""><span>Escáner 3D</span></button>
-      <button type="button" data-v="3" data-cor="#4A3D31" data-cor-luz="#856E58" aria-pressed="false"><img src="img/aura-estetica.webp" alt=""><span>Estética Dental</span></button>
-    </div>
-  </div>
-</header>
-
-<section class="apresenta" id="apresenta">
-  <div class="parada" id="parada-1" data-parada>
-    <img class="produto ativo" data-v="1" data-inteiro src="img/aura-alineador.webp" alt="" loading="lazy">
-    <img class="produto" data-v="2" data-inteiro src="img/aura-escaner.webp" alt="" loading="lazy">
-    <img class="produto" data-v="3" data-inteiro src="img/aura-estetica.webp" alt="" loading="lazy">
-  </div>
-  <div class="apresenta-texto">
-    <h2 class="titulo" data-letras>Precisión digital <em>sin dolor.</em></h2>
-    <p class="mao" data-revela="surgir" data-atraso="250">todo explicado antes de empezar</p>
-    <ul class="pontos">
-      <li data-revela="subir"><b>1</b><div><strong>Simulación en primera cita</strong><span>Ves el plan paso a paso en pantalla antes de aprobar nada.</span></div></li>
-      <li data-revela="subir" data-atraso="120"><b>2</b><div><strong>Presupuesto cerrado</strong><span>Sin cobros sorpresa ni tratamientos que no necesitas.</span></div></li>
-      <li data-revela="subir" data-atraso="240"><b>3</b><div><strong>Citas puntuales por WhatsApp</strong><span>Confirmación rápida y recordatorio automático cada 6 meses.</span></div></li>
-    </ul>
-  </div>
-</section>
-
-<div class="clinic-banner">
-  <div class="clinic-banner-box" data-revela="subir">
-    <img src="img/aura-hero.webp" alt="Consultorio minimalista Clínica Dental Aura en Quito" loading="lazy">
-    <span class="clinic-banner-cap">Consultorio La Carolina · Quito · Luz natural y equipamiento digital 3D</span>
+<!-- TOP COURSE DEMO BAR -->
+<div class="demo-strip">
+  <div class="w">
+    <a class="demo-back" href="../index.html#ejemplos">← Volver a Máquina de Clientes con IA</a>
+    <span class="demo-note">Sitio demo clínico creado con IA en 15–20 min</span>
+    <a class="demo-buy" data-checkout href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Crear sitios así · US$12 →</a>
   </div>
 </div>
 
-<section class="linha" id="linha">
-  <div class="linha-topo">
-    <h2 class="titulo tinta" data-letras>Nuestros protocolos</h2>
-    <p class="mao mao-escura" data-revela="surgir" data-atraso="250">toca el + para sumar a tu consulta</p>
+<!-- CLINIC NAVBAR -->
+<header class="clinic-nav">
+  <div class="w">
+    <a class="logo" href="#inicio">
+      <span class="logo-mark">A</span>
+      <span class="logo-txt"><b>AURA</b><span>Odontología Digital 3D</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación clínica">
+      <a href="#protocolos">Protocolos</a>
+      <a href="#experiencia">Tecnología 3D</a>
+      <a href="#agendar">Simular cita</a>
+      <a href="#opiniones">Pacientes</a>
+    </nav>
+    <a class="nav-cta" href="#agendar">Agendar cita 3D →</a>
   </div>
-  <div class="cartoes">
-    <article class="cartao" style="--cor:#0E4B4E">
-      <div class="cartao-produto">
-        <img src="img/aura-alineador.webp" alt="Alineadores Invisibles" data-inteiro loading="lazy">
-      </div>
-      <p class="cartao-linha">Ortodoncia Digital</p>
-      <h3>Alineadores 3D</h3>
-      <p>Removibles, transparentes y cómodos. Controles rápidos cada mes.</p>
-      <button type="button" class="mais" data-item="Valoración de Alineadores 3D" aria-pressed="false" aria-label="Añadir Alineadores"></button>
-    </article>
-    <article class="cartao" style="--cor:#142E4C">
-      <div class="cartao-produto">
-        <img src="img/aura-escaner.webp" alt="Escáner Intraoral 3D" data-inteiro loading="lazy">
-      </div>
-      <p class="cartao-linha">Diagnóstico 5 min</p>
-      <h3>Escáner 3D</h3>
-      <p>Mapa digital exacto de tu sonrisa sin moldes ni molestias.</p>
-      <button type="button" class="mais" data-item="Diagnóstico con Escáner 3D" aria-pressed="false" aria-label="Añadir Escáner 3D"></button>
-    </article>
-    <article class="cartao" style="--cor:#4A3D31">
-      <div class="cartao-produto">
-        <img src="img/aura-estetica.webp" alt="Blanqueamiento y Carillas" data-inteiro loading="lazy">
-      </div>
-      <p class="cartao-linha">Estética Natural</p>
-      <h3>Blanqueamiento</h3>
-      <p>Aclaramiento progresivo respetando el esmalte y sin sensibilidad.</p>
-      <button type="button" class="mais" data-item="Blanqueamiento Conservador" aria-pressed="false" aria-label="Añadir Blanqueamiento"></button>
-    </article>
-  </div>
-</section>
+</header>
 
-<section class="monte" id="monte">
-  <div class="monte-palavra" aria-hidden="true"><span>SONRISA</span></div>
-  <div class="monte-grade">
-    <div class="monte-produto">
-      <div class="monte-zona" id="monte-zona" aria-hidden="true"></div>
-      <img class="ativo" data-v="1" src="img/aura-alineador.webp" alt="Alineadores" data-inteiro loading="lazy">
-      <img data-v="2" src="img/aura-escaner.webp" alt="Escáner 3D" data-inteiro loading="lazy">
-      <img data-v="3" src="img/aura-estetica.webp" alt="Estética" data-inteiro loading="lazy">
-    </div>
-    <div class="monte-lado">
-      <h2 class="titulo tinta" data-letras>Arma tu cita</h2>
-      <p class="mao mao-escura" data-revela="surgir" data-atraso="250">selecciona lo que quieres evaluar</p>
-      <div class="opcoes" role="group" aria-label="Opciones de valoración">
-        <button type="button" data-img="img/aura-escaner.webp" data-nome="Escáner 3D"><img src="img/aura-escaner.webp" alt="" loading="lazy">Escáner 3D</button>
-        <button type="button" data-img="img/aura-alineador.webp" data-nome="Simulación alineadores"><img src="img/aura-alineador.webp" alt="" loading="lazy">Simulación 3D</button>
-        <button type="button" data-img="img/aura-estetica.webp" data-nome="Limpieza ultrasónica"><img src="img/aura-estetica.webp" alt="" loading="lazy">Limpieza suave</button>
-        <button type="button" data-img="img/aura-estetica.webp" data-nome="Presupuesto en cuotas"><img src="img/aura-estetica.webp" alt="" loading="lazy">Plan de cuotas</button>
+<main id="inicio">
+<!-- 1. LUXURY EDITORIAL HERO -->
+<section class="hero">
+  <div class="w">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i>Odontología digital 3D · Sin dolor</p>
+        <h1>Tu sonrisa diseñada en 3D <em>antes de empezar.</em></h1>
+        <p class="hero-lead">Ortodoncia invisible, carillas conservadoras y escaneo intraoral en 5 minutos — sin pastas ni moldes incómodos. Visualizas tu resultado en pantalla desde la primera cita.</p>
+        <div class="hero-actions">
+          <a class="btn-dark" href="#agendar">Simular mi valoración 3D →</a>
+          <a class="btn-ghost" href="#protocolos">Explorar tratamientos</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4.9 ★</b><span>Satisfacción pacientes</span></div>
+          <div class="stat"><b>5 min</b><span>Escáner digital 3D</span></div>
+          <div class="stat"><b>0%</b><span>Moldes incómodos</span></div>
+        </div>
       </div>
-      <p class="monte-resumo" aria-live="polite"><span>Tu consulta:</span> <b id="monte-texto" data-base="Alineadores 3D">Alineadores 3D, clásico</b></p>
-      <div class="monte-acoes">
-        <button type="button" class="botao botao-escuro" id="monte-guardar">Guardar en mi plan</button>
-        <button type="button" class="botao botao-fio-escuro" id="monte-limpar">Empezar de nuevo</button>
+
+      <div class="hero-media">
+        <div class="hero-photo-wrap">
+          <img src="img/aura-clinic-hero.webp" width="1280" height="720" fetchpriority="high" decoding="sync" alt="Consultorio minimalista Clínica Dental Aura con escáner 3D">
+        </div>
+        <div class="hero-float">
+          <div class="hf-left">
+            <b>Suite Clínica Aura · Tecnología 3D</b>
+            <span>Luz natural · Diagnóstico digital en primera visita</span>
+          </div>
+          <span class="hf-badge">Cita 15 min</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="destaque" id="destaque" data-presa data-telas="2.4" data-etapas="4">
-  <div class="palco">
-    <div class="destaque-miolo">
-      <div class="destaque-texto">
-        <p class="cartao-linha">Experiencia Aura</p>
-        <h2 class="titulo">Tu primera visita <em>en 4 pasos</em></h2>
-        <ul class="acende">
-          <li>Escáner 3D sin moldes</li>
-          <li>Simulación en pantalla</li>
-          <li>Presupuesto transparente</li>
-          <li>Seguimiento WhatsApp</li>
-        </ul>
+<!-- 2. INTERACTIVE 4-PROTOCOL EXPLORER -->
+<section class="sec" id="protocolos">
+  <div class="w">
+    <div class="sec-head">
+      <p class="eyebrow"><i aria-hidden="true"></i>Especialidades clínicas</p>
+      <h2>Protocolos pensados para <em>verse 100% naturales.</em></h2>
+      <p>Selecciona cualquier tratamiento para conocer tiempos, comodidad y detalles exactos antes de agendar tu valoración.</p>
+    </div>
+
+    <div class="proto-tabs" role="tablist" aria-label="Tratamientos dentales">
+      <button type="button" role="tab" aria-selected="true" data-proto="alineadores">01 · Alineadores 3D</button>
+      <button type="button" role="tab" aria-selected="false" data-proto="carillas">02 · Diseño de Sonrisa</button>
+      <button type="button" role="tab" aria-selected="false" data-proto="escaner">03 · Escáner Digital 3D</button>
+      <button type="button" role="tab" aria-selected="false" data-proto="blanqueamiento">04 · Blanqueamiento Suave</button>
+    </div>
+
+    <article class="proto-card">
+      <div class="proto-img-box">
+        <span class="proto-pill" id="pPill">Ortodoncia Invisible</span>
+        <img id="pImg" src="img/aura-aligner-3d.webp" width="960" height="720" loading="lazy" decoding="async" alt="Alineador invisible 3D en estuche de lujo">
       </div>
-      <div class="destaque-produto">
-        <img src="img/aura-escaner.webp" alt="Escáner Intraoral 3D" data-inteiro loading="lazy" data-gira>
+      <div class="proto-info">
+        <div>
+          <div class="proto-meta">
+            <span id="pTime">Duración: 6 a 14 meses</span>
+            <span id="pComfort">Comodidad: Sin brackets</span>
+          </div>
+          <h3 id="pTitle">Alineadores Invisibles 3D</h3>
+          <p id="pDesc">Férulas transparentes hechas a medida con impresión 3D de alta precisión. Removibles para comer y cepillarte, con simulación completa del movimiento dental desde el día uno.</p>
+          <ul class="proto-list" id="pList">
+            <li>Simulación digital 3D del antes y después en la 1ª cita</li>
+            <li>Controles rápidos cada 4 a 6 semanas sin urgencias por alambres</li>
+            <li>Plan de pago cerrado en cuotas sin intereses ocultos</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn-dark" href="#agendar" id="pSelectBtn">Evaluar este protocolo en mi cita →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 3. EDITORIAL EXPERIENCE + NATURAL SMILE -->
+<section class="sec" id="experiencia">
+  <div class="w">
+    <div class="exp-grid">
+      <div class="portrait-frame">
+        <img src="img/aura-smile-portrait.webp" width="840" height="1120" loading="lazy" decoding="async" alt="Sonrisa natural diseñada en Clínica Dental Aura">
+        <span class="portrait-cap">Estética conservadora · Resultado natural</span>
+      </div>
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i>Experiencia sin estrés</p>
+        <h2>Claridad total <em>desde tu primera visita.</em></h2>
+        <p class="hero-lead" style="margin-top:10px">Olvida la incertidumbre de los consultorios tradicionales. En Aura cada diagnóstico se muestra en pantalla en alta definición para que decidas con total tranquilidad.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="p-num">01</span>
+            <div>
+              <h4>Escaneo 3D en 5 minutos</h4>
+              <p>Cámara intraoral de alta precisión que reemplaza las pastas y moldes tradicionales.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="p-num">02</span>
+            <div>
+              <h4>Presupuesto cerrado por escrito</h4>
+              <p>Conoces tiempos exactos, sesiones y costo total antes de aprobar cualquier paso.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="p-num">03</span>
+            <div>
+              <h4>Seguimiento puntual por WhatsApp</h4>
+              <p>Citas sin salas de espera llenas y acompañamiento directo con tu especialista.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="fecho" id="fecho">
-  <p class="selo-fecho" data-revela="surgir">Sector La Carolina · Quito, Ecuador</p>
-  <h2 class="titulo" data-letras>Agenda tu cita <em>hoy mismo</em></h2>
-  <div class="fecho-produtos">
-    <img src="img/aura-escaner.webp" alt="Escáner 3D" data-revela="subir" data-inteiro loading="lazy">
-    <img src="img/aura-alineador.webp" alt="Alineadores 3D" data-revela="subir" data-atraso="140" data-inteiro loading="lazy">
-    <img src="img/aura-estetica.webp" alt="Estética" data-revela="subir" data-atraso="280" data-inteiro loading="lazy">
+<!-- 4. INTERACTIVE APPOINTMENT SIMULATOR -->
+<section class="sec" id="agendar">
+  <div class="w">
+    <div class="book-wrap">
+      <div>
+        <p class="eyebrow" style="background:rgba(94,234,212,.14);border-color:rgba(94,234,212,.3);color:#5EEAD4">Reserva sin fricción</p>
+        <h2>Prepara tu cita <em>en 20 segundos.</em></h2>
+        <p class="book-sub">Elige tu objetivo y horario ideal para generar tu mensaje directo de WhatsApp listo para confirmar valoración.</p>
+
+        <span class="step-lbl">1. ¿Qué te gustaría mejorar?</span>
+        <div class="chips" id="goalChips">
+          <button type="button" class="chip" aria-pressed="true" data-val="Alineadores Invisibles 3D">Alineadores 3D</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="Diseño de Sonrisa y Carillas">Diseño de Sonrisa</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="Blanqueamiento Láser Suave">Blanqueamiento</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="Diagnóstico Digital con Escáner 3D">Escáner 3D</button>
+        </div>
+
+        <span class="step-lbl">2. Horario preferido</span>
+        <div class="chips" id="timeChips">
+          <button type="button" class="chip" aria-pressed="true" data-val="Mañana (09h – 12h)">Mañana · 09h–12h</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="Tarde (14h – 18h)">Tarde · 14h–18h</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="Sábado (09h – 13h)">Sábado · 09h–13h</button>
+        </div>
+
+        <span class="step-lbl">3. Tu nombre (opcional)</span>
+        <input type="text" class="name-inp" id="patientName" placeholder="Ej: Camila, Martín, Sofía...">
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <span>Vista previa · Mensaje WhatsApp</span>
+          <span>● Listo</span>
+        </div>
+        <div class="wa-bubble" id="waPreview"></div>
+        <button type="button" class="btn-wa" id="copyWaBtn">Copiar mensaje de cita para WhatsApp →</button>
+        <p class="wa-note">Sitio demostrativo: al implementar en una clínica real, este botón abre directo el WhatsApp del consultorio.</p>
+      </div>
+    </div>
   </div>
-  <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Tu plan está vacío. Toca el + en cualquier protocolo para prepararlo para WhatsApp.</p>
-  <div class="fecho-acoes">
-    <a class="botao botao-acento" href="../index.html#oferta">Aprender a crear sitios así por US$12 →</a>
-    <button type="button" class="botao botao-fio" id="copiar-selecao">Copiar mi plan</button>
+</section>
+
+<!-- 5. PATIENT REVIEWS + FAQ -->
+<section class="sec" id="opiniones">
+  <div class="w">
+    <div class="sec-head">
+      <p class="eyebrow"><i aria-hidden="true"></i>Confianza real</p>
+      <h2>Lo que dicen quienes ya vivieron <em>la experiencia Aura.</em></h2>
+    </div>
+    <div class="rev-grid">
+      <article class="rev">
+        <div>
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <p style="margin-top:10px">"Me aterraba ir al dentista por malas experiencias. Aquí el escáner 3D duró 5 minutos, vi cómo quedarían mis dientes en pantalla y no sentí ninguna molestia."</p>
+        </div>
+        <footer>Camila R. · Alineadores Invisibles 3D</footer>
+      </article>
+      <article class="rev">
+        <div>
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <p style="margin-top:10px">"Buscaba carillas que no se vieran artificiales ni demasiado blancas. El resultado quedó súper natural y el presupuesto fue exactamente lo acordado."</p>
+        </div>
+        <footer>Martín G. · Diseño Conservador</footer>
+      </article>
+      <article class="rev">
+        <div>
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <p style="margin-top:10px">"Desde agendar por WhatsApp hasta entrar al consultorio, todo es puntual y tranquilo. Parece un spa boutique más que una clínica tradicional."</p>
+        </div>
+        <footer>Sofía V. · Blanqueamiento Láser</footer>
+      </article>
+    </div>
+
+    <div class="sec-head" style="margin-top:58px;margin-bottom:18px">
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>¿El diagnóstico con escáner 3D duele o usa moldes con pasta?</summary><p>No. Utilizamos un escáner óptico intraoral que toma miles de fotografías por segundo sin tocar tus encías ni usar masas incómodas.</p></details>
+      <details><summary>¿Cuánto tarda en verse la simulación de mis alineadores?</summary><p>En tu misma cita de valoración puedes visualizar una proyección inicial en pantalla y resolver todas tus dudas con el especialista.</p></details>
+      <details><summary>¿El blanqueamiento genera sensibilidad dental?</summary><p>Nuestro protocolo láser suave incluye desensibilizante mineral antes y después de la sesión para proteger el esmalte.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. COURSE CONVERSION CLOSER -->
+<section class="course-closer">
+  <div class="w">
+    <div class="cc-box">
+      <span class="cc-pill">● Hecho con Máquina de Clientes con IA</span>
+      <h2>¿Te imaginas entregar sitios así a clínicas en <em>15–20 minutos?</em></h2>
+      <p>Una clínica odontológica suele pagar entre <strong>US$200 y US$400</strong> por una presencia web de este nivel. Aprende a crearla sin programar con nuestro Agente de Sitios + CRM + 5 servicios.</p>
+      <a class="btn-emerald" data-checkout href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Sí, quiero crear sitios así · US$12 →</a>
+      <p class="cc-trust">🔒 Pago único en tu moneda local · Acceso inmediato · 7 días de garantía Hotmart</p>
+    </div>
+    <p class="cc-disc">Clínica Dental Aura es un sitio concepto demostrativo creado con Máquina de Clientes con IA. Clínica y testimonios ficticios con fines ilustrativos.</p>
   </div>
 </section>
 </main>
 
-<footer class="rodape">
-  <div class="rodape-colunas">
-    <div>
-      <p class="marca">AURA DENTAL</p>
-      <p>Odontología estética y digital en Quito, Ecuador.</p>
-    </div>
-    <div>
-      <h3>Protocolos</h3>
-      <a href="#linha">Alineadores 3D</a>
-      <a href="#linha">Escáner Digital</a>
-      <a href="#linha">Estética Dental</a>
-    </div>
-    <div>
-      <h3>Aviso</h3>
-      <p class="aviso">Sitio concepto demostrativo creado con Máquina de Clientes con IA. Clínica ficticia; imágenes generadas con IA.</p>
-    </div>
-  </div>
-  <div class="rodape-palavra" aria-hidden="true">AURA</div>
-</footer>
+<div class="toast" id="toast" role="status" hidden></div>
 
-<div class="recado" id="recado" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var PROTOCOLS = {
+    alineadores: {
+      pill: "Ortodoncia Invisible",
+      time: "Duración: 6 a 14 meses",
+      comfort: "Comodidad: Sin brackets",
+      title: "Alineadores Invisibles 3D",
+      desc: "Férulas transparentes hechas a medida con impresión 3D de alta precisión. Removibles para comer y cepillarte, con simulación completa del movimiento dental desde el día uno.",
+      img: "img/aura-aligner-3d.webp",
+      goal: "Alineadores Invisibles 3D",
+      list: [
+        "Simulación digital 3D del antes y después en la 1ª cita",
+        "Controles rápidos cada 4 a 6 semanas sin urgencias por alambres",
+        "Plan de pago cerrado en cuotas sin intereses ocultos"
+      ]
+    },
+    carillas: {
+      pill: "Estética Conservadora",
+      time: "Duración: 2 sesiones",
+      comfort: "Desgaste mínimo",
+      title: "Diseño de Sonrisa Natural",
+      desc: "Carillas ultrafinas que armonizan forma, proporción y tono respetando la estructura natural de tu diente. Sin aspecto artificial ni tonos exagerados.",
+      img: "img/aura-smile-portrait.webp",
+      goal: "Diseño de Sonrisa y Carillas",
+      list: [
+        "Prueba estética (Mock-up) en boca antes de fabricar las piezas",
+        "Tono marfil natural adaptado a tus facciones",
+        "Cerámica de alta durabilidad y brillo estable"
+      ]
+    },
+    escaner: {
+      pill: "Tecnología Intraoral",
+      time: "Duración: 5 minutos",
+      comfort: "0% pastas ni moldes",
+      title: "Escáner Digital 3D",
+      desc: "Mapa tridimensional exacto de toda tu boca en alta definición para detectar desgastes, mordida y planificar cualquier tratamiento con precisión milimétrica.",
+      img: "img/aura-clinic-hero.webp",
+      goal: "Diagnóstico Digital con Escáner 3D",
+      list: [
+        "Visualización inmediata en pantalla junto a tu especialista",
+        "Sin náuseas ni impresiones incómodas con silicona",
+        "Incluye informe digital claro y presupuesto transparente"
+      ]
+    },
+    blanqueamiento: {
+      pill: "Luminosidad Clínica",
+      time: "Duración: 45 minutos",
+      comfort: "Protocolo antisensibilidad",
+      title: "Blanqueamiento Láser Suave",
+      desc: "Aclaramiento clínico progresivo que elimina manchas de café y vino recuperando la luminosidad natural del esmalte sin dolor ni sensibilidad posterior.",
+      img: "img/aura-smile-portrait.webp",
+      goal: "Blanqueamiento Láser Suave",
+      list: [
+        "Gel de pH neutro + remineralización protectora incluida",
+        "Resultados visibles desde la primera sesión de 45 min",
+        "Guía de cuidados simples para prolongar el tono"
+      ]
+    }
+  };
 
-<script src="paramo.js" defer></script>
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+
+  // 1) Interactive protocol tabs
+  var currentGoal = "Alineadores Invisibles 3D";
+  var currentTime = "Mañana (09h – 12h)";
+
+  function setProtocol(key){
+    var p = PROTOCOLS[key];
+    if(!p) return;
+    $$(".proto-tabs button").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.proto === key)); });
+    var img = $("#pImg");
+    img.classList.add("fade");
+    setTimeout(function(){
+      img.src = p.img;
+      img.alt = p.title;
+      img.classList.remove("fade");
+    }, 150);
+    $("#pPill").textContent = p.pill;
+    $("#pTime").textContent = p.time;
+    $("#pComfort").textContent = p.comfort;
+    $("#pTitle").textContent = p.title;
+    $("#pDesc").textContent = p.desc;
+    $("#pList").innerHTML = p.list.map(function(i){ return "<li>"+i+"</li>"; }).join("");
+    $("#pSelectBtn").dataset.goal = p.goal;
+  }
+
+  $$(".proto-tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ setProtocol(b.dataset.proto); });
+  });
+
+  $("#pSelectBtn").addEventListener("click", function(){
+    var g = this.dataset.goal || "Alineadores Invisibles 3D";
+    currentGoal = g;
+    $$("#goalChips .chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c.dataset.val === g)); });
+    updatePreview();
+  });
+
+  // 2) Interactive WhatsApp Appointment Builder
+  function updatePreview(){
+    var name = ($("#patientName").value || "").trim();
+    var intro = name ? ("Hola Clínica Aura, soy " + name + ".") : "Hola Clínica Aura,";
+    $("#waPreview").textContent =
+      intro + "\n" +
+      "Me gustaría agendar una valoración 3D para:\n" +
+      "• Tratamiento: " + currentGoal + "\n" +
+      "• Horario preferido: " + currentTime + "\n\n" +
+      "¿Qué disponibilidad tienen esta semana?";
+  }
+
+  $$("#goalChips .chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      currentGoal = c.dataset.val;
+      $$("#goalChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", String(x === c)); });
+      updatePreview();
+    });
+  });
+
+  $$("#timeChips .chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      currentTime = c.dataset.val;
+      $$("#timeChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", String(x === c)); });
+      updatePreview();
+    });
+  });
+
+  $("#patientName").addEventListener("input", updatePreview);
+  updatePreview();
+
+  var toastTimer;
+  function showToast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, 2800);
+  }
+
+  $("#copyWaBtn").addEventListener("click", function(){
+    var txt = $("#waPreview").textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        showToast("✓ Mensaje de cita copiado — listo para WhatsApp");
+      }).catch(function(){ showToast("✓ Mensaje listo para copiar"); });
+    } else {
+      showToast("✓ Mensaje listo para copiar");
+    }
+  });
+
+  // 3) Direct Hotmart Checkout + 7-Day UTM/SCK Persistence
+  var CHECKOUT = "https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10";
+  var utmKeys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck"];
+  var q = new URLSearchParams(location.search);
+  var utms = {};
+  try {
+    var ls = JSON.parse(localStorage.getItem("mcia_utms_v2") || "{}");
+    if(ls && ls.exp && ls.exp > Date.now() && ls.data) utms = Object.assign({}, ls.data);
+  } catch(e){}
+  try { utms = Object.assign(utms, JSON.parse(sessionStorage.getItem("mcia_utms") || "{}")); } catch(e){}
+  utmKeys.forEach(function(k){ var v = q.get(k); if(v) utms[k] = v; });
+  if(!utms.src && utms.utm_source) utms.src = utms.utm_source;
+  if(!utms.sck && utms.utm_content) utms.sck = [utms.utm_campaign || "", utms.utm_content || ""].filter(Boolean).join("|").slice(0, 120);
+  try {
+    sessionStorage.setItem("mcia_utms", JSON.stringify(utms));
+    localStorage.setItem("mcia_utms_v2", JSON.stringify({ exp: Date.now() + 7*86400000, data: utms }));
+  } catch(e){}
+
+  var checkoutHref = CHECKOUT;
+  try {
+    var u = new URL(CHECKOUT);
+    Object.keys(utms).forEach(function(k){ if(utms[k]) u.searchParams.set(k, utms[k]); });
+    checkoutHref = u.toString();
+  } catch(e){}
+
+  $$("[data-checkout]").forEach(function(a){
+    a.href = checkoutHref;
+    a.addEventListener("click", function(){
+      if(typeof window.fbq === "function"){
+        window.fbq("trackCustom", "CTA_Click", {
+          content_name: "Máquina de Clientes con IA",
+          button_position: "demo_aura_v2_checkout",
+          value: 12,
+          currency: "USD",
+          utm_content: utms.utm_content || "direct"
+        });
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
-
