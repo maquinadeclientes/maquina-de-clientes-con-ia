@@ -368,9 +368,9 @@
 
   $$('a[href*="#oferta"]').forEach((a) => {
     a.href = checkoutHref;
-    a.style.background = "linear-gradient(180deg,#22C55E 0%,#15803D 100%)";
-    a.style.color = "#042411";
-    a.style.borderColor = "rgba(74,222,128,.6)";
+    a.style.background = "linear-gradient(180deg,#FF6B3D 0%,#E63B17 100%)";
+    a.style.color = "#FFFFFF";
+    a.style.borderColor = "rgba(255,150,110,.55)";
     a.addEventListener("click", () => {
       if (typeof window.fbq === "function") {
         window.fbq("trackCustom", "CTA_Click", {
