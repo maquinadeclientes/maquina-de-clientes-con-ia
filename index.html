@@ -93,6 +93,7 @@
   --accent2:#FF6242;
   --cta1:#FF6B3D;
   --cta2:#E63B17;
+  --gold:#E6C280;
   --ok:#34D399;
   --line:rgba(255,255,255,.10);
   --line-hi:rgba(255,255,255,.18);
@@ -229,7 +230,7 @@ header .go:hover{background:#fff}
 .price-line strong{color:#fff}
 .price-line s{color:#7C818E}
 .hero-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.73rem;color:#B2B7C4}
-.hero-proof span::before{content:"✓ ";color:#4ADE80;font-weight:800}
+.hero-proof span::before{content:"✓ ";color:var(--ok);font-weight:800}
 
 /* Cinema VSL Player: crisp portrait preview on mobile (full smiling face unobstructed!), expands smoothly to 9/16 on play */
 .player-wrap{width:100%;max-width:292px;margin-inline:auto;transition:max-width .45s var(--ease)}
@@ -369,7 +370,7 @@ header .go:hover{background:#fff}
 .ds-body h3{font-family:var(--serif);font-size:clamp(1.8rem,6.5vw,2.5rem);font-weight:400;line-height:1.02;color:#fff;margin-top:5px}
 .ds-body p{color:#BCC0CA;font-size:.9rem;margin-top:8px}
 .ds-feats{list-style:none;display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.84rem;color:#E5E7ED}
-.ds-feats li::before{content:"✓ ";color:#4ADE80;font-weight:800}
+.ds-feats li::before{content:"✓ ";color:var(--ok);font-weight:800}
 .ds-open{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;padding:12px 20px;
   border-radius:12px;background:#F5F4EF;color:#090A0E;font-weight:800;font-size:.88rem;text-decoration:none;
@@ -502,12 +503,12 @@ header .go:hover{background:#fff}
 .ledger small{display:block;color:var(--mut);font-size:.8rem;margin-top:3px;line-height:1.4}
 .ledger .val{font-family:var(--serif);font-size:1.2rem;color:var(--mut);white-space:nowrap;padding-top:1px}
 .ledger .val s{text-decoration-color:var(--accent)}
-.ledger .val.inc{font-family:var(--sans);font-size:.7rem;font-weight:800;color:#4ADE80;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ledger .val.inc{font-family:var(--sans);font-size:.69rem;font-weight:800;color:#F3D9A4;background:rgba(230,194,128,.12);border:1px solid rgba(230,194,128,.34);padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
 
 .total-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;padding:24px 0 20px;border-bottom:1px solid var(--line)}
 .total-left span{display:block;font-size:.8rem;color:var(--mut)}
 .total-left s{font-family:var(--serif);font-size:1.6rem;color:#8E929E}
-.total-left .save{margin-top:5px;color:#4ADE80;font-weight:700;font-size:.82rem}
+.total-left .save{margin-top:5px;color:var(--gold);font-weight:700;font-size:.82rem}
 .total-price{font-family:var(--serif);font-size:clamp(4rem,15vw,6rem);line-height:.84;color:#fff;letter-spacing:-.03em}
 .total-price sup{font-family:var(--sans);font-size:.28em;vertical-align:top;position:relative;top:.38em;margin-right:.12em;color:var(--accent2);font-weight:800}
 
@@ -515,16 +516,17 @@ header .go:hover{background:#fff}
 .offer-cta .btn{width:100%;min-height:58px;font-size:.96rem;padding:14px 18px}
 @media(min-width:640px){.offer-cta .btn{min-height:62px;font-size:1.04rem}}
 .pay-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:.77rem;color:#B8BCC6}
-.pay-badges span::before{content:"✓ ";color:#4ADE80;font-weight:800}
+.pay-badges span::before{content:"✓ ";color:var(--ok);font-weight:800}
 
 .guar-strip{
   margin-top:22px;padding:22px 20px;border-radius:18px;
-  background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(17,19,26,.95) 55%);
-  border:1px solid rgba(34,197,94,.24);
-  display:grid;gap:12px;align-items:center
+  background:linear-gradient(135deg,rgba(230,194,128,.10),rgba(17,19,26,.96) 58%);
+  border:1px solid rgba(230,194,128,.32);
+  display:grid;gap:12px;align-items:center;
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.85)
 }
 @media(min-width:680px){.guar-strip{grid-template-columns:104px 1fr;gap:24px;padding:24px 26px}}
-.g-num{font-family:var(--serif);font-size:3.8rem;line-height:.85;color:#4ADE80;text-align:center}
+.g-num{font-family:var(--serif);font-size:3.8rem;line-height:.85;color:var(--gold);text-align:center}
 .g-num small{display:block;font-family:var(--sans);font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:5px}
 .guar-strip h3{color:#fff;font-size:1.02rem;margin-bottom:4px}
 .guar-strip p{color:#C1C5CF;font-size:.86rem;line-height:1.5}
@@ -728,7 +730,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
           <div>
             <span class="ds-tag">Demo 02 · Gastronomía al Carbón</span>
             <h3>La Brasa de los Andes</h3>
-            <p>Carta visual con precios claros en dólares y armado rápido de orden para restaurantes que hoy solo mandan fotos borrosas.</p>
+            <p>Carta visual con precios claros y armado rápido de orden para restaurantes que hoy solo mandan fotos borrosas.</p>
             <ul class="ds-feats">
               <li>Selector en vivo entre Picaña, Smash Burger y Costilla</li>
               <li>Suma rápida de platos al carrito sin fricción</li>
