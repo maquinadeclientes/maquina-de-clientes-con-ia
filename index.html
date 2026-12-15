@@ -182,11 +182,13 @@ header{
 }
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),#FFB088);transition:width .08s linear;pointer-events:none}
 header .w{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-.brand-icon{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);object-fit:cover;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.brand-txt{display:flex;flex-direction:column;line-height:1.05}
-.brand-name{font-family:var(--sans);font-weight:800;font-size:.9rem;letter-spacing:-.02em;color:#fff;white-space:nowrap}
-.brand-sub{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+.brand-mark{width:28px;height:28px;flex:none;color:#FFFFFF;display:block;transition:transform .22s var(--ease)}
+.brand:hover .brand-mark{transform:translateY(-1px)}
+.brand-txt{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.brand-name{font-family:var(--sans);font-weight:700;font-size:.94rem;letter-spacing:-.022em;color:#F8F8F6;white-space:nowrap}
+.brand-sep{width:1px;height:14px;background:rgba(255,255,255,.22);display:block;flex:none}
+.brand-sub{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);white-space:nowrap}
 .nav{display:none;gap:26px;align-items:center}
 .nav a{text-decoration:none;font-size:.85rem;color:var(--mut);font-weight:600;transition:color .2s}
 .nav a:hover{color:#fff}
@@ -198,8 +200,8 @@ header .go{
 header .go s{color:#6A6E78;font-weight:500;font-size:.76rem}
 header .go:active{transform:scale(.96)}
 header .go:hover{background:#fff}
-@media(min-width:860px){header .w{height:66px}.brand-icon{width:36px;height:36px}.brand-name{font-size:.96rem}.nav{display:flex}}
-@media(max-width:460px){header .go s{display:none}}
+@media(min-width:860px){header .w{height:66px}.brand-mark{width:31px;height:31px}.brand-name{font-size:.98rem}.nav{display:flex}}
+@media(max-width:460px){header .go s{display:none}.brand-name{font-size:.86rem}.brand-sep,.brand-sub{display:none}}
 
 /* 1. CINEMA HERO + ADAPTIVE MOBILE VSL (100% ABOVE THE FOLD AT 375x812!) */
 .hero{
@@ -586,10 +588,16 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
 <header>
   <div class="w">
     <a class="brand" href="#main" aria-label="Máquina de Clientes con IA">
-      <img class="brand-icon" src="mark.webp" width="36" height="36" alt="" decoding="sync">
+      <svg class="brand-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <polygon points="10,84 24,16 40,16 26,84" fill="currentColor"/>
+        <polygon points="36,46 47,16 62,16 46,64" fill="currentColor"/>
+        <polygon points="58,84 72,16 90,16 76,84" fill="currentColor"/>
+        <polygon points="38,84 42,70 54,70 50,84" fill="#E53E1D"/>
+      </svg>
       <span class="brand-txt">
         <span class="brand-name">Máquina de Clientes</span>
-        <span class="brand-sub">Sistemas con IA</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">IA</span>
       </span>
     </a>
     <nav class="nav" aria-label="Secciones">
