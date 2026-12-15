@@ -238,8 +238,8 @@
     }
     if (fechoSelecao) {
       fechoSelecao.textContent = selecao.size
-        ? "Sua seleção: " + [...selecao].join(", ") + "."
-        : "Sua seleção está vazia. Toque no + de um produto pra guardar.";
+        ? "Tu selección: " + [...selecao].join(", ") + "."
+        : "Tu selección está vacía. Toca el + de cualquier opción para guardarla.";
     }
   }
   $$(".mais").forEach((b) => b.addEventListener("click", () => {
@@ -247,14 +247,14 @@
     const entrou = !selecao.has(item);
     entrou ? selecao.add(item) : selecao.delete(item);
     b.setAttribute("aria-pressed", String(entrou));
-    b.setAttribute("aria-label", (entrou ? "Tirar " : "Pôr ") + item + (entrou ? " da seleção" : " na seleção"));
+    b.setAttribute("aria-label", (entrou ? "Quitar " : "Añadir ") + item + (entrou ? " de la selección" : " a la selección"));
     atualizarSelecao();
-    avisar(entrou ? item + " entrou na sua seleção" : item + " saiu da seleção");
+    avisar(entrou ? item + " añadido a tu selección" : item + " quitado de tu selección");
   }));
   $("#copiar-selecao")?.addEventListener("click", async () => {
-    if (!selecao.size) { avisar("Sua seleção ainda está vazia"); return; }
-    const texto = "Minha seleção: " + [...selecao].join(", ");
-    try { await navigator.clipboard.writeText(texto); avisar("Seleção copiada. É só colar nas suas notas."); }
+    if (!selecao.size) { avisar("Tu selección todavía está vacía"); return; }
+    const texto = "Mi pedido: " + [...selecao].join(", ");
+    try { await navigator.clipboard.writeText(texto); avisar("Selección copiada. Lista para pegar en WhatsApp."); }
     catch { avisar(texto); }
   });
 
@@ -274,7 +274,7 @@
   }
   if (zona) {
     $$(".opcoes button").forEach((b) => b.addEventListener("click", () => {
-      if (montados.length >= LIMITE) { avisar("Já está cheio. Comece de novo pra trocar."); return; }
+      if (montados.length >= LIMITE) { avisar("Ya está completo. Limpia para cambiar."); return; }
       const img = document.createElement("img");
       img.className = "caido";
       img.src = b.dataset.img;
@@ -302,7 +302,7 @@
     });
     $("#monte-guardar")?.addEventListener("click", () => {
       const nomes = [...new Set(montados)];
-      const item = nomes.length ? base() + " com " + nomes.join(", ") : base();
+      const item = nomes.length ? base() + " con " + nomes.join(", ") : base();
       selecao.add(item);
       atualizarSelecao();
       avisar("Guardado: " + item);
@@ -336,5 +336,53 @@
     });
     medir(); // a cena presa mudou a altura da página
   }
+
+  /* ---------- 9. Checkout direto Hotmart com preservação 100% de UTMs/SCK ---------- */
+  const CHECKOUT = "https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10";
+  const utmKeys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck"];
+  const q = new URLSearchParams(location.search);
+  let utms = {};
+  try {
+    const ls = JSON.parse(localStorage.getItem("mcia_utms_v2") || "{}");
+    if (ls && ls.exp && ls.exp > Date.now() && ls.data) utms = Object.assign({}, ls.data);
+  } catch (e) {}
+  try {
+    utms = Object.assign(utms, JSON.parse(sessionStorage.getItem("mcia_utms") || "{}"));
+  } catch (e) {}
+  utmKeys.forEach((k) => { const v = q.get(k); if (v) utms[k] = v; });
+  if (!utms.src && utms.utm_source) utms.src = utms.utm_source;
+  if (!utms.sck && utms.utm_content) {
+    utms.sck = [utms.utm_campaign || "", utms.utm_content || ""].filter(Boolean).join("|").slice(0, 120);
+  }
+  try {
+    sessionStorage.setItem("mcia_utms", JSON.stringify(utms));
+    localStorage.setItem("mcia_utms_v2", JSON.stringify({ exp: Date.now() + 7 * 86400000, data: utms }));
+  } catch (e) {}
+
+  let checkoutHref = CHECKOUT;
+  try {
+    const u = new URL(CHECKOUT);
+    Object.keys(utms).forEach((k) => { if (utms[k]) u.searchParams.set(k, utms[k]); });
+    checkoutHref = u.toString();
+  } catch (e) {}
+
+  $$('a[href*="#oferta"]').forEach((a) => {
+    a.href = checkoutHref;
+    a.style.background = "linear-gradient(180deg,#22C55E 0%,#15803D 100%)";
+    a.style.color = "#042411";
+    a.style.borderColor = "rgba(74,222,128,.6)";
+    a.addEventListener("click", () => {
+      if (typeof window.fbq === "function") {
+        window.fbq("trackCustom", "CTA_Click", {
+          content_name: "Máquina de Clientes con IA",
+          button_position: "demo_direct_checkout",
+          demo_page: location.pathname.split("/").pop() || "demo",
+          value: 12,
+          currency: "USD",
+          utm_content: utms.utm_content || "direct",
+        });
+      }
+    });
+  });
 })();
 
