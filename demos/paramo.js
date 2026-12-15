@@ -1,17 +1,17 @@
-﻿/* Site de Produto â€” modelo. Â© 2026 Enzo Barbatto â€” Sparo AutomaÃ§Ãµes. Uso conforme LICENCA.md.
+/* Site de Produto — modelo. © 2026 Enzo Barbatto — Sparo Automações. Uso conforme LICENCA.md.
  *
- * Partes (cada uma funciona sozinha; apague a que o seu site nÃ£o usar):
+ * Partes (cada uma funciona sozinha; apague a que o seu site não usar):
  *   1. abertura e menu
- *   2. revelaÃ§Ãµes e tÃ­tulos que se montam letra por letra
+ *   2. revelações e títulos que se montam letra por letra
  *   3. trocador de variante: produto, flutuantes, textos e cor do "mundo" mudam juntos
- *   4. o produto que viaja com a rolagem, de parada em parada (sÃ³ no computador)
- *   5. cartÃµes: o produto salta pra cima do cartÃ£o quando ele aparece
- *   6. seleÃ§Ã£o (o "+" dos cartÃµes) e o fecho
+ *   4. o produto que viaja com a rolagem, de parada em parada (só no computador)
+ *   5. cartões: o produto salta pra cima do cartão quando ele aparece
+ *   6. seleção (o "+" dos cartões) e o fecho
  *   7. monte o seu: toque e o item cai no produto
  *   8. cena presa curta: a lista acende com a rolagem
  *
- * Regra de ouro: sem JavaScript ou com "reduzir movimento", a pÃ¡gina jÃ¡ estÃ¡
- * completa. Tudo aqui sÃ³ ANIMA o que jÃ¡ estÃ¡ visÃ­vel.
+ * Regra de ouro: sem JavaScript ou com "reduzir movimento", a página já está
+ * completa. Tudo aqui só ANIMA o que já está visível.
  */
 (() => {
   "use strict";
@@ -53,7 +53,7 @@
     aoRolarMenu();
   }
 
-  /* ---------- 2. revelaÃ§Ãµes e tÃ­tulos letra por letra ---------- */
+  /* ---------- 2. revelações e títulos letra por letra ---------- */
   $$("[data-revela][data-atraso]").forEach((el) => { el.style.transitionDelay = el.dataset.atraso + "ms"; });
   if (!reduzido) {
     $$("[data-letras]").forEach((el) => {
@@ -107,20 +107,20 @@
       setTimeout(() => el.classList.remove("saindo"), 760);
     });
     topo.dataset.variante = v;
-    // tudo que tem data-v na pÃ¡gina acompanha: produto que viaja, paradas, flutuantes e textos
+    // tudo que tem data-v na página acompanha: produto que viaja, paradas, flutuantes e textos
     $$("[data-v]").forEach((el) => { if (!el.matches(".trocador button")) el.classList.toggle("ativo", el.dataset.v === v); });
     botoesVariante.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
     const botao = botoesVariante.find((b) => b.dataset.v === v);
     if (botao?.dataset.cor) raiz.style.setProperty("--mundo", botao.dataset.cor);
     if (botao?.dataset.corLuz) raiz.style.setProperty("--mundo-luz", botao.dataset.corLuz);
-    resumoMonte(); // o "monte o seu" passa a falar da variante nova (sÃ³ roda depois que a pÃ¡gina iniciou)
+    resumoMonte(); // o "monte o seu" passa a falar da variante nova (só roda depois que a página iniciou)
   }
   function pararAutomatico() { clearInterval(automatico); automatico = null; }
   botoesVariante.forEach((b) => b.addEventListener("click", () => { pararAutomatico(); trocarVariante(b.dataset.v); }));
   if (!reduzido && botoesVariante.length > 1) {
     setTimeout(() => {
       automatico = setInterval(() => {
-        if (scrollY > 60 || document.hidden) return; // sÃ³ troca sozinho enquanto a pessoa estÃ¡ no topo
+        if (scrollY > 60 || document.hidden) return; // só troca sozinho enquanto a pessoa está no topo
         const ordem = botoesVariante.map((b) => b.dataset.v);
         trocarVariante(ordem[(ordem.indexOf(topo.dataset.variante) + 1) % ordem.length]);
       }, 4200);
@@ -137,13 +137,13 @@
   }
 
   /* ---------- 4. o produto que viaja com a rolagem ----------
-   * Paradas: a .vaga do topo e cada [data-parada], na ordem da pÃ¡gina.
-   * Medimos tudo em coordenadas do DOCUMENTO (offsetTop/offsetLeft), que nÃ£o
+   * Paradas: a .vaga do topo e cada [data-parada], na ordem da página.
+   * Medimos tudo em coordenadas do DOCUMENTO (offsetTop/offsetLeft), que não
    * mudam quando o produto se mexe. Medir com getBoundingClientRect durante a
-   * animaÃ§Ã£o dÃ¡ nÃºmeros errados, porque inclui as transformaÃ§Ãµes.
-   * Ao chegar na Ãºltima parada, o produto passa o bastÃ£o: some, e a imagem da
-   * prÃ³pria parada aparece no mesmo lugar (classe .chegou).
-   * No celular o produto nÃ£o viaja: cada seÃ§Ã£o mostra o seu, jÃ¡ no lugar. */
+   * animação dá números errados, porque inclui as transformações.
+   * Ao chegar na última parada, o produto passa o bastão: some, e a imagem da
+   * própria parada aparece no mesmo lugar (classe .chegou).
+   * No celular o produto não viaja: cada seção mostra o seu, já no lugar. */
   const viajante = $("#viajante");
   const vaga = $("#vaga");
   const paradas = $$("[data-parada]");
@@ -151,7 +151,7 @@
   let medir = () => {};
 
   if (viajante && vaga && paradas.length && !reduzido) {
-    const INCLINA = -15; // graus de inclinaÃ§Ã£o no meio do caminho (alterna o lado a cada trecho)
+    const INCLINA = -15; // graus de inclinação no meio do caminho (alterna o lado a cada trecho)
     const posicao = (el) => {
       let x = 0, y = 0, n = el;
       while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
@@ -187,7 +187,7 @@
       }
       raiz.classList.add("viagem");
       const lista = [vaga, ...paradas].map(posicao);
-      // em que rolagem cada parada fica no centro da tela (a vaga do topo Ã© a rolagem 0)
+      // em que rolagem cada parada fica no centro da tela (a vaga do topo é a rolagem 0)
       lista.forEach((p, i) => {
         p.rolagem = i === 0 ? 0 : Math.max(lista[i - 1].rolagem + 120, p.by - p.h / 2 - innerHeight / 2);
       });
@@ -204,12 +204,12 @@
     addEventListener("resize", () => medir());
     addEventListener("load", () => medir());
     if (document.fonts?.ready) document.fonts.ready.then(() => medir());
-    // imagens que carregam depois podem mexer na altura da pÃ¡gina: mede de novo
+    // imagens que carregam depois podem mexer na altura da página: mede de novo
     $$("img").forEach((img) => { if (!img.complete) img.addEventListener("load", () => medir(), { once: true }); });
     medir();
   }
 
-  /* ---------- 5. cartÃµes: o produto salta quando o cartÃ£o aparece ---------- */
+  /* ---------- 5. cartões: o produto salta quando o cartão aparece ---------- */
   const cartoes = $$(".cartao");
   if (reduzido || !("IntersectionObserver" in window)) cartoes.forEach((c) => c.classList.add("chegou"));
   else {
@@ -224,7 +224,7 @@
     cartoes.forEach((c) => obsCartao.observe(c));
   }
 
-  /* ---------- 6. seleÃ§Ã£o e fecho ---------- */
+  /* ---------- 6. seleção e fecho ---------- */
   const selecao = new Set();
   const conta = $("#conta-selecao");
   const menuSelecao = $(".menu-selecao");
@@ -238,8 +238,8 @@
     }
     if (fechoSelecao) {
       fechoSelecao.textContent = selecao.size
-        ? "Sua seleÃ§Ã£o: " + [...selecao].join(", ") + "."
-        : "Sua seleÃ§Ã£o estÃ¡ vazia. Toque no + de um produto pra guardar.";
+        ? "Sua seleção: " + [...selecao].join(", ") + "."
+        : "Sua seleção está vazia. Toque no + de um produto pra guardar.";
     }
   }
   $$(".mais").forEach((b) => b.addEventListener("click", () => {
@@ -247,14 +247,14 @@
     const entrou = !selecao.has(item);
     entrou ? selecao.add(item) : selecao.delete(item);
     b.setAttribute("aria-pressed", String(entrou));
-    b.setAttribute("aria-label", (entrou ? "Tirar " : "PÃ´r ") + item + (entrou ? " da seleÃ§Ã£o" : " na seleÃ§Ã£o"));
+    b.setAttribute("aria-label", (entrou ? "Tirar " : "Pôr ") + item + (entrou ? " da seleção" : " na seleção"));
     atualizarSelecao();
-    avisar(entrou ? item + " entrou na sua seleÃ§Ã£o" : item + " saiu da seleÃ§Ã£o");
+    avisar(entrou ? item + " entrou na sua seleção" : item + " saiu da seleção");
   }));
   $("#copiar-selecao")?.addEventListener("click", async () => {
-    if (!selecao.size) { avisar("Sua seleÃ§Ã£o ainda estÃ¡ vazia"); return; }
-    const texto = "Minha seleÃ§Ã£o: " + [...selecao].join(", ");
-    try { await navigator.clipboard.writeText(texto); avisar("SeleÃ§Ã£o copiada. Ã‰ sÃ³ colar nas suas notas."); }
+    if (!selecao.size) { avisar("Sua seleção ainda está vazia"); return; }
+    const texto = "Minha seleção: " + [...selecao].join(", ");
+    try { await navigator.clipboard.writeText(texto); avisar("Seleção copiada. É só colar nas suas notas."); }
     catch { avisar(texto); }
   });
 
@@ -264,7 +264,7 @@
   const monteTexto = $("#monte-texto");
   const montados = [];
   const LIMITE = 8;
-  // o nome da base Ã© o da variante escolhida no topo (texto do botÃ£o do trocador)
+  // o nome da base é o da variante escolhida no topo (texto do botão do trocador)
   const base = () => botoesVariante.find((b) => b.getAttribute("aria-pressed") === "true")?.textContent.trim()
     || monteTexto?.dataset.base || "";
   function resumoMonte() {
@@ -274,7 +274,7 @@
   }
   if (zona) {
     $$(".opcoes button").forEach((b) => b.addEventListener("click", () => {
-      if (montados.length >= LIMITE) { avisar("JÃ¡ estÃ¡ cheio. Comece de novo pra trocar."); return; }
+      if (montados.length >= LIMITE) { avisar("Já está cheio. Comece de novo pra trocar."); return; }
       const img = document.createElement("img");
       img.className = "caido";
       img.src = b.dataset.img;
@@ -311,8 +311,8 @@
 
   /* ---------- 8. cena presa curta: a lista acende ----------
    * <section data-presa data-telas="2.6" data-etapas="4"> com um .palco dentro.
-   * O palco fica preso enquanto a seÃ§Ã£o passa. O produto continua em cena
-   * (nada de cena presa onde sÃ³ um vÃ­deo muda). Use no mÃ¡ximo UMA por site. */
+   * O palco fica preso enquanto a seção passa. O produto continua em cena
+   * (nada de cena presa onde só um vídeo muda). Use no máximo UMA por site. */
   if (!reduzido) {
     $$("[data-presa]").forEach((secao) => {
       const etapas = parseInt(secao.dataset.etapas || "0", 10);
@@ -334,7 +334,7 @@
       addEventListener("resize", atualizar);
       atualizar();
     });
-    medir(); // a cena presa mudou a altura da pÃ¡gina
+    medir(); // a cena presa mudou a altura da página
   }
 })();
 

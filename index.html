@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-EC">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Máquina de Clientes con IA — Sitios web y 5 servicios con IA para negocios locales.">
 <meta property="og:url" content="https://maquinadeclientes.github.io/maquina-de-clientes-con-ia/">
 <meta property="og:site_name" content="Máquina de Clientes con IA">
-<meta property="og:locale" content="es_EC">
+<meta property="og:locale" content="es_LA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="No vendas promesas. Muestra el sitio listo. — Máquina de Clientes con IA">
 <meta name="twitter:description" content="Sin programar. Agente de sitios + CRM + 5 servicios por US$12 pago único con 7 días de garantía.">
@@ -26,9 +26,52 @@
 <link rel="alternate icon" href="icon.png">
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
+
+<!-- ENTERPRISE TRACKING STACK (IMMEDIATE LOAD — NO COOKIE GATE) -->
+<script>
+  window.MCIA_CFG = {
+    metaPixelId: "1139251765610400",
+    ga4Id: "",        // Opcional: cole seu ID GA4 (ex: "G-XXXXXXXXXX")
+    clarityId: "",    // Opcional: cole seu ID Microsoft Clarity (grátis p/ gravações de tela)
+    checkoutUrl: "https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10",
+    productName: "Máquina de Clientes con IA",
+    value: 12,
+    currency: "USD"
+  };
+  window.mciaEid = function(p){ return (p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8); };
+
+  // 1) Meta Pixel — dispara imediatamente no <head> para 100% dos visitantes
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', window.MCIA_CFG.metaPixelId);
+  fbq('track', 'PageView', {}, { eventID: window.mciaEid('pv') });
+
+  // 2) Google Analytics 4 (ativa automaticamente ao preencher ga4Id acima)
+  if (window.MCIA_CFG.ga4Id) {
+    var gs = document.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.MCIA_CFG.ga4Id;
+    document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', window.MCIA_CFG.ga4Id);
+  }
+
+  // 3) Microsoft Clarity (ativa automaticamente ao preencher clarityId acima)
+  if (window.MCIA_CFG.clarityId) {
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", window.MCIA_CFG.clarityId);
+  }
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 <style>
 @font-face{font-family:J;src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
@@ -70,11 +113,8 @@ p{text-wrap:pretty}
 .tag-line::before{content:"";width:3px;height:14px;background:var(--accent);display:block}
 .paper .tag-line{color:var(--mut-d)}
 
-/* Kinetic 3D Letters & Subtle Reveals */
-.js [data-letras] .l{display:inline-block;opacity:0;transform:translateY(.5em) rotateX(-80deg);transform-origin:50% 100%;transition:opacity .45s ease-out,transform .65s var(--ease);transition-delay:calc(var(--i)*14ms)}
-.js [data-letras] .p{display:inline-block;white-space:nowrap;perspective:600px}
-.js [data-letras].visto .l{opacity:1;transform:none}
-.js [data-revela]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+/* Subtle Reveals (nunca esconde títulos ou seções no celular) */
+.js [data-revela]{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .js [data-revela].visto{opacity:1;transform:none}
 
 /* Buttons */
@@ -111,12 +151,12 @@ header .go:hover{background:#fff}
 @media(max-width:440px){.brand-name{font-size:.92rem}header .go s{display:none}}
 
 /* 1. HERO + VSL */
-.hero{padding:104px 0 68px;background:radial-gradient(900px 500px at 80% 10%,rgba(229,62,29,.08),transparent 60%),var(--ink)}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "v" "a";gap:26px;align-items:center}
+.hero{padding:86px 0 56px;background:radial-gradient(900px 500px at 80% 10%,rgba(229,62,29,.08),transparent 60%),var(--ink)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "v" "a";gap:20px;align-items:center}
 .h-t{grid-area:t}.h-v{grid-area:v}.h-a{grid-area:a}
 .lead{font-size:clamp(1.02rem,1.7vw,1.14rem);color:#C9CCD4;max-width:46ch}
 .lead strong{color:#fff}
-.cta{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.cta{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
 .price-line{font-size:.9rem;color:#C4C7D0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .price-line strong{color:#fff}
@@ -124,7 +164,7 @@ header .go:hover{background:#fff}
 .hero-proof{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.82rem;color:#B5B9C4}
 .hero-proof span::before{content:"✓ ";color:#4ADE80;font-weight:800}
 
-.player-wrap{width:min(308px,100%,calc(54svh*.5625));margin-inline:auto}
+.player-wrap{width:min(248px,100%,calc(44svh*.5625));margin-inline:auto}
 .player{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.15);box-shadow:0 28px 60px -26px #000}
 .player video{width:100%;height:100%;object-fit:cover}
 .play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.88));cursor:pointer;color:#fff;font:700 .94rem var(--sans);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;padding:24px;text-align:center}
@@ -277,16 +317,8 @@ dialog h3{margin-bottom:12px}
 dialog p{margin-bottom:10px;font-size:.94rem;color:var(--mut-d)}
 dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;border:0;background:var(--dark);color:#fff;font:700 .92rem var(--sans);cursor:pointer}
 .toast{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:40;background:#fff;color:#111;padding:14px 20px;border-radius:10px;width:max-content;max-width:calc(100% - 30px);font-weight:600;font-size:.92rem;box-shadow:0 16px 40px #0008}
-.consent{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:25;max-width:440px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--dark);border-radius:12px;padding:8px 8px 8px 14px;font-size:.78rem;line-height:1.25;box-shadow:0 14px 34px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
-.consent.in{opacity:1;transform:none}
-.consent[hidden]{display:none}
-.consent p{flex:1;min-width:0}
-.consent div{display:flex;gap:6px;flex:none}
-.consent button{min-height:42px;min-width:70px;padding:0 12px;border-radius:9px;border:1.5px solid var(--dark);background:#fff;color:var(--dark);font:700 .82rem var(--sans);cursor:pointer}
-.consent button:first-child{background:var(--dark);color:#fff}
-@media(min-width:700px){.consent{left:auto;right:24px;bottom:98px}}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-letras] .l,.js [data-revela]{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-revela]{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -317,7 +349,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
   <div class="w">
     <div class="h-t">
       <p class="tag-line" id="kicker">Sistema práctico con IA · Sin programar</p>
-      <h1 data-letras>No vendas promesas. <em>Muestra el sitio listo.</em></h1>
+      <h1 id="h-hero">No vendas promesas. <em>Muestra el sitio listo.</em></h1>
     </div>
     <div class="h-a">
       <p class="lead">La mayoría de los negocios locales solo tienen Instagram. Con nuestro <strong>Agente de Sitios</strong>, <strong>Plantilla CRM</strong> y <strong>5 servicios con IA</strong> entregas muestras profesionales en horas — sin código y sin mostrar tu cara.</p>
@@ -331,7 +363,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
         </div>
         <div class="hero-proof">
           <span>Acceso inmediato por Hotmart</span>
-          <span>Pago en USD (Ecuador y LATAM)</span>
+          <span>Pago en tu moneda local o USD (toda LATAM)</span>
           <span>7 días de garantía total</span>
         </div>
       </div>
@@ -357,7 +389,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
     <div class="ex-head">
       <div>
         <span class="tag-line">01 · Portafolio interactivo en vivo</span>
-        <h2 id="h-ex" data-letras>3 negocios reales. <em>3 sitios hechos con IA.</em></h2>
+        <h2 id="h-ex">3 rubros reales. <em>3 sitios hechos con IA.</em></h2>
       </div>
       <p>Toca las variantes de color abajo o abre cualquiera de los 3 sitios en tu celular para ver el nivel exacto que puedes armar sin escribir código.</p>
     </div>
@@ -458,7 +490,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
 <section class="paper system" id="sistema" aria-labelledby="h-sys">
   <div class="w">
     <span class="tag-line">02 · El método y tus herramientas</span>
-    <h2 id="h-sys" data-letras>3 pasos claros y <em>5 habilidades listas para usar hoy.</em></h2>
+    <h2 id="h-sys">3 pasos claros y <em>5 habilidades listas para usar hoy.</em></h2>
 
     <div class="steps3" data-revela>
       <div class="st-card">
@@ -492,7 +524,8 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
 <section class="offer" id="oferta" aria-labelledby="h-offer">
   <div class="w offer-wrap">
     <span class="launch-pill">Precio de lanzamiento · Ahorro del 70%</span>
-    <h2 id="h-offer" data-letras>Todo el sistema. <em>Un solo pago de US$12.</em></h2>
+    <h2 id="h-offer">Todo el sistema. <em>Un solo pago de US$12.</em></h2>
+    <p style="margin-top:12px;color:#C9CCD4;font-size:.98rem;max-width:58ch">Un solo negocio local suele pagar entre <strong style="color:#fff">US$150 y US$300</strong> por un sitio web profesional — aquí entras con todo el sistema completo por un pago único.</p>
 
     <ul class="ledger">
       <li><div><b>Agente de Sitios Web con IA</b><small>Crea páginas profesionales para negocios locales sin escribir código.</small></div><span class="val"><s>US$10,00</s></span></li>
@@ -537,9 +570,9 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
     <h2 id="h-faq">5 dudas directas antes de comprar</h2>
     <details><summary>¿Necesito saber programar, diseñar o salir en cámara?</summary><p>No. El método está diseñado desde cero: el Agente de Sitios y los prompts guiados hacen el trabajo pesado y los formatos de video funcionan sin mostrar tu rostro.</p></details>
     <details><summary>¿Me van a cobrar mensualidades ocultas después de pagar US$12?</summary><p>Jamás. Son US$12 una sola vez en Hotmart. No hay suscripciones ni renovaciones automáticas, y puedes comenzar practicando con planes gratuitos de inteligencia artificial.</p></details>
-    <details><summary>¿Puedo pagar desde Ecuador en dólares y cuándo recibo el acceso?</summary><p>Sí. Hotmart muestra el total exacto en USD y los medios de pago habilitados en Ecuador antes de confirmar. Apenas aprueba el pago, el enlace de acceso llega de inmediato a tu correo electrónico.</p></details>
-    <details><summary>¿Cómo funciona la garantía de 7 días y si solo tengo celular?</summary><p>Tienes 7 días completos para pedir el reembolso del 100% desde Hotmart o escribiendo a marlondartjr@gmail.com. Puedes ver todas las clases desde tu celular, aunque recomendamos una computadora al momento de practicar tus páginas.</p></details>
-    <details><summary>¿Me garantizan que voy a ganar dinero o conseguir clientes?</summary><p>No garantizamos ingresos ni clientes. Te entregamos el método, el Agente de Sitios, el CRM, los guiones y las 3 demos de referencia; los resultados dependen siempre de tu ejecución, constancia y cada negocio.</p></details>
+    <details data-faq="pago"><summary>¿Puedo pagar en mi moneda local desde mi país y cuándo recibo el acceso?</summary><p>Sí. Hotmart convierte automáticamente el precio a tu moneda local (o USD) y muestra todos los medios de pago habilitados en tu país (México, Colombia, Chile, Perú, Ecuador, Panamá, Costa Rica y toda LATAM) antes de confirmar. Apenas se aprueba el pago, el enlace de acceso llega de inmediato a tu correo electrónico.</p></details>
+    <details data-faq="garantia_celular"><summary>¿Cómo funciona la garantía de 7 días y si solo tengo celular?</summary><p>Tienes 7 días completos para pedir el reembolso del 100% desde Hotmart o escribiendo a marlondartjr@gmail.com. Puedes ver todas las clases, probar el Agente de Sitios y usar la Plantilla CRM directamente desde tu celular o computadora.</p></details>
+    <details data-faq="tiempo"><summary>¿En cuánto tiempo puedo crear mi primera muestra profesional?</summary><p>En tu primera tarde (2 a 3 horas siguiendo los 3 pasos) ya puedes tener tu primera página demo lista para mostrar a negocios locales. Los resultados comerciales dependen siempre de tu ejecución y constancia.</p></details>
 
     <div class="faq-cta">
       <p><strong>De US$39,90 por US$12 pago único.</strong> 7 días de garantía directa en Hotmart.</p>
@@ -570,47 +603,113 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
 </div>
 
 <dialog id="d-reem" aria-label="Política de reembolso"><h3>Reembolso</h3><p>Tienes 7 días desde la compra para pedir la devolución total, sin explicar el motivo.</p><p>Pídelo desde tu cuenta de Hotmart o con el correo de soporte marlondartjr@gmail.com.</p><p>El plazo en que el dinero aparece depende del medio de pago.</p><form method="dialog"><button>Cerrar</button></form></dialog>
-<dialog id="d-priv" aria-label="Política de privacidad"><h3>Privacidad</h3><p>Los datos de compra los recoge y procesa Hotmart según su propia política. Recibimos lo necesario para darte acceso y soporte.</p><p>Si aceptas las cookies, usamos el píxel de Meta para medir los anuncios. Puedes rechazarlo y comprar igual.</p><p>Para consultar, corregir o borrar tus datos, usa el correo de soporte marlondartjr@gmail.com.</p><form method="dialog"><button>Cerrar</button></form></dialog>
+<dialog id="d-priv" aria-label="Política de privacidad"><h3>Privacidad</h3><p>Los datos de compra los recoge y procesa Hotmart según su propia política. Recibimos lo necesario para darte acceso y soporte.</p><p>Usamos el píxel de Meta y herramientas de medición para optimizar nuestros anuncios y mejorar la experiencia del sitio.</p><p>Para consultar, corregir o borrar tus datos, usa el correo de soporte marlondartjr@gmail.com.</p><form method="dialog"><button>Cerrar</button></form></dialog>
 <dialog id="d-term" aria-label="Términos de uso"><h3>Términos de uso</h3><p>El acceso es personal. No se permite revender ni compartir el material.</p><p>El contenido es educativo y no promete ingresos, clientes ni resultados.</p><p>Las herramientas de terceros tienen sus propias condiciones y precios.</p><p>Debes tener 18 años o más para comprar.</p><form method="dialog"><button>Cerrar</button></form></dialog>
 
 <div class="toast" id="toast" role="status" hidden>Vista previa: el pago todavía no está conectado.</div>
-<div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden><p>Usamos cookies de Meta para medir nuestros anuncios.</p><div><button type="button" data-consent="si">Aceptar</button><button type="button" data-consent="no">Rechazar</button></div></div>
 
 <script>
 (function(){
-var CHECKOUT="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10", PIXEL="1139251765610400";
+var CFG = window.MCIA_CFG || { checkoutUrl:"https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10", productName:"Máquina de Clientes con IA", value:12, currency:"USD" };
+var CHECKOUT = CFG.checkoutUrl;
 var d=document, root=d.documentElement; root.classList.add("js");
 var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.call(d.querySelectorAll(s))};
-function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
-var queue=[],sent={};
-function pixel(){if(!PIXEL||window.fbq)return;var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version="2.0";n.queue=[];window._fbq=n;var s=d.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",PIXEL);n("track","PageView");n("track","ViewContent",{content_name:"Máquina de Clientes con IA",content_type:"product",value:12,currency:"USD"});queue.forEach(function(e){n("trackCustom",e)});queue=[]}
-function ev(n){if(window.fbq)fbq("trackCustom",n);else queue.push(n)}
+// 1) PERSISTÊNCIA DE UTMs + REPASSE AUTOMÁTICO (src / sck / utm_*) PARA HOTMART E DEMOS
+var utmKeys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck"];
+var CQ = new URLSearchParams(location.search);
+var savedUtms = {};
+try { savedUtms = JSON.parse(sessionStorage.getItem("mcia_utms") || "{}"); } catch(e){}
+utmKeys.forEach(function(k){ var v = CQ.get(k); if(v) savedUtms[k] = v; });
+if(!savedUtms.src && savedUtms.utm_source) savedUtms.src = savedUtms.utm_source;
+if(!savedUtms.sck && savedUtms.utm_content) {
+  savedUtms.sck = [savedUtms.utm_campaign || "", savedUtms.utm_content || ""].filter(Boolean).join("|").slice(0, 120);
+}
+try { sessionStorage.setItem("mcia_utms", JSON.stringify(savedUtms)); } catch(e){}
 
-var CQ=new URLSearchParams(location.search),CU=navigator.userAgent,CM={VideoPlay:"video_play",Scroll75:"scroll75",OfferView:"oferta_vista"};
-function conta(e){try{var c=function(k,m){var x=(CQ.get(k)||"").slice(0,m);return x||null};fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({evento:e,utm_source:c("utm_source",100),utm_content:c("utm_content",150),sck:c("sck",100),tem_fbclid:CQ.has("fbclid"),aparelho:/Android/i.test(CU)?"android":/iPhone|iPad/i.test(CU)?"ios":"outro"})}).catch(function(){})}catch(x){}}
+// 2) TELEMETRIA UNIFICADA: META PIXEL + SUPABASE + GA4
+var sent = {}, CU = navigator.userAgent;
+function conta(e){
+  try {
+    var getU = function(k,m){ var x = (savedUtms[k] || CQ.get(k) || "").slice(0,m); return x || null; };
+    fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp",{
+      method:"POST", keepalive:true,
+      headers:{apikey:"sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO","Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({
+        evento:e,
+        utm_source:getU("utm_source",100),
+        utm_content:getU("utm_content",150),
+        sck:getU("sck",100),
+        tem_fbclid:Boolean(savedUtms.fbclid || CQ.has("fbclid")),
+        aparelho:/Android/i.test(CU)?"android":/iPhone|iPad/i.test(CU)?"ios":"desktop"
+      })
+    }).catch(function(){});
+  } catch(x){}
+}
+
+function trackMeta(name, params, isStandard){
+  var payload = Object.assign({
+    content_name: CFG.productName,
+    content_type: "product",
+    value: CFG.value,
+    currency: CFG.currency,
+    utm_content: savedUtms.utm_content || "direct"
+  }, params || {});
+  if(typeof window.fbq === "function"){
+    fbq(isStandard ? "track" : "trackCustom", name, payload, { eventID: window.mciaEid(name.toLowerCase()) });
+  }
+  if(typeof window.gtag === "function"){
+    gtag("event", name.toLowerCase(), payload);
+  }
+}
+
+function once(key, metaName, supaName, params, isStandard){
+  if(sent[key]) return;
+  sent[key] = 1;
+  if(metaName) trackMeta(metaName, params, isStandard);
+  if(supaName) conta(supaName);
+}
+
+// Registra visita imediatamente no Supabase (PageView do Meta já disparou no <head>)
 conta("visita");
-function once(n){if(!sent[n]){sent[n]=1;ev(n);if(CM[n])conta(CM[n])}}
 
-var consentBox=$("#consent");
-function showConsent(){consentBox.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){consentBox.classList.add("in")})})}
-if(PIXEL){var c=store("consent");if(c==="si")pixel();else if(!c)setTimeout(showConsent,900)}
-$$("[data-consent]").forEach(function(b){b.onclick=function(){store("consent",b.dataset.consent);consentBox.hidden=true;if(b.dataset.consent==="si")pixel();else queue=[]}});
+// Micro-eventos de tempo engajado (ouro para públicos de remarketing)
+setTimeout(function(){ once("vc_12s", "ViewContent", "engajado_12s", { trigger: "time_12s" }, true); }, 12000);
+setTimeout(function(){ once("time_30s", "Time_30s", "tempo_30s", { seconds: 30 }, false); }, 30000);
+setTimeout(function(){ once("time_60s", "Time_60s", "tempo_60s", { seconds: 60 }, false); }, 60000);
 
+// 3) LINKS DE CHECKOUT HOTMART COM UTMs + ANTI-DUPLICAÇÃO DE InitiateCheckout (1x por sessão)
 var t;
-$$("[data-checkout]").forEach(function(a){
+$$("[data-checkout]").forEach(function(a, idx){
   if(CHECKOUT){
-    try{var u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString()}catch(e){a.href=CHECKOUT}
-    a.addEventListener("click",function(){conta("clique_comprar");if(window.fbq)fbq("track","InitiateCheckout",{content_name:"Máquina de Clientes con IA",value:12,currency:"USD"},{eventID:"ic"+Date.now()})});
+    try {
+      var u = new URL(CHECKOUT);
+      Object.keys(savedUtms).forEach(function(k){ if(savedUtms[k]) u.searchParams.set(k, savedUtms[k]); });
+      a.href = u.toString();
+    } catch(e){ a.href = CHECKOUT; }
+    a.addEventListener("click", function(){
+      conta("clique_comprar");
+      var btnPos = a.closest("#bar") ? "sticky_bar" : a.closest("#oferta") ? "oferta_principal" : a.closest("header") ? "header" : a.closest("#faq") ? "faq" : "hero_ou_mid";
+      trackMeta("CTA_Click", { button_position: btnPos, button_index: idx }, false);
+      // Protege contra múltiplos disparos de InitiateCheckout na mesma sessão (corrige bug 4x em 1 clique!)
+      var icFired = false;
+      try { icFired = sessionStorage.getItem("mcia_ic_sent") === "1"; } catch(e){}
+      if(!icFired){
+        try { sessionStorage.setItem("mcia_ic_sent", "1"); } catch(e){}
+        trackMeta("InitiateCheckout", { button_position: btnPos }, true);
+      }
+    });
   } else {
     a.addEventListener("click",function(){if(a.closest("#oferta")){$("#toast").hidden=false;clearTimeout(t);t=setTimeout(function(){$("#toast").hidden=true},2600)}});
   }
 });
 
+// Kicker dinâmico por parâmetro ?g=
 var G={resultado:"Esta página la hizo una IA, sin programar. Tú puedes aprender a hacerlas.",provoca:"Tu ciudad está llena de negocios sin página. ¿Por qué no tú?",pregunta:"¿Qué pasa cuando alguien busca un negocio en Google y no lo encuentra?"};
-var gq=new URLSearchParams(location.search).get("g");
+var gq=CQ.get("g");
 if(gq&&Object.prototype.hasOwnProperty.call(G,gq))$("#kicker").textContent=G[gq];
 
+// 4) INTERAÇÃO COM AS 3 DEMOS + MICRO-EVENTOS
 $$(".ds-switcher button").forEach(function(b){
   b.addEventListener("click",function(){
     var key=b.dataset.target, st=$("#st-"+key), im=$("#img-"+key);
@@ -620,55 +719,100 @@ $$(".ds-switcher button").forEach(function(b){
     st.style.setProperty("--bg2",b.dataset.bg2);
     im.classList.add("swap");
     setTimeout(function(){im.src=b.dataset.src;im.classList.remove("swap")},170);
+    once("demo_sw_"+key, "Demo_Variant_Switch", null, { demo: key, variant: b.title || "" }, false);
   });
 });
 
-$$("[data-ex]").forEach(function(a){a.addEventListener("click",function(){once("ExampleClick")})});
+$$("[data-ex]").forEach(function(a){
+  a.addEventListener("click",function(){
+    var ex = a.dataset.ex || "demo";
+    once("ex_"+ex, "Demo_Click", "demo_click", { demo: ex }, false);
+  });
+});
 
-var v=$("#vsl"),p=$("#play");
-p.onclick=function(){once("VideoPlay");p.hidden=true;v.controls=true;var r=v.play();if(r)r.catch(function(){p.hidden=false})};
-v.onended=function(){p.hidden=false;v.controls=false};
+// 5) MICRO-EVENTOS DA VSL (Play, 25%, 50%, 75%, 100%)
+var v=$("#vsl"), p=$("#play");
+p.onclick=function(){
+  once("vsl_play", "VSL_Play", "video_play", {}, false);
+  p.hidden=true; v.controls=true;
+  var r=v.play(); if(r) r.catch(function(){ p.hidden=false; });
+};
+v.addEventListener("timeupdate", function(){
+  if(!v.duration) return;
+  var pct = (v.currentTime / v.duration) * 100;
+  if(pct >= 25) once("vsl_25", "VSL_25", "video_25", { percent: 25 }, false);
+  if(pct >= 50) once("vsl_50", "VSL_50", "video_50", { percent: 50 }, false);
+  if(pct >= 75) once("vsl_75", "VSL_75", "video_75", { percent: 75 }, false);
+  if(pct >= 95) once("vsl_100", "VSL_Complete", "video_100", { percent: 100 }, false);
+});
+v.onended=function(){ once("vsl_100", "VSL_Complete", "video_100", { percent: 100 }, false); p.hidden=false; v.controls=false; };
 
+// 6) MICRO-EVENTOS DE FAQ (revela qual objeção trava mais compradores)
+$$("details").forEach(function(dt, i){
+  dt.addEventListener("toggle", function(){
+    if(dt.open){
+      var q = (dt.querySelector("summary") ? dt.querySelector("summary").textContent : "faq_"+i).trim().slice(0, 80);
+      once("faq_"+i, "FAQ_Open", null, { question: q }, false);
+    }
+  });
+});
+
+// Modais do rodapé
 $$("[data-open]").forEach(function(b){b.onclick=function(){var m=d.getElementById(b.dataset.open);m.showModal();m.onclick=function(e){if(e.target===m)m.close()}}});
 
+// Hover glow desktop
 var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!red&&matchMedia("(hover:hover)").matches){
   $$(".btn").forEach(function(b){b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.setProperty("--bx",(e.clientX-r.left)+"px");b.style.setProperty("--by",(e.clientY-r.top)+"px")},{passive:true})});
 }
-if(!red){
-  $$("[data-letras]").forEach(function(el){
-    el.setAttribute("aria-label",el.textContent.replace(/\s+/g," ").trim());
-    var i=0;
-    function split(n){[].slice.call(n.childNodes).forEach(function(c){
-      if(c.nodeType===3){
-        var f=d.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(function(w){
-          if(!w)return;if(/^\s+$/.test(w)){f.append(" ");return;}
-          var p=d.createElement("span");p.className="p";p.setAttribute("aria-hidden","true");
-          [].slice.call(w).forEach(function(ch){var l=d.createElement("span");l.className="l";l.style.setProperty("--i",i++);l.textContent=ch;p.append(l)});
-          f.append(p);
-        });
-        c.replaceWith(f);
-      }else if(c.nodeType===1)split(c);
-    })}
-    split(el);
-  });
-  if("IntersectionObserver" in window){
-    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");obs.unobserve(e.target)}})},{threshold:.16});
-    $$("[data-letras],[data-revela]").forEach(function(el){obs.observe(el)});
-  }else{$$("[data-letras],[data-revela]").forEach(function(el){el.classList.add("visto")})}
-}else{$$("[data-letras],[data-revela]").forEach(function(el){el.classList.add("visto")})}
 
-var bar=$("#bar"),off=$("#oferta"),tick=false;
+// 7) SCROLL REVEAL À PROVA DE FALHAS (NUNCA deixa módulos ou textos invisíveis)
+var reveals = $$("[data-revela]");
+function revealVisible(){
+  reveals.forEach(function(el){
+    if(el.classList.contains("visto")) return;
+    var r = el.getBoundingClientRect();
+    if(r.top < innerHeight * 1.15) el.classList.add("visto");
+  });
+}
+if(!red && "IntersectionObserver" in window){
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("visto"); obs.unobserve(e.target); } });
+  }, { threshold: 0.01, rootMargin: "0px 0px 220px 0px" });
+  reveals.forEach(function(el){ obs.observe(el); });
+  // Rede de segurança: após 2.5s garante que nada fique preso invisível
+  setTimeout(function(){ reveals.forEach(function(el){ el.classList.add("visto"); }); }, 2500);
+} else {
+  reveals.forEach(function(el){ el.classList.add("visto"); });
+}
+
+// 8) SCROLL DEPTH (25/50/75/90%) + BARRA FIXA INTELIGENTE (NUNCA TAMPA O BOTÃO #oferta OU FOOTER)
+var bar=$("#bar"), off=$("#oferta"), foot=$("footer"), tick=false;
 function frame(){
   tick=false;
-  if(scrollY+innerHeight>=d.documentElement.scrollHeight*.75)once("Scroll75");
-  var o=off.getBoundingClientRect();
-  if(o.top<innerHeight*.8&&o.bottom>0)once("OfferView");
-  bar.classList.toggle("show",scrollY>300);
+  revealVisible();
+  var maxS = Math.max(1, d.documentElement.scrollHeight - innerHeight);
+  var pct = ((scrollY + innerHeight) / d.documentElement.scrollHeight) * 100;
+  if(scrollY / maxS >= 0.25) once("sc25", "Scroll_25", null, { percent: 25 }, false);
+  if(scrollY / maxS >= 0.50) once("sc50", "Scroll_50", null, { percent: 50 }, false);
+  if(pct >= 75) once("sc75", "Scroll_75", "scroll75", { percent: 75 }, false);
+  if(pct >= 90) once("sc90", "Scroll_90", null, { percent: 90 }, false);
+
+  var o = off.getBoundingClientRect();
+  var offerVisible = o.top < innerHeight * 0.85 && o.bottom > 60;
+  if(offerVisible){
+    once("offer_v", "OfferView", "oferta_vista", {}, false);
+    once("vc_offer", "ViewContent", null, { trigger: "scroll_oferta" }, true);
+  }
+  var f = foot ? foot.getBoundingClientRect() : { top: 9999 };
+  var footerVisible = f.top < innerHeight - 20;
+  // Esconde a barra flutuante quando #oferta ou footer estiverem visíveis!
+  bar.classList.toggle("show", scrollY > 360 && !offerVisible && !footerVisible);
 }
-function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
-addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);frame();
+function ask(){ if(!tick){ tick=true; requestAnimationFrame(frame); } }
+addEventListener("scroll", ask, { passive:true });
+addEventListener("resize", ask);
+frame();
 })();
 </script>
 </body>
