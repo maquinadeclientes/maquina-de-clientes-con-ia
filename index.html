@@ -690,13 +690,10 @@ $$("[data-checkout]").forEach(function(a, idx){
     a.addEventListener("click", function(){
       conta("clique_comprar");
       var btnPos = a.closest("#bar") ? "sticky_bar" : a.closest("#oferta") ? "oferta_principal" : a.closest("header") ? "header" : a.closest("#faq") ? "faq" : "hero_ou_mid";
-      trackMeta("CTA_Click", { button_position: btnPos, button_index: idx }, false);
-      // Protege contra múltiplos disparos de InitiateCheckout na mesma sessão (corrige bug 4x em 1 clique!)
-      var icFired = false;
-      try { icFired = sessionStorage.getItem("mcia_ic_sent") === "1"; } catch(e){}
-      if(!icFired){
-        try { sessionStorage.setItem("mcia_ic_sent", "1"); } catch(e){}
-        trackMeta("InitiateCheckout", { button_position: btnPos }, true);
+      // Dispara CTA_Click na LP; InitiateCheckout + Purchase disparam 100% exclusivos na Hotmart (zero duplicação!)
+      if(!sent["cta_"+btnPos]){
+        sent["cta_"+btnPos] = 1;
+        trackMeta("CTA_Click", { button_position: btnPos, button_index: idx }, false);
       }
     });
   } else {
