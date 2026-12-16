@@ -58,6 +58,8 @@
     .demo-strip-buy{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:linear-gradient(180deg,#FF6B3D,#E63B17);color:#FFFFFF;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(230,59,23,.7);transition:filter .2s,transform .18s}
     .demo-strip-buy:hover{filter:brightness(1.07);transform:translateY(-1px)}
     .menu{top:56px !important}
+    html,body{max-width:100vw;overflow-x:clip}
+    @media(max-width:760px){.menu .botao{display:none}.palavra{top:14.5svh !important}.vaga{top:14.5svh !important}.topo-texto{top:calc(14.5svh + var(--produto-h) + 8px) !important}}
     .fecho-produtos img{filter:drop-shadow(18px 26px 22px rgba(0,0,0,.42))}
     .atmos-banner{background:#1C130F;padding:0 var(--margem) clamp(70px,10vh,110px)}
     .atmos-box{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);max-width:1160px;margin:0 auto}
