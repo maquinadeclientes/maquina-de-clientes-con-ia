@@ -11,15 +11,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
+window.mciaEid=function(p){return(p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);};
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1139251765610400');
-fbq('track','PageView');
-fbq('trackCustom','Downsell1_View',{content_name:'Pack 10 Nichos Listos',value:17,currency:'USD'});
+fbq('track','PageView',{},{eventID:window.mciaEid('pv_ds1')});
+fbq('trackCustom','Downsell1_View',{content_name:'Pack 10 Nichos Listos',value:17,currency:'USD'},{eventID:window.mciaEid('ds1')});
+
+window.dataLayer=window.dataLayer||[];
+window.gtag=function(){dataLayer.push(arguments);};
+gtag('js',new Date());
+gtag('set','linker',{domains:['maquinadeclientes.github.io','pay.hotmart.com']});
+gtag('config','G-YBEZRSXCGY');
+gtag('config','AW-17435559267');
+gtag('event','downsell1_view',{send_to:'G-YBEZRSXCGY',content_name:'Pack 10 Nichos Listos',value:17,currency:'USD'});
+
+window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+clarity('set','funnel_step','downsell1');
+clarity('event','Downsell1_View');
+
+(function(){
+  var utms={}, cq=new URLSearchParams(location.search);
+  try{var ls=JSON.parse(localStorage.getItem('mcia_utms_v2')||'{}');if(ls&&ls.exp>Date.now()&&ls.data)utms=Object.assign({},ls.data);}catch(e){}
+  try{utms=Object.assign(utms,JSON.parse(sessionStorage.getItem('mcia_utms')||'{}'));}catch(e){}
+  ['utm_source','utm_campaign','utm_content','sck','fbclid'].forEach(function(k){var v=cq.get(k);if(v)utms[k]=v;});
+  if(utms.utm_content)clarity('set','ad_creative',utms.utm_content);
+  if(utms.utm_campaign)clarity('set','campaign',utms.utm_campaign);
+  if(utms.utm_source)clarity('set','source',utms.utm_source);
+  try{
+    var cu=navigator.userAgent;
+    fetch('https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp',{
+      method:'POST',keepalive:true,
+      headers:{apikey:'sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO','Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({evento:'downsell1_vista',utm_source:(utms.utm_source||'').slice(0,100)||null,utm_content:(utms.utm_content||'').slice(0,150)||null,sck:(utms.sck||'').slice(0,100)||null,tem_fbclid:Boolean(utms.fbclid||cq.has('fbclid')),aparelho:/Android/i.test(cu)?'android':/iPhone|iPad/i.test(cu)?'ios':'desktop'})
+    }).catch(function(){});
+  }catch(e){}
+  var s2=false;
+  function loadS2(){
+    if(s2)return; s2=true;
+    var h=document.head||document.getElementsByTagName('head')[0];
+    var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-YBEZRSXCGY'; h.appendChild(g);
+    var c=document.createElement('script'); c.async=true; c.src='https://www.clarity.ms/tag/ztpa622kx1'; h.appendChild(c);
+  }
+  if(document.readyState==='complete'){setTimeout(loadS2,150);}else{window.addEventListener('load',function(){setTimeout(loadS2,150);},{once:true});}
+  setTimeout(loadS2,900);
+  window.addEventListener('pointerdown',loadS2,{once:true,passive:true});
+})();
 </script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 <style>
 :root{--ink:#090A0E;--accent:#E53E1D;--accent2:#FF6242;--gold:#E6C280;--ok:#34D399;--mut:#9BA0AE;--line:rgba(255,255,255,.11);--serif:'Instrument Serif',Georgia,serif;--sans:'Plus Jakarta Sans',-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}

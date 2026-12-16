@@ -36,12 +36,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet"></noscript>
 
-<!-- ENTERPRISE TRACKING STACK (IMMEDIATE LOAD — ZERO COOKIE GATE) -->
+<!-- ENTERPRISE TRACKING STACK (2-STAGE 4G-SAFE LOADER — ZERO COOKIE GATE) -->
 <script>
   window.MCIA_CFG = {
     metaPixelId: "1139251765610400",
-    ga4Id: "",        // Opcional: cole seu ID GA4 (ex: "G-XXXXXXXXXX")
-    clarityId: "ztpa622kx1", // Microsoft Clarity (gravações de tela + mapas de calor)
+    ga4Id: "G-YBEZRSXCGY",           // Google Analytics 4 (conectado nativamente na Hotmart)
+    googleAdsId: "AW-17435559267",   // Google Ads Tag (Remarketing + Conversões via Hotmart)
+    clarityId: "ztpa622kx1",         // Microsoft Clarity (gravações de tela + mapas de calor)
     checkoutUrl: "https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10",
     productName: "Máquina de Clientes con IA",
     value: 12,
@@ -49,7 +50,7 @@
   };
   window.mciaEid = function(p){ return (p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8); };
 
-  // 1) Meta Pixel — dispara imediatamente no <head> para 100% dos visitantes
+  // ESTÁGIO 1 (T=0ms): Meta Pixel imediato + stubs leves em memória (0 bytes bloqueantes no 4G)
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -58,23 +59,37 @@
   fbq('init', window.MCIA_CFG.metaPixelId);
   fbq('track', 'PageView', {}, { eventID: window.mciaEid('pv') });
 
-  // 2) Google Analytics 4 (ativa automaticamente ao preencher ga4Id acima)
-  if (window.MCIA_CFG.ga4Id) {
-    var gs = document.createElement('script'); gs.async = true;
-    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.MCIA_CFG.ga4Id;
-    document.head.appendChild(gs);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function(){ dataLayer.push(arguments); };
-    gtag('js', new Date()); gtag('config', window.MCIA_CFG.ga4Id);
-  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('set', 'linker', { domains: ['maquinadeclientes.github.io', 'pay.hotmart.com'] });
+  if (window.MCIA_CFG.ga4Id) gtag('config', window.MCIA_CFG.ga4Id);
+  if (window.MCIA_CFG.googleAdsId) gtag('config', window.MCIA_CFG.googleAdsId);
+  window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
 
-  // 3) Microsoft Clarity (ativa automaticamente ao preencher clarityId acima)
-  if (window.MCIA_CFG.clarityId) {
-    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", window.MCIA_CFG.clarityId);
-  }
+  // ESTÁGIO 2 (Pós-paint 4G-Safe): 1 único gtag.js (GA4 + Google Ads) + Microsoft Clarity
+  (function(){
+    var s2 = false;
+    function loadStage2(){
+      if (s2) return;
+      s2 = true;
+      var h = document.head || document.getElementsByTagName('head')[0];
+      if (window.MCIA_CFG.ga4Id || window.MCIA_CFG.googleAdsId) {
+        var gs = document.createElement('script'); gs.async = true;
+        gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + (window.MCIA_CFG.ga4Id || window.MCIA_CFG.googleAdsId);
+        h.appendChild(gs);
+      }
+      if (window.MCIA_CFG.clarityId) {
+        var cs = document.createElement('script'); cs.async = true;
+        cs.src = 'https://www.clarity.ms/tag/' + window.MCIA_CFG.clarityId;
+        h.appendChild(cs);
+      }
+    }
+    if (document.readyState === 'complete') { setTimeout(loadStage2, 150); }
+    else { window.addEventListener('load', function(){ setTimeout(loadStage2, 150); }, { once: true }); }
+    setTimeout(loadStage2, 900);
+    window.addEventListener('pointerdown', loadStage2, { once: true, passive: true });
+  })();
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 
@@ -1317,7 +1332,21 @@ try {
   localStorage.setItem("mcia_utms_v2", JSON.stringify({ exp: Date.now() + 7*86400000, data: savedUtms }));
 } catch(e){}
 
+var sid = "";
+try {
+  sid = sessionStorage.getItem("mcia_sid") || ("s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8));
+  sessionStorage.setItem("mcia_sid", sid);
+} catch(e){}
+try {
+  var rawFbclid = CQ.get("fbclid");
+  if(rawFbclid && document.cookie.indexOf("_fbc=") === -1){
+    document.cookie = "_fbc=fb.1." + Date.now() + "." + encodeURIComponent(rawFbclid) + ";path=/;max-age=7776000;SameSite=Lax";
+  }
+} catch(e){}
+
 if(typeof window.clarity === "function"){
+  clarity("set", "funnel_step", "lp");
+  if(sid) clarity("set", "session_id", sid);
   if(savedUtms.utm_content) clarity("set", "ad_creative", savedUtms.utm_content);
   if(savedUtms.utm_campaign) clarity("set", "campaign", savedUtms.utm_campaign);
   if(savedUtms.utm_source) clarity("set", "source", savedUtms.utm_source);
@@ -1354,8 +1383,8 @@ function trackMeta(name, params, isStandard){
   if(typeof window.fbq === "function"){
     fbq(isStandard ? "track" : "trackCustom", name, payload, { eventID: window.mciaEid(name.toLowerCase()) });
   }
-  if(typeof window.gtag === "function"){
-    gtag("event", name.toLowerCase(), payload);
+  if(typeof window.gtag === "function" && CFG.ga4Id){
+    gtag("event", name.toLowerCase(), Object.assign({ send_to: CFG.ga4Id }, payload));
   }
   if(typeof window.clarity === "function"){
     clarity("event", name);
@@ -1448,7 +1477,10 @@ v.addEventListener("timeupdate", function(){
   var pct = (v.currentTime / v.duration) * 100;
   if(pct >= 25) once("vsl_25", "VSL_25", "video_25", { percent: 25 }, false);
   if(pct >= 50) once("vsl_50", "VSL_50", "video_50", { percent: 50 }, false);
-  if(pct >= 60 && vslCta && vslCta.hidden) vslCta.hidden = false;
+  if(pct >= 60){
+    once("vsl_pitch", "VSL_Pitch", "video_pitch", { percent: 60 }, false);
+    if(vslCta && vslCta.hidden) vslCta.hidden = false;
+  }
   if(pct >= 75) once("vsl_75", "VSL_75", "video_75", { percent: 75 }, false);
   if(pct >= 95) once("vsl_100", "VSL_Complete", "video_100", { percent: 100 }, false);
 });

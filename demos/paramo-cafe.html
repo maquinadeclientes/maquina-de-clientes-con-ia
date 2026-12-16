@@ -5,19 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <script>
+    window.mciaEid=function(p){return(p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);};
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init','1139251765610400');
-    fbq('track','PageView');
-    fbq('trackCustom','Demo_View',{demo:'paramo-cafe'});
-    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window,document,"clarity","script","ztpa622kx1");
-    clarity("set","demo_page","paramo-cafe");
+    fbq('track','PageView',{},{eventID:window.mciaEid('pv_paramo')});
+    fbq('trackCustom','Demo_View',{demo:'paramo-cafe'},{eventID:window.mciaEid('demo_paramo')});
+
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments);};
+    gtag('js',new Date());
+    gtag('set','linker',{domains:['maquinadeclientes.github.io','pay.hotmart.com']});
+    gtag('config','G-YBEZRSXCGY');
+    gtag('config','AW-17435559267');
+    gtag('event','demo_view',{send_to:'G-YBEZRSXCGY',demo:'paramo-cafe'});
+
+    window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+    clarity('set','funnel_step','demo');
+    clarity('set','demo_page','paramo-cafe');
+    (function(){
+      var s2=false;
+      function loadS2(){
+        if(s2)return; s2=true;
+        var h=document.head||document.getElementsByTagName('head')[0];
+        var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-YBEZRSXCGY'; h.appendChild(g);
+        var c=document.createElement('script'); c.async=true; c.src='https://www.clarity.ms/tag/ztpa622kx1'; h.appendChild(c);
+      }
+      if(document.readyState==='complete'){setTimeout(loadS2,150);}else{window.addEventListener('load',function(){setTimeout(loadS2,150);},{once:true});}
+      setTimeout(loadS2,900);
+      window.addEventListener('pointerdown',loadS2,{once:true,passive:true});
+    })();
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
   <title>Páramo Tostadores · Café de Especialidad (Demo)</title>
