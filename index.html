@@ -41,7 +41,7 @@
   window.MCIA_CFG = {
     metaPixelId: "1139251765610400",
     ga4Id: "",        // Opcional: cole seu ID GA4 (ex: "G-XXXXXXXXXX")
-    clarityId: "",    // Opcional: cole seu ID Microsoft Clarity (grátis p/ gravações de tela)
+    clarityId: "ztpa622kx1", // Microsoft Clarity (gravações de tela + mapas de calor)
     checkoutUrl: "https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10",
     productName: "Máquina de Clientes con IA",
     value: 12,
@@ -1317,7 +1317,13 @@ try {
   localStorage.setItem("mcia_utms_v2", JSON.stringify({ exp: Date.now() + 7*86400000, data: savedUtms }));
 } catch(e){}
 
-// 2) TELEMETRIA UNIFICADA: META PIXEL + SUPABASE + GA4
+if(typeof window.clarity === "function"){
+  if(savedUtms.utm_content) clarity("set", "ad_creative", savedUtms.utm_content);
+  if(savedUtms.utm_campaign) clarity("set", "campaign", savedUtms.utm_campaign);
+  if(savedUtms.utm_source) clarity("set", "source", savedUtms.utm_source);
+}
+
+// 2) TELEMETRIA UNIFICADA: META PIXEL + SUPABASE + GA4 + CLARITY
 var sent = {}, CU = navigator.userAgent;
 function conta(e){
   try {
@@ -1350,6 +1356,9 @@ function trackMeta(name, params, isStandard){
   }
   if(typeof window.gtag === "function"){
     gtag("event", name.toLowerCase(), payload);
+  }
+  if(typeof window.clarity === "function"){
+    clarity("event", name);
   }
 }
 
