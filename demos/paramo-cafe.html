@@ -49,8 +49,15 @@
   <link rel="stylesheet" href="paramo.css">
   <link rel="preload" as="image" href="img/paramo-bourbon.webp">
   <style>
-    .demo-back{position:fixed;left:18px;bottom:18px;z-index:75;background:rgba(17,11,8,.88);backdrop-filter:blur(10px);color:#F6F0E6;border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:99px;font:700 13px/1 Figtree,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-    .demo-back:hover{background:#F2B138;color:#1C130F;border-color:#F2B138}
+    .demo-strip{background:#090A0E;color:#E5E7EB;border-bottom:1px solid rgba(255,255,255,.12);position:fixed;top:0;left:0;right:0;z-index:90}
+    .demo-strip-in{width:min(1160px,100% - 28px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 0;font-family:Figtree,system-ui,sans-serif}
+    .demo-strip-back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#D1D5DB;text-decoration:none;white-space:nowrap}
+    .demo-strip-back:hover{color:#fff}
+    .demo-strip-note{display:none;font-size:12.5px;color:#9CA3AF}
+    @media(min-width:760px){.demo-strip-note{display:inline}}
+    .demo-strip-buy{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:linear-gradient(180deg,#FF6B3D,#E63B17);color:#FFFFFF;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(230,59,23,.7);transition:filter .2s,transform .18s}
+    .demo-strip-buy:hover{filter:brightness(1.07);transform:translateY(-1px)}
+    .menu{top:56px !important}
     .fecho-produtos img{filter:drop-shadow(18px 26px 22px rgba(0,0,0,.42))}
     .atmos-banner{background:#1C130F;padding:0 var(--margem) clamp(70px,10vh,110px)}
     .atmos-box{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);max-width:1160px;margin:0 auto}
@@ -60,7 +67,13 @@
 </head>
 <body>
 
-<a class="demo-back" href="../index.html#ejemplos">← Volver a Máquina de Clientes con IA</a>
+<div class="demo-strip">
+  <div class="demo-strip-in">
+    <a class="demo-strip-back" href="../index.html#ejemplos">← Volver al curso</a>
+    <span class="demo-strip-note">Demo interactivo creado con IA en 15–20 min · Máquina de Clientes con IA</span>
+    <a class="demo-strip-buy" data-checkout data-pos="demo_paramo_topbar" href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Crear sitios así · US$12 →</a>
+  </div>
+</div>
 
 <nav class="menu" aria-label="Principal">
   <a class="marca" href="#topo">PÁRAMO</a>
@@ -70,7 +83,7 @@
     <a href="#destaque">El tueste</a>
   </div>
   <a class="menu-selecao" href="#fecho">Tu selección <b id="conta-selecao">0</b></a>
-  <a class="botao botao-acento" href="../index.html#oferta">Crear sitios así (US$12)</a>
+  <a class="botao botao-acento" data-checkout data-pos="demo_paramo_nav" href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Crear sitios así (US$12)</a>
 </nav>
 
 <main>
@@ -261,7 +274,7 @@
   </div>
   <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Tu selección está vacía. Toca el + de cualquier café para guardarlo.</p>
   <div class="fecho-acoes">
-    <a class="botao botao-acento" href="../index.html#oferta">Aprender a crear sitios así por US$12 →</a>
+    <a class="botao botao-acento" data-checkout data-pos="demo_paramo_footer" href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Aprender a crear sitios así por US$12 →</a>
     <button type="button" class="botao botao-fio" id="copiar-selecao">Copiar mi pedido</button>
   </div>
 </section>
@@ -290,6 +303,40 @@
 <div class="recado" id="recado" role="status" aria-live="polite"></div>
 
 <script src="paramo.js" defer></script>
+<script>
+(function(){
+  var CHECKOUT="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10";
+  var keys=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck"];
+  var q=new URLSearchParams(location.search), utms={};
+  try{var ls=JSON.parse(localStorage.getItem("mcia_utms_v2")||"{}");if(ls&&ls.exp>Date.now()&&ls.data)utms=Object.assign({},ls.data);}catch(e){}
+  try{utms=Object.assign(utms,JSON.parse(sessionStorage.getItem("mcia_utms")||"{}"));}catch(e){}
+  keys.forEach(function(k){var v=q.get(k);if(v)utms[k]=v;});
+  if(!utms.src&&utms.utm_source)utms.src=utms.utm_source;
+  if(!utms.sck&&utms.utm_content)utms.sck=[utms.utm_campaign||"",utms.utm_content||""].filter(Boolean).join("|").slice(0,120);
+  try{sessionStorage.setItem("mcia_utms",JSON.stringify(utms));localStorage.setItem("mcia_utms_v2",JSON.stringify({exp:Date.now()+7*86400000,data:utms}));}catch(e){}
+  if(typeof window.clarity==="function"){
+    if(utms.utm_content)clarity("set","ad_creative",utms.utm_content);
+    if(utms.utm_campaign)clarity("set","campaign",utms.utm_campaign);
+    if(utms.utm_source)clarity("set","source",utms.utm_source);
+  }
+  var href=CHECKOUT;
+  try{var u=new URL(CHECKOUT);Object.keys(utms).forEach(function(k){if(utms[k])u.searchParams.set(k,utms[k]);});href=u.toString();}catch(e){}
+  document.querySelectorAll("[data-checkout]").forEach(function(a){
+    a.href=href;
+    a.addEventListener("click",function(){
+      var pos=a.getAttribute("data-pos")||"demo_paramo_checkout";
+      var p={content_name:"Máquina de Clientes con IA",button_position:pos,value:12,currency:"USD",utm_content:utms.utm_content||"direct"};
+      if(typeof window.fbq==="function")fbq("trackCustom","CTA_Click",p,{eventID:window.mciaEid("cta_paramo")});
+      if(typeof window.gtag==="function")gtag("event","cta_click",Object.assign({send_to:"G-YBEZRSXCGY"},p));
+      if(typeof window.clarity==="function")clarity("event","CTA_Click");
+      try{
+        var cu=navigator.userAgent;
+        fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({evento:"clique_comprar",utm_source:(utms.utm_source||"").slice(0,100)||null,utm_content:(utms.utm_content||"").slice(0,150)||null,sck:(utms.sck||"").slice(0,100)||null,tem_fbclid:Boolean(utms.fbclid||q.has("fbclid")),aparelho:/Android/i.test(cu)?"android":/iPhone|iPad/i.test(cu)?"ios":"desktop"})}).catch(function(){});
+      }catch(e){}
+    });
+  });
+})();
+</script>
 </body>
 </html>
 
