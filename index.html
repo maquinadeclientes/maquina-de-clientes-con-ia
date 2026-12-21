@@ -30,6 +30,8 @@
 <link rel="preload" href="poster-mobile.webp" as="image" type="image/webp" media="(max-width: 919px)" fetchpriority="high">
 <link rel="preload" href="poster.webp" as="image" type="image/webp" media="(min-width: 920px)" fetchpriority="high">
 <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
+<link rel="dns-prefetch" href="https://pay.hotmart.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:ital,wght@0,800;0,900;1,900&display=swap">
@@ -270,27 +272,27 @@ header .go:hover{background:#fff}
   display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:11px;text-align:left
 }
 .play-dock{
-  display:flex;align-items:center;gap:11px;padding:7px 13px 7px 7px;border-radius:99px;
-  background:rgba(11,13,19,.80);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
-  border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 30px rgba(0,0,0,.55)
+  display:flex;align-items:center;gap:11px;padding:8px 14px 8px 8px;border-radius:99px;
+  background:rgba(11,13,19,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  border:1px solid rgba(255,107,61,.55);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 22px -6px rgba(255,107,61,.45)
 }
 .play-o-wrap{position:relative;display:grid;place-items:center;flex:none}
 .play-o-wrap::before{
-  content:"";position:absolute;inset:-3px;border-radius:50%;
-  border:2px solid rgba(255,255,255,.65);animation:pulseRing 2.2s cubic-bezier(0,.6,.4,1) infinite;pointer-events:none
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(255,107,61,.85);animation:pulseRing 2.1s cubic-bezier(0,.6,.4,1) infinite;pointer-events:none
 }
 .play span.o{
-  position:relative;width:44px;height:44px;border-radius:50%;
-  background:#F5F4EF;
-  display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 #fff;
+  position:relative;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));
+  display:grid;place-items:center;box-shadow:0 8px 24px rgba(232,62,23,.65),inset 0 1px 0 rgba(255,225,200,.45);
   transition:transform .22s var(--ease)
 }
-.play span.o svg{fill:#090A0E}
+.play span.o svg{fill:#FFFFFF}
 .play:active span.o{transform:scale(.93)}
 .play:hover span.o{transform:scale(1.07)}
 .play-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
-.play-txt{font-size:.80rem;font-weight:800;line-height:1.18;color:#fff;letter-spacing:-.01em}
-.play-meta{font-size:.67rem;font-weight:600;color:#C4C8D4;letter-spacing:.02em}
+.play-txt{font-size:.82rem;font-weight:800;line-height:1.18;color:#fff;letter-spacing:-.01em}
+.play-meta{font-size:.69rem;font-weight:700;color:#FFD2C2;letter-spacing:.02em}
 .play[hidden]{display:none}
 .vsl-cta{
   margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;
@@ -537,7 +539,7 @@ header .go:hover{background:#fff}
 .pay-badges span::before{content:"✓ ";color:var(--ok);font-weight:800}
 
 .guar-strip{
-  margin-top:22px;padding:22px 20px;border-radius:18px;
+  margin-top:16px;padding:22px 20px;border-radius:18px;
   background:linear-gradient(135deg,rgba(230,194,128,.10),rgba(17,19,26,.96) 58%);
   border:1px solid rgba(230,194,128,.32);
   display:grid;gap:12px;align-items:center;
@@ -548,6 +550,66 @@ header .go:hover{background:#fff}
 .g-num small{display:block;font-family:var(--sans);font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:5px}
 .guar-strip h3{color:#fff;font-size:1.02rem;margin-bottom:4px}
 .guar-strip p{color:#C1C5CF;font-size:.86rem;line-height:1.5}
+
+/* LP V7 CRO: 60-SECOND DELIVERY STRIP, LOCAL CURRENCY CONVERTER, CREATOR TRUST CARD & MICRO-FAQ */
+.fast60{
+  margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  padding:12px;border-radius:16px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09)
+}
+.fast60-step{text-align:left;padding:4px 6px}
+.fast60-step+.fast60-step{border-left:1px solid var(--line);padding-left:10px}
+.fast60-step span{display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.fast60-step b{display:block;font-size:.77rem;font-weight:700;color:#fff;line-height:1.28;margin-top:2px}
+@media(max-width:639px){
+  .fast60{grid-template-columns:1fr;gap:8px;padding:11px 13px}
+  .fast60-step{display:flex;align-items:baseline;gap:8px;padding:0}
+  .fast60-step+.fast60-step{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:8px}
+  .fast60-step span{flex:none}
+}
+
+.fx-box{
+  margin-top:14px;padding:13px 14px;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(230,194,128,.28)
+}
+.fx-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.fx-lbl{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.fx-chips{display:flex;flex-wrap:wrap;gap:5px}
+.fx-chip{
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#D1D5DB;
+  font:700 .7rem var(--sans);padding:4px 9px;border-radius:99px;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s
+}
+.fx-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent2);color:#fff}
+.fx-readout{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.fx-local{font-size:.94rem;font-weight:800;color:#fff}
+.fx-local em{font-style:normal;color:var(--gold)}
+.fx-methods{font-size:.75rem;color:#C7CBD6;font-weight:600}
+.fx-note{font-size:.69rem;color:#8E94A3;margin-top:6px;line-height:1.38}
+
+.pay-mini-faq{
+  margin-top:8px;display:grid;gap:6px;padding:11px 12px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.75rem;color:#C4C8D4;line-height:1.4
+}
+.pay-mini-faq div strong{color:#fff;font-weight:700}
+
+.creator-card{
+  margin-top:20px;padding:18px 18px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(13,15,22,.96));
+  border:1px solid rgba(255,255,255,.12);
+  display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center
+}
+.creator-badge{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(145deg,#1E2230,#0D0F16);
+  border:1px solid rgba(230,194,128,.45);
+  display:grid;place-items:center;font-family:var(--serif);font-size:1.55rem;color:var(--gold);
+  box-shadow:0 12px 24px -10px rgba(0,0,0,.85)
+}
+.creator-kicker{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.creator-card h4{font-size:.96rem;font-weight:800;color:#fff;margin-top:2px;line-height:1.25}
+.creator-card p{font-size:.81rem;color:#BCC1CE;margin-top:4px;line-height:1.46}
+.creator-card strong{color:#fff}
 
 /* APPLE / STRIPE RETINA INTERACTIVE SHOWCASE: MIRA POR DENTRO (100% VECTOR + MOBILE-FIRST) */
 .inside-wrap{margin-top:44px;padding-top:36px;border-top:1px solid var(--line-l)}
@@ -720,16 +782,16 @@ header .go:hover{background:#fff}
 /* MOBILE-FIRST ERGONOMICS POLISH (< 640px) */
 @media(max-width:639px){
   .w{width:min(1140px,100% - 26px)}
-  .hero{padding:66px 0 22px}
-  h1{font-size:clamp(2.12rem,9.1vw,2.75rem)}
-  .player-wrap{max-width:276px}
-  .metrics-strip{padding:0 0 28px}
-  .metrics-grid{padding:12px 8px;gap:6px}
-  .ex,.system,.offer{padding:48px 0 54px}
-  .faq{padding:48px 0 60px}
-  .ds-stage{min-height:262px;padding:18px 14px 62px}
-  .ds-img{height:min(215px,52vw)}
-  .ds-body{padding:18px 16px 20px;gap:13px}
+  .hero{padding:64px 0 18px}
+  h1{font-size:clamp(2.08rem,9vw,2.7rem)}
+  .player-wrap{max-width:274px}
+  .metrics-strip{padding:0 0 22px}
+  .metrics-grid{padding:11px 8px;gap:6px}
+  .ex,.system,.offer{padding:38px 0 44px}
+  .faq{padding:40px 0 52px}
+  .ds-stage{min-height:244px;padding:16px 14px 58px}
+  .ds-img{height:min(200px,50vw)}
+  .ds-body{padding:16px 15px 18px;gap:12px}
   .club-mod{padding:11px 12px}
   .in-chrome{padding:9px 12px}
   .in-live{display:none}
@@ -813,7 +875,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       <a href="#oferta">Oferta US$12</a>
       <a href="#faq">Dudas</a>
     </nav>
-    <a class="go" data-checkout href="#oferta"><s>US$39,90</s> US$12 →</a>
+    <a class="go" data-scroll-offer="header" href="#oferta"><s>US$39,90</s> US$12 →</a>
   </div>
   <div class="prog" id="prog" aria-hidden="true"></div>
 </header>
@@ -841,8 +903,8 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
                 <span class="o"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
               </span>
               <span class="play-copy">
-                <span class="play-txt">Ver cómo funciona en 90 seg</span>
-                <span class="play-meta">01:34 · Con subtítulos</span>
+                <span class="play-txt">Toca para activar sonido (90 seg)</span>
+                <span class="play-meta">01:34 · Mira cómo se crea un sitio con IA</span>
               </span>
             </span>
           </button>
@@ -855,18 +917,18 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       <p class="lead">La mayoría de los negocios locales solo tienen Instagram. Con nuestro <strong>Agente de Sitios</strong>, <strong>Plantilla CRM</strong> y <strong>5 servicios con IA</strong> entregas muestras profesionales en 15 a 20 minutos — sin código y sin mostrar tu cara.</p>
       <div class="cta">
         <div class="cta-row">
-          <a class="btn" data-checkout href="#oferta">Sí, quiero mi acceso · US$12 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" data-scroll-offer="hero" href="#oferta">Ver qué recibes hoy · US$12 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="click-trigger">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span><s>US$39,90</s> <strong style="color:#fff">US$12 pago único</strong> en tu moneda local · 7d garantía Hotmart</span>
+          <span><s>US$39,90</s> <strong style="color:#fff">US$12 pago único</strong> <span id="heroLocalFx">(tu moneda local en Hotmart)</span> · 7d garantía</span>
         </div>
         <div class="hero-proof">
-          <span>Acceso inmediato</span>
+          <span>Acceso inmediato al correo</span>
           <span>Sin mensualidades</span>
-          <span>15–20 min sin código</span>
+          <span>Hotmart · Pago local</span>
         </div>
-        <a class="link-u" href="#ejemplos">Ver las 3 demos creadas con IA abajo ↓</a>
+        <a class="link-u" href="#ejemplos">Probar las 3 demos creadas con IA abajo ↓</a>
       </div>
     </div>
   </div>
@@ -888,6 +950,11 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
         <div class="m-val">US$<em>12</em></div>
         <div class="m-lbl">Pago único · Garantía 7d</div>
       </div>
+    </div>
+    <div class="fast60" aria-label="Cómo recibes tu acceso en 60 segundos">
+      <div class="fast60-step"><span>01 · Pago seguro</span><b>Pagas US$12 en tu moneda local (Hotmart)</b></div>
+      <div class="fast60-step"><span>02 · Entrega al instante</span><b>Te llega tu acceso privado por correo hoy</b></div>
+      <div class="fast60-step"><span>03 · Acción hoy</span><b>Descargas Agente + CRM y armas tu 1er sitio</b></div>
     </div>
   </div>
 </div>
@@ -997,7 +1064,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       </div>
     </div>
 
-    <p class="ex-note">Nota transparente: las 3 demos son negocios ficticios creados con el método para mostrar el nivel técnico. No son clientes reales ni garantía de ingresos.</p>
+    <p class="ex-note">Las 3 demos de arriba fueron armadas paso a paso con el mismo Agente de Sitios incluido hoy en tu acceso.</p>
   </div>
 </section>
 
@@ -1220,25 +1287,59 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
         <div class="total-price"><sup>US$</sup>12</div>
       </div>
 
+      <div class="fx-box" id="fxBox" aria-label="Equivalencia aproximada en moneda local">
+        <div class="fx-top">
+          <span class="fx-lbl">🌎 Ver valor aprox. en tu país</span>
+          <div class="fx-chips" role="group" aria-label="Elegir país">
+            <button type="button" class="fx-chip" data-fx="CO" aria-pressed="true">🇨🇴 Colombia</button>
+            <button type="button" class="fx-chip" data-fx="MX" aria-pressed="false">🇲🇽 México</button>
+            <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">🇵🇪 Perú</button>
+            <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">🇨🇱 Chile</button>
+            <button type="button" class="fx-chip" data-fx="CR" aria-pressed="false">🇨🇷 Costa Rica</button>
+            <button type="button" class="fx-chip" data-fx="PA" aria-pressed="false">🇵🇦 PA / 🇪🇨 EC</button>
+          </div>
+        </div>
+        <div class="fx-readout">
+          <div class="fx-local" id="fxLocal">≈ <em>COP $49.000</em> pago único</div>
+          <div class="fx-methods" id="fxMethods">PSE · Efecty · Tarjeta · PayPal · Google Pay</div>
+        </div>
+        <p class="fx-note">Valor de referencia. Hotmart convierte automáticamente los US$12 a tu moneda local (puede incluir impuestos aplicables de tu país) antes de confirmar.</p>
+      </div>
+
       <div class="offer-cta">
-        <a class="btn" data-checkout href="#oferta">Sí, quiero el sistema · US$12 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" data-checkout href="#oferta">Ir al checkout seguro de Hotmart · US$12 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="pay-badges">
-          <span>Checkout encriptado Hotmart</span>
+          <span>Checkout oficial Hotmart</span>
           <span>Entrega inmediata al correo</span>
           <span>Garantía total 7 días</span>
         </div>
+        <div class="pay-mini-faq">
+          <div><strong>• ¿Sin tarjeta internacional?</strong> Puedes pagar con PayPal, Google Pay o el medio local habilitado en tu país dentro de Hotmart.</div>
+          <div><strong>• ¿Tiene mensualidades?</strong> Nunca. Pagas US$12 una sola vez y el acceso es tuyo.</div>
+          <div><strong>• ¿Qué nombre aparece en Hotmart?</strong> Verás <strong>Máquina de Clientes con IA</strong> · Autor: <strong>Marlon Aguiar</strong> (checkout oficial verificado).</div>
+        </div>
         <div class="latam-pay">
-          <div class="latam-pay-title">🔒 Hotmart convierte automáticamente a tu moneda local</div>
+          <div class="latam-pay-title">🔒 Medios disponibles en Hotmart según tu país</div>
           <div class="latam-pills">
             <span>Visa / Mastercard</span>
+            <span>Google Pay</span>
             <span>PayPal</span>
             <span>OXXO (MX)</span>
             <span>Efecty / PSE (CO)</span>
             <span>Webpay (CL)</span>
             <span>PagoEfectivo (PE)</span>
-            <span>USD (EC/PA)</span>
+            <span>USD (PA/EC)</span>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="creator-card" data-revela>
+      <div class="creator-badge" aria-hidden="true">MA</div>
+      <div>
+        <span class="creator-kicker">Creador oficial · Checkout verificado en Hotmart</span>
+        <h4>Marlon Aguiar · Máquina de Clientes con IA</h4>
+        <p>En la página de pago oficial de Hotmart verás mi nombre como autor (<strong>Marlon Aguiar</strong>). Respondemos personalmente por tu entrega inmediata y por tu soporte directo en <strong>marlondartjr@gmail.com</strong>.</p>
       </div>
     </div>
 
@@ -1246,7 +1347,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       <div class="g-num" aria-hidden="true">7<small>días garantía</small></div>
       <div>
         <h3>Riesgo cero: pruébalo por dentro durante 7 días.</h3>
-        <p>Entra hoy, revisa los 5 módulos, prueba el Agente de Sitios y la Plantilla CRM. Si sientes que no vale mucho más de US$12, solicitas tu reembolso del 100% directo desde Hotmart o en <strong>marlondartjr@gmail.com</strong>, sin preguntas.</p>
+        <p>Entra hoy, revisa los 6 módulos, prueba el Agente de Sitios y la Plantilla CRM. Si sientes que no vale mucho más de US$12, solicitas tu reembolso del 100% en 1 clic directo desde Hotmart o escribiéndome a <strong>marlondartjr@gmail.com</strong>, sin preguntas. — <strong>Marlon Aguiar</strong></p>
       </div>
     </div>
   </div>
@@ -1285,7 +1386,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       <button type="button" data-open="d-priv">Privacidad</button>
       <button type="button" data-open="d-term">Términos</button>
     </div>
-    <p>Máquina de Clientes con IA es un producto educativo. No garantiza ingresos ni clientes; los resultados dependen de tu aplicación práctica. Este sitio no está afiliado a Meta, Facebook, Instagram ni WhatsApp.</p>
+    <p>Máquina de Clientes con IA (por Marlon Aguiar) es un producto educativo. Las 3 demos mostradas son proyectos ilustrativos creados con el método para demostrar el nivel técnico y no garantizan ingresos ni clientes; los resultados dependen de tu aplicación práctica. Este sitio no está afiliado a Meta, Facebook, Instagram ni WhatsApp.</p>
   </div>
 </footer>
 
@@ -1423,6 +1524,50 @@ $$("[data-checkout]").forEach(function(a, idx){
   } else {
     a.addEventListener("click",function(){if(a.closest("#oferta")){$("#toast").hidden=false;clearTimeout(t);t=setTimeout(function(){$("#toast").hidden=true},2600)}});
   }
+});
+
+// 3B) BOTÕES DO TOPO (HEADER/HERO) ROLAM PARA #OFERTA (FILTRA CURIOSOS DE IC FALSO) + CONVERSOR MOEDA LOCAL LATAM
+$$("[data-scroll-offer]").forEach(function(a){
+  a.addEventListener("click", function(){
+    var pos = a.getAttribute("data-scroll-offer") || "top";
+    once("scroll_offer_" + pos, "Offer_Jump_Click", null, { position: pos }, false);
+  });
+});
+
+var FX = {
+  CO: { price: "COP $49.000", short: "≈ COP $49.000", methods: "PSE · Efecty · Tarjeta · PayPal · Google Pay" },
+  MX: { price: "MX$ 240",     short: "≈ MX$ 240",     methods: "OXXO · Tarjeta · PayPal · Google Pay" },
+  PE: { price: "S/ 45",       short: "≈ S/ 45",       methods: "PagoEfectivo · Tarjeta · PayPal · Google Pay" },
+  CL: { price: "CLP $11.500", short: "≈ CLP $11.500", methods: "Webpay · Tarjeta · PayPal · Google Pay" },
+  CR: { price: "₡ 6.100",     short: "≈ ₡ 6.100",     methods: "Tarjeta · PayPal · Google Pay" },
+  PA: { price: "US$ 12",      short: "US$ 12 directo", methods: "Tarjeta · PayPal · Google Pay (USD)" }
+};
+function detectFxCountry(){
+  try {
+    var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+    if(tz.indexOf("bogota") !== -1) return "CO";
+    if(tz.indexOf("mexico") !== -1 || tz.indexOf("monterrey") !== -1 || tz.indexOf("tijuana") !== -1 || tz.indexOf("cancun") !== -1 || tz.indexOf("merida") !== -1 || tz.indexOf("chihuahua") !== -1 || tz.indexOf("mazatlan") !== -1) return "MX";
+    if(tz.indexOf("lima") !== -1) return "PE";
+    if(tz.indexOf("santiago") !== -1) return "CL";
+    if(tz.indexOf("costa_rica") !== -1) return "CR";
+    if(tz.indexOf("panama") !== -1 || tz.indexOf("guayaquil") !== -1) return "PA";
+  } catch(e){}
+  return "CO";
+}
+function applyFx(code){
+  var item = FX[code] || FX.CO;
+  $$(".fx-chip").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.fx === code)); });
+  var locEl = $("#fxLocal"), metEl = $("#fxMethods"), heroEl = $("#heroLocalFx");
+  if(locEl) locEl.innerHTML = "≈ <em>" + item.price + "</em> pago único";
+  if(metEl) metEl.textContent = item.methods;
+  if(heroEl) heroEl.textContent = "(" + item.short + " en tu moneda)";
+}
+applyFx(detectFxCountry());
+$$(".fx-chip").forEach(function(b){
+  b.addEventListener("click", function(){
+    applyFx(b.dataset.fx);
+    once("fx_" + b.dataset.fx, "Currency_Switch", null, { country: b.dataset.fx }, false);
+  });
 });
 
 // Kicker dinâmico por parâmetro ?g=
