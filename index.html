@@ -292,7 +292,7 @@ header .go:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,
 .player.playing{aspect-ratio:9/16}
 .player video{position:relative;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .poster-pic{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
-.poster-img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.poster-img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .play{
   position:absolute;inset:0;z-index:2;border:0;
   background:linear-gradient(180deg,rgba(9,10,14,0) 0%,rgba(9,10,14,0) 64%,rgba(9,10,14,.74) 100%);
@@ -679,33 +679,45 @@ header .go:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,
 @media(min-width:640px){.offer-card{padding:30px 28px;border-radius:22px}}
 
 .offer-box-top{
-  display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;
-  padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid var(--line)
+  display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;
+  padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid var(--line)
 }
-@media(min-width:560px){.offer-box-top{grid-template-columns:92px 1fr;gap:18px}}
+@media(min-width:560px){.offer-box-top{grid-template-columns:76px 1fr;gap:16px}}
 .offer-cover{
-  width:72px;height:72px;border-radius:14px;object-fit:cover;
-  border:1px solid rgba(230,194,128,.40);box-shadow:0 12px 26px -8px rgba(0,0,0,.85)
+  width:58px;height:58px;border-radius:12px;object-fit:cover;
+  border:1px solid rgba(230,194,128,.40);box-shadow:0 10px 22px -8px rgba(0,0,0,.85)
 }
-@media(min-width:560px){.offer-cover{width:92px;height:92px;border-radius:16px}}
-.offer-box-top h3{font-size:1.12rem;color:#fff;line-height:1.15}
-.offer-box-top p{font-size:.78rem;color:#BCC2CF;margin-top:4px;line-height:1.38}
+@media(min-width:560px){.offer-cover{width:76px;height:76px;border-radius:14px}}
+.offer-box-top h3{font-size:1.06rem;color:#fff;line-height:1.15}
+.offer-box-top p{font-size:.75rem;color:#BCC2CF;margin-top:3px;line-height:1.35}
 
-.ledger{list-style:none}
-.ledger li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-.ledger li:first-child{padding-top:0}
-.ledger b{display:block;font-size:.88rem;color:#fff;font-weight:700;line-height:1.28}
-.ledger small{display:block;color:var(--mut);font-size:.77rem;margin-top:2px;line-height:1.35}
-.ledger .val{font-size:.92rem;font-weight:700;color:var(--mut);white-space:nowrap;padding-top:1px}
-.ledger .val s{text-decoration-color:var(--cta1)}
-.ledger .val.inc{font-size:.66rem;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(230,194,128,.34);padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
-
-.total-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;padding:18px 0 16px;border-bottom:1px solid var(--line)}
-.total-left span{display:block;font-size:.77rem;color:var(--mut)}
-.total-left s{font-size:1.25rem;font-weight:700;color:#8E94A3}
-.total-left .save{margin-top:4px;color:var(--gold);font-weight:700;font-size:.8rem}
-.total-price{font-size:clamp(3.2rem,13vw,4.8rem);font-weight:800;line-height:.88;color:#fff;letter-spacing:-.04em}
+/* CXL Progressive Disclosure: Instant Price + 1-Line Deliverables + Buy Button on Screen 1 of #oferta! */
+.total-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.total-left span{display:block;font-size:.74rem;color:var(--mut)}
+.total-left s{font-size:1.12rem;font-weight:700;color:#8E94A3}
+.total-left .save{margin-top:3px;color:var(--gold);font-weight:700;font-size:.76rem}
+.total-price{font-size:clamp(2.9rem,12vw,4.4rem);font-weight:800;line-height:.86;color:#fff;letter-spacing:-.04em}
 .total-price sup{font-size:.32em;vertical-align:top;position:relative;top:.28em;margin-right:.12em;color:var(--cta1);font-weight:800}
+
+.fast-list{list-style:none;display:grid;gap:6px;margin-top:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.032);border:1px solid var(--line)}
+.fast-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:#ECEEF4;font-weight:600;line-height:1.25}
+.fast-list li span:first-child::before{content:"✓ ";color:var(--gold);font-weight:800}
+.fast-list .fl-v{font-size:.7rem;color:#8E94A3;font-weight:700;white-space:nowrap}
+.fast-list .fl-v.inc{color:var(--gold);font-size:.63rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:99px;background:var(--gold-soft);border:1px solid rgba(230,194,128,.3)}
+
+.offer-det{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);padding:0 13px}
+.offer-det summary{color:#D4D8E4;font-size:.78rem;padding:11px 0;min-height:42px}
+.offer-det summary::after{color:var(--gold);font-size:1.2rem}
+.offer-det .ledger{padding-bottom:10px}
+.ledger{list-style:none}
+.ledger li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ledger li:last-child{border-bottom:0;padding-bottom:2px}
+.ledger b{display:block;font-size:.82rem;color:#fff;font-weight:700;line-height:1.25}
+.ledger small{display:block;color:var(--mut);font-size:.73rem;margin-top:2px;line-height:1.32}
+.ledger .val{font-size:.82rem;font-weight:700;color:var(--mut);white-space:nowrap}
+.ledger .val s{text-decoration-color:var(--cta1)}
+.ledger .val.inc{font-size:.63rem;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(230,194,128,.34);padding:2px 7px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+.pill-clock{display:inline-block;padding:1px 6px;border-radius:5px;background:rgba(230,59,23,.28);color:#fff;font-variant-numeric:tabular-nums;margin-left:4px}
 
 .fx-box{
   margin-top:14px;padding:12px 13px;border-radius:13px;
@@ -892,8 +904,8 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
                 <span class="o"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
               </span>
               <span class="play-copy">
-                <span class="play-txt">Ver en 90 seg (con sonido)</span>
-                <span class="play-meta">01:34 · Cómo armar un sitio con IA</span>
+                <span class="play-txt">Ver video (90 seg)</span>
+                <span class="play-meta">Toca para activar sonido</span>
               </span>
             </span>
           </button>
@@ -937,8 +949,8 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
         </div>
       </div>
       <div class="flow60" aria-label="Cómo recibes tu acceso en 60 segundos">
-        <div class="f60"><b>01 · Pago</b><span>US$12 una sola vez en tu moneda local</span></div>
-        <div class="f60"><b>02 · 60 seg</b><span>Acceso privado automático en tu correo</span></div>
+        <div class="f60"><b>01 · Pago local</b><span>US$12 una vez · sin tarjeta internacional</span></div>
+        <div class="f60"><b>02 · 60 seg</b><span>Acceso privado en celular o PC a tu correo</span></div>
         <div class="f60"><b>03 · Hoy</b><span>Descargas Agente + CRM y armas tu 1ª demo</span></div>
       </div>
     </div>
@@ -1237,56 +1249,47 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
   </div>
 </section>
 
-<!-- 6. OFERTA BLINDADA #oferta (100% SCENT MATCH CHECKOUT V4 STUDIO — PREÇO IMEDIATO!) -->
+<!-- 6. OFERTA BLINDADA #oferta (CXL PROGRESSIVE DISCLOSURE + 1:1 HOTMART LATAM PARITY!) -->
 <section class="offer" id="oferta" aria-labelledby="h-offer">
   <div class="w offer-wrap">
-    <span class="launch-pill">Precio de lanzamiento · 70% OFF hoy</span>
+    <span class="launch-pill">Precio de lanzamiento · 70% OFF <span class="pill-clock" id="offerClock">15:00</span></span>
     <h2 id="h-offer">Pago único. Es tuyo.<br><span class="hl-solar">Para siempre.</span></h2>
-    <p class="offer-sub">Un solo sitio profesional se cotiza entre <strong>US$150 y US$300</strong> en el mercado local — hoy recibes todo el sistema por un único pago sin mensualidades.</p>
+    <p class="offer-sub">Un solo sitio se cotiza entre <strong>US$150 y US$300</strong> — hoy llevas todo el sistema por un único pago en tu moneda local.</p>
 
     <div class="offer-card">
       <div class="offer-box-top">
         <img class="offer-cover" src="capa-oferta.webp" width="512" height="512" loading="lazy" decoding="async" alt="Máquina de Clientes con IA — Sistema completo">
         <div>
           <h3>Máquina de Clientes con IA</h3>
-          <p>Acceso digital inmediato (60s) al Agente de Sitios IA, CRM, 5 servicios y 3 demos interactivas.</p>
+          <p>Acceso inmediato (60s) · Celular o PC · Sin mensualidades</p>
         </div>
       </div>
 
-      <ul class="ledger">
-        <li><div><b>Agente de Sitios Web con IA (Prompt Maestro)</b><small>Crea páginas nivel agencia en 15–20 min sin programar.</small></div><span class="val"><s>US$10,00</s></span></li>
-        <li><div><b>Plantilla CRM Interactiva (Web + Excel/CSV)</b><small>Control de prospectos, estados y WhatsApp en 1 clic.</small></div><span class="val"><s>US$5,00</s></span></li>
-        <li><div><b>Videos Sin Rostro + Biblioteca de 30 Ganchos (3s)</b><small>Flujo vertical con IA y estructuras para frenar el scroll.</small></div><span class="val"><s>US$12,90</s></span></li>
-        <li><div><b>IA Desde Cero + 20 Prompts + Guiones de Contacto</b><small>Mensajes probados sin presión para presentar tu demo.</small></div><span class="val"><s>US$12,00</s></span></li>
-        <li><div><b>Bono · 3 Sitios Demo Interactivos en Vivo</b><small>Cafetería Páramo, Restaurante La Brasa y Clínica Aura.</small></div><span class="val inc">Incluido</span></li>
-      </ul>
-
       <div class="total-row">
         <div class="total-left">
-          <span>Valor regular del paquete completo</span>
-          <s>US$39,90</s>
-          <span class="save">Pago único · Sin suscripciones ni cobros ocultos</span>
+          <span>Valor regular <s>US$39,90</s></span>
+          <span class="save">Pago único · Sin cobros ocultos</span>
         </div>
         <div class="total-price"><sup>US$</sup>12</div>
       </div>
 
       <div class="fx-box" id="fxBox" aria-label="Equivalencia aproximada en moneda local">
         <div class="fx-top">
-          <span class="fx-lbl">Ver valor aprox. en tu país</span>
+          <span class="fx-lbl">Ver precio y pagos en tu país</span>
           <div class="fx-chips" role="group" aria-label="Elegir país">
-            <button type="button" class="fx-chip" data-fx="PA" aria-pressed="true">🌎 USD</button>
-            <button type="button" class="fx-chip" data-fx="CO" aria-pressed="false">🇨🇴 CO</button>
-            <button type="button" class="fx-chip" data-fx="MX" aria-pressed="false">🇲🇽 MX</button>
-            <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">🇵🇪 PE</button>
-            <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">🇨🇱 CL</button>
-            <button type="button" class="fx-chip" data-fx="CR" aria-pressed="false">🇨🇷 CR</button>
+            <button type="button" class="fx-chip" data-fx="PA" aria-pressed="true">USD</button>
+            <button type="button" class="fx-chip" data-fx="CO" aria-pressed="false">Colombia</button>
+            <button type="button" class="fx-chip" data-fx="MX" aria-pressed="false">México</button>
+            <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">Perú</button>
+            <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">Chile</button>
+            <button type="button" class="fx-chip" data-fx="CR" aria-pressed="false">Costa Rica</button>
           </div>
         </div>
         <div class="fx-readout">
           <div class="fx-local" id="fxLocal"><em>US$12</em> pago único</div>
           <div class="fx-methods" id="fxMethods">Tarjeta · Google Pay · Apple Pay · PayPal · Pago local</div>
         </div>
-        <p class="fx-note">Hotmart convierte automáticamente los US$12 a tu moneda local (puede incluir impuestos aplicables de tu país) antes de confirmar.</p>
+        <p class="fx-note">Referencia verificada en Hotmart (incluye conversión e IVA local cuando aplica). Sin tarjeta internacional.</p>
       </div>
 
       <div class="offer-cta">
@@ -1294,23 +1297,43 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
         <div class="click-trigger">
           <span class="click-trigger-inner">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Checkout oficial Hotmart · Entrega en 60s · Garantía 7d</span>
+            <span>Checkout oficial Hotmart · Acceso en 60s · Garantía 7d</span>
           </span>
         </div>
-        <div class="latam-pay">
-          <div class="latam-pay-title">Medios habilitados en Hotmart según tu país</div>
-          <div class="latam-pills">
-            <span>Google Pay</span>
-            <span>Apple Pay</span>
-            <span>Tarjeta</span>
-            <span>PayPal</span>
-            <span>Yape / PagoEfectivo (PE)</span>
-            <span>PSE / Efecty / Nequi (CO)</span>
-            <span>SPEI / OXXO / Kueski (MX)</span>
-            <span>Webpay / Servipag (CL)</span>
-          </div>
+      </div>
+
+      <ul class="fast-list" aria-label="Resumen de entregables incluidos">
+        <li><span>Agente de Sitios Web IA (15–20 min)</span><span class="fl-v"><s>US$10</s></span></li>
+        <li><span>Plantilla CRM Interactiva (HTML/CSV)</span><span class="fl-v"><s>US$5</s></span></li>
+        <li><span>Videos Sin Rostro + 30 Ganchos (3s)</span><span class="fl-v"><s>US$12,90</s></span></li>
+        <li><span>IA Desde Cero + 20 Prompts + Guiones</span><span class="fl-v"><s>US$12</s></span></li>
+        <li><span>Bono · 3 Sitios Demo Interactivos</span><span class="fl-v inc">Incluido</span></li>
+      </ul>
+
+      <div class="latam-pay" style="margin-top:11px">
+        <div class="latam-pay-title">Medios activos hoy en Hotmart según tu país</div>
+        <div class="latam-pills">
+          <span>Google Pay</span>
+          <span>Apple Pay</span>
+          <span>Tarjeta</span>
+          <span>PayPal</span>
+          <span>Nequi / Bancolombia / Efecty (CO)</span>
+          <span>Mercado Pago / OXXO (MX)</span>
+          <span>Yape / PagoEfectivo (PE)</span>
+          <span>MACH / Servipag / Sencillito (CL)</span>
         </div>
       </div>
+
+      <details class="offer-det">
+        <summary>Ver desglose detallado de los 5 entregables (valor US$39,90)</summary>
+        <ul class="ledger">
+          <li><div><b>Agente de Sitios Web con IA (Prompt Maestro)</b><small>Crea páginas nivel agencia en 15–20 min sin programar.</small></div><span class="val"><s>US$10,00</s></span></li>
+          <li><div><b>Plantilla CRM Interactiva (Web + Excel/CSV)</b><small>Control de prospectos, estados y WhatsApp en 1 clic.</small></div><span class="val"><s>US$5,00</s></span></li>
+          <li><div><b>Videos Sin Rostro + Biblioteca de 30 Ganchos (3s)</b><small>Flujo vertical con IA y estructuras para frenar el scroll.</small></div><span class="val"><s>US$12,90</s></span></li>
+          <li><div><b>IA Desde Cero + 20 Prompts + Guiones de Contacto</b><small>Mensajes probados sin presión para presentar tu demo.</small></div><span class="val"><s>US$12,00</s></span></li>
+          <li><div><b>Bono · 3 Sitios Demo Interactivos en Vivo</b><small>Cafetería Páramo, Restaurante La Brasa y Clínica Aura.</small></div><span class="val inc">Incluido</span></li>
+        </ul>
+      </details>
     </div>
 
     <div class="guar-strip" data-revela>
@@ -1343,7 +1366,7 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
     <h2 id="h-faq">5 dudas directas antes de comprar</h2>
     <details data-faq="codigo"><summary>¿Necesito saber programar, diseñar o salir en cámara?</summary><p>No. Está pensado desde cero: el Agente de Sitios y los prompts guiados hacen el trabajo pesado, y los formatos de video funcionan sin mostrar tu rostro.</p></details>
     <details data-faq="mensualidades"><summary>¿Hay mensualidades ocultas o costos obligatorios después de pagar US$12?</summary><p>Jamás. Pagas US$12 una sola vez en Hotmart. No hay suscripciones ni renovaciones automáticas, y empiezas practicando con planes gratuitos de inteligencia artificial.</p></details>
-    <details data-faq="pago"><summary>¿Puedo pagar en mi moneda local o sin tarjeta internacional?</summary><p>Sí. Hotmart convierte los US$12 a tu moneda local y habilita medios locales según tu país (Yape, PagoEfectivo, PSE, Efecty, Nequi, SPEI, OXXO, Kueski, Webpay, Google Pay, Apple Pay, PayPal o tarjeta). Al aprobarse el pago, recibes tu acceso al instante en tu correo.</p></details>
+    <details data-faq="pago"><summary>¿Puedo pagar en mi moneda local o sin tarjeta internacional?</summary><p>Sí. Hotmart convierte los US$12 a tu moneda local y habilita medios locales según tu país (Nequi, Bancolombia, Efecty, Mercado Pago, OXXO, Yape, PagoEfectivo, MACH, Servipag, Sencillito, Google Pay, Apple Pay, PayPal o tarjeta). Al aprobarse el pago, recibes tu acceso al instante en tu correo.</p></details>
     <details data-faq="garantia_celular"><summary>¿Funciona desde mi celular y cómo pido la garantía de 7 días?</summary><p>Sí, puedes ver los 6 módulos y usar las guías y CRM desde celular o PC. Si en 7 días decides que no es para ti, pides el reembolso del 100% en 1 clic desde Hotmart o escribiendo a marlondartjr@gmail.com.</p></details>
     <details data-faq="tiempo"><summary>¿En cuánto tiempo puedo armar mi primer sitio profesional?</summary><p>En 15 a 20 minutos siguiendo los 3 pasos con el Agente de Sitios ya tienes tu primera muestra profesional lista para abrir en celular. Los resultados comerciales dependen siempre de tu aplicación práctica.</p></details>
 
@@ -1401,9 +1424,9 @@ var CHECKOUT = CFG.checkoutUrl;
 var d=document, root=d.documentElement; root.classList.add("js");
 var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.call(d.querySelectorAll(s))};
 
-// 0) CONTADOR EVERGREEN 15:00 (REINICIA AUTOMATICAMENTE AO FECHAR/SAIR E REABRIR A LP!)
+// 0) CONTADOR EVERGREEN 15:00 BLINDADO CONTRA BFCACHE (iOS SAFARI / ANDROID / INSTAGRAM WEBVIEW!)
 (function(){
-  var clk = $("#cdClock"), lbl = $("#cdLabel");
+  var clk = $("#cdClock"), offClk = $("#offerClock"), lbl = $("#cdLabel");
   if(!clk) return;
   var DURATION_MS = 15 * 60 * 1000;
   var KEY = "mcia_cd_session_end";
@@ -1414,7 +1437,6 @@ var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.cal
     try { sessionStorage.setItem(KEY, String(endAt)); } catch(e){}
   }
 
-  // Ao abrir ou recarregar/reentrar no site, sempre inicia limpo em 15:00 se expirou ou nova sessão
   var navType = "";
   try {
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -1429,12 +1451,22 @@ var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.cal
     endAt = stored;
   }
 
-  // Limpa a chave ao fechar/sair da LP para garantir retorno perfeito em 15:00 na próxima abertura
+  // Ao fechar ou sair da LP (inclusive bfcache no Safari/Android/Instagram), limpa para voltar sempre em 15:00!
   addEventListener("pagehide", function(){
     try { sessionStorage.removeItem(KEY); } catch(e){}
   });
-
-  // Se o usuário trocou de app/aba no celular e voltou depois de expirar, restaura 15:00 limpo
+  addEventListener("pageshow", function(e){
+    if(e.persisted || endAt <= Date.now()){
+      startFresh();
+      renderCd();
+    }
+  });
+  addEventListener("focus", function(){
+    if(endAt <= Date.now()){
+      startFresh();
+      renderCd();
+    }
+  });
   d.addEventListener("visibilitychange", function(){
     if(d.visibilityState === "visible" && endAt <= Date.now()){
       startFresh();
@@ -1446,12 +1478,15 @@ var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.cal
     var rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
     if(rem <= 0){
       clk.textContent = "00:00";
+      if(offClk) offClk.textContent = "HOY";
       if(lbl) lbl.textContent = "Últimos cupos al precio de lanzamiento:";
       return;
     }
     var m = Math.floor(rem / 60);
     var s = rem % 60;
-    clk.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    var fmt = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    clk.textContent = fmt;
+    if(offClk) offClk.textContent = fmt;
     if(lbl) lbl.textContent = "Oferta 70% OFF termina en:";
   }
   renderCd();
@@ -1581,12 +1616,13 @@ $$("[data-scroll-offer]").forEach(function(a){
   });
 });
 
+// PARIDADE 1:1 AUDITADA AO VIVO NA HOTMART (ELIMINA CHOQUE DE PREÇO EBANX 40%-60%!)
 var FX = {
   PA: { price: "US$12",       short: "en tu moneda local", methods: "Tarjeta · Google Pay · Apple Pay · PayPal · Pago local" },
-  CO: { price: "COP $49.000", short: "≈ COP $49.000",      methods: "PSE · Efecty · Nequi · Tarjeta · Google Pay · PayPal" },
-  MX: { price: "MX$ 240",     short: "≈ MX$ 240",          methods: "SPEI · OXXO · Kueski Pay · Tarjeta · Google Pay · PayPal" },
-  PE: { price: "S/ 45",       short: "≈ S/ 45",            methods: "Yape · PagoEfectivo · Tarjeta · Google Pay · PayPal" },
-  CL: { price: "CLP $11.500", short: "≈ CLP $11.500",      methods: "Webpay · Servipag · MACH · Tarjeta · Google Pay" },
+  CO: { price: "COP $43.612", short: "≈ COP $43.612",      methods: "Nequi · Bancolombia · Efecty · Débito · Tarjeta · PayPal" },
+  MX: { price: "MX$ 295",     short: "≈ MX$ 295 c/IVA",    methods: "Mercado Pago · OXXO · Débito · Tarjeta · PayPal" },
+  PE: { price: "S/ 44",       short: "≈ S/ 44",            methods: "Yape · PagoEfectivo · Tarjeta · PayPal" },
+  CL: { price: "CLP $15.131", short: "≈ CLP $15.131 c/IVA",methods: "MACH · Servipag · Sencillito · Tarjeta · PayPal" },
   CR: { price: "₡ 6.100",     short: "≈ ₡ 6.100",          methods: "Tarjeta · Google Pay · Apple Pay · PayPal" }
 };
 function detectFxCountry(){
