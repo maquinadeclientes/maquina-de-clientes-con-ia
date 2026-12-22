@@ -11,8 +11,9 @@
 <link rel="preload" href="img/agencia-express-cover.webp" as="image" type="image/webp" fetchpriority="high">
 <script>
 window.MCIA_BACKEND_CFG = {
-  // Reemplaza por tu enlace oficial de Hotmart cuando publiques el producto US$147 (mientras tanto usa reserva prioritaria)
+  // Reemplaza por tu enlace oficial de Hotmart cuando publiques el producto US$147 (mientras tanto abre WhatsApp VIP 1-clic)
   checkoutUrl: "",
+  whatsappNumber: "5534992197736",
   supportEmail: "marlondartjr@gmail.com",
   productName: "Agencia Express IA · 50 Sitios + Revisión 30 Días",
   value: 147,
@@ -328,14 +329,15 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
 
   var cfg=window.MCIA_BACKEND_CFG||{};
+  var waMsg='Hola, ya soy alumno de Máquina de Clientes con IA y quiero reservar mi cupo en Agencia Express IA (Bóveda 50 Sitios + Revisión 30 días — US$147).';
   var target = cfg.checkoutUrl
     ? cfg.checkoutUrl + (location.search ? ((cfg.checkoutUrl.indexOf('?')===-1?'?':'&')+location.search.slice(1)) : '')
-    : ('mailto:' + cfg.supportEmail + '?subject=' + encodeURIComponent('Quiero activar Agencia Express IA (US$147)') + '&body=' + encodeURIComponent('Hola Marlon, ya soy alumno de Máquina de Clientes con IA y quiero reservar mi cupo en Agencia Express IA (50 Sitios + Revisión 30 días — US$147). Mi país es: '));
+    : ('https://wa.me/' + (cfg.whatsappNumber || '5534992197736') + '?text=' + encodeURIComponent(waMsg));
   ['mainCta','stickyCta'].forEach(function(id){
     var el=document.getElementById(id);
     if(!el)return;
     el.href=target;
-    if(cfg.checkoutUrl){el.target='_blank';el.rel='noopener';}
+    el.target='_blank';el.rel='noopener';
     el.addEventListener('click',function(){
       try{fbq('track','InitiateCheckout',{content_name:cfg.productName,value:147,currency:'USD'},{eventID:window.mciaEid('ic_ae')});}catch(e){}
       try{gtag('event','begin_checkout',{send_to:'G-YBEZRSXCGY',value:147,currency:'USD'});}catch(e){}

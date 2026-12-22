@@ -999,7 +999,7 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
                 <span class="o"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
               </span>
               <span class="play-copy">
-                <span class="play-txt">Ver demo del Agente IA (90 seg)</span>
+                <span class="play-txt">Ver demo del Agente IA (70 seg)</span>
                 <span class="play-meta">Toca para activar sonido</span>
               </span>
             </span>
@@ -1115,8 +1115,8 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
           <img class="ds-img" id="img-paramo" src="demos/img/paramo-bourbon.webp" width="1000" height="1320" loading="lazy" decoding="async" alt="Demo Páramo Tostadores Bourbon Rosado">
           <div class="ds-switcher" role="group" aria-label="Cambiar variante Páramo">
             <button type="button" data-target="paramo" data-src="demos/img/paramo-bourbon.webp" data-bg1="#6B1D36" data-bg2="#B03A5E" aria-pressed="true" title="Bourbon Rosado"><img src="demos/img/thumb-paramo-bourbon.webp" width="120" height="158" loading="lazy" decoding="async" alt="Bourbon"></button>
-            <button type="button" data-target="paramo" data-src="demos/img/paramo-loja.webp" data-bg1="#4A2715" data-bg2="#8B4D2B" aria-pressed="false" title="Sierra Altura"><img src="demos/img/thumb-paramo-loja.webp" width="120" height="158" loading="lazy" decoding="async" alt="Sierra Altura"></button>
-            <button type="button" data-target="paramo" data-src="demos/img/paramo-pichincha.webp" data-bg1="#1E4A32" data-bg2="#3D855E" aria-pressed="false" title="Cumbre Natural"><img src="demos/img/thumb-paramo-pichincha.webp" width="120" height="158" loading="lazy" decoding="async" alt="Cumbre Natural"></button>
+            <button type="button" data-target="paramo" data-src="demos/img/paramo-sierra.webp" data-bg1="#4A2715" data-bg2="#8B4D2B" aria-pressed="false" title="Sierra Altura"><img src="demos/img/thumb-paramo-sierra.webp" width="120" height="158" loading="lazy" decoding="async" alt="Sierra Altura"></button>
+            <button type="button" data-target="paramo" data-src="demos/img/paramo-cumbre.webp" data-bg1="#1E4A32" data-bg2="#3D855E" aria-pressed="false" title="Cumbre Natural"><img src="demos/img/thumb-paramo-cumbre.webp" width="120" height="158" loading="lazy" decoding="async" alt="Cumbre Natural"></button>
           </div>
         </div>
         <div class="ds-body">
@@ -1503,9 +1503,9 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
         <p>Quitamos la barrera de entrada en esta fase de lanzamiento en LATAM para que valides el Agente de Sitios hoy mismo, antes de pasar al precio regular de <strong>US$39,90</strong>.</p>
       </div>
       <div class="trust-mini">
-        <span>Checkout oficial verificado</span>
+        <span>Checkout oficial verificado · Soporte directo</span>
         <b>Autor en Hotmart: Marlon Aguiar</b>
-        <p>Al abrir el checkout verás <strong>Pago único. Es tuyo. Para siempre.</strong> y el nombre del autor <strong>Marlon Aguiar</strong>. Soporte oficial: <strong>marlondartjr@gmail.com</strong>.</p>
+        <p>Al abrir el checkout verás <strong>Pago único. Es tuyo. Para siempre.</strong> y el nombre del autor <strong>Marlon Aguiar</strong>. Soporte real en español por correo (<strong>marlondartjr@gmail.com</strong>) y WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -1537,6 +1537,11 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
 
     <div class="faq-ps">
       <strong>P.D.</strong> Si bajaste directo hasta aquí: hoy desbloqueas el <strong>Agente de Sitios IA + Plantilla CRM + 5 servicios + las 3 demos en vivo</strong> por un <strong>pago único de US$12</strong> (en tu moneda local, sin mensualidades) con <strong>7 días de garantía total en Hotmart</strong>. Pruébalo por dentro hoy y decide con calma.
+    </div>
+
+    <div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#0F1119;border:1px solid rgba(230,194,128,.34);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div style="color:#E6E9F2;font-size:.82rem;line-height:1.42"><strong style="color:#E6C280;display:block;font-size:.85rem;margin-bottom:2px">¿Te quedó 1 duda sobre pago local o acceso?</strong>Habla directo con el equipo de soporte antes de entrar (respuesta rápida).</div>
+      <a href="https://wa.me/5534992197736?text=Hola%2C%20tengo%20una%20duda%20antes%20de%20entrar%20a%20M%C3%A1quina%20de%20Clientes%20con%20IA%20(US%2412)." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:10px;background:rgba(230,194,128,.14);border:1px solid rgba(230,194,128,.55);color:#F5DFA9;font-weight:800;font-size:.79rem;text-decoration:none;white-space:nowrap">Consultar por WhatsApp →</a>
     </div>
   </div>
 </section>
@@ -1744,6 +1749,11 @@ $$("[data-checkout]").forEach(function(a, idx){
     try {
       var u = new URL(CHECKOUT);
       Object.keys(savedUtms).forEach(function(k){ if(savedUtms[k]) u.searchParams.set(k, savedUtms[k]); });
+      try {
+        var fbcCookie = (d.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/)||[])[1] || (savedUtms.fbclid ? ("fb.1." + Date.now() + "." + savedUtms.fbclid) : "");
+        var fbpCookie = (d.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/)||[])[1] || "";
+        if(fbcCookie || fbpCookie) u.searchParams.set("xcod", [fbcCookie, fbpCookie].join("|").slice(0, 180));
+      } catch(e){}
       a.href = u.toString();
     } catch(e){ a.href = CHECKOUT; }
     a.addEventListener("click", function(){

@@ -11,8 +11,9 @@
 <link rel="preload" href="img/club-ia-cover.webp" as="image" type="image/webp" fetchpriority="high">
 <script>
 window.MCIA_CLUB_CFG = {
-  // Reemplaza por tu enlace oficial de Suscripción Hotmart (US$19/mes) apenas la publiques
+  // Reemplaza por tu enlace oficial de Suscripción Hotmart (US$19/mes) apenas la publiques (mientras tanto abre WhatsApp VIP 1-clic)
   checkoutUrl: "",
+  whatsappNumber: "5534992197736",
   supportEmail: "marlondartjr@gmail.com",
   productName: "Club Laboratorio de Demos IA (US$19/mes)",
   value: 19,
@@ -272,14 +273,15 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
 
   var cfg=window.MCIA_CLUB_CFG||{};
+  var waMsg='Hola, ya soy alumno de Máquina de Clientes con IA y quiero activar mi membresía del Club Laboratorio de Demos IA (US$19/mes) para recibir las 5 demos nuevas cada mes.';
   var target = cfg.checkoutUrl
     ? cfg.checkoutUrl + (location.search ? ((cfg.checkoutUrl.indexOf('?')===-1?'?':'&')+location.search.slice(1)) : '')
-    : ('mailto:' + cfg.supportEmail + '?subject=' + encodeURIComponent('Quiero unirme al Club Laboratorio de Demos IA (US$19/mes)') + '&body=' + encodeURIComponent('Hola Marlon, ya soy alumno de Máquina de Clientes con IA y quiero activar mi membresía del Club Laboratorio de Demos IA (US$19/mes). Mi país es: '));
+    : ('https://wa.me/' + (cfg.whatsappNumber || '5534992197736') + '?text=' + encodeURIComponent(waMsg));
   ['mainCta','stickyCta'].forEach(function(id){
     var el=document.getElementById(id);
     if(!el)return;
     el.href=target;
-    if(cfg.checkoutUrl){el.target='_blank';el.rel='noopener';}
+    el.target='_blank';el.rel='noopener';
     el.addEventListener('click',function(){
       try{fbq('track','InitiateCheckout',{content_name:cfg.productName,value:19,currency:'USD'},{eventID:window.mciaEid('ic_club')});}catch(e){}
       try{gtag('event','begin_checkout',{send_to:'G-YBEZRSXCGY',value:19,currency:'USD'});}catch(e){}

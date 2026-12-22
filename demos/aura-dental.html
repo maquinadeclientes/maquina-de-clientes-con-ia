@@ -758,6 +758,9 @@ details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
   try {
     var u = new URL(CHECKOUT);
     Object.keys(utms).forEach(function(k){ if(utms[k]) u.searchParams.set(k, utms[k]); });
+    var fbc = (document.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/)||[])[1] || (utms.fbclid ? ("fb.1." + Date.now() + "." + utms.fbclid) : "");
+    var fbp = (document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/)||[])[1] || "";
+    if(fbc || fbp) u.searchParams.set("xcod", [fbc, fbp].join("|").slice(0, 180));
     checkoutHref = u.toString();
   } catch(e){}
 

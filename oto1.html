@@ -127,8 +127,18 @@ h1{font-size:clamp(1.62rem,6.5vw,2.65rem);line-height:1.06;color:#fff;margin-bot
 }
 @media(min-width:680px){.card{padding:30px 28px}}
 
+.oto-vsl{position:relative;margin-bottom:18px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,107,61,.45);background:#090B12;aspect-ratio:4/5;max-width:420px;margin-left:auto;margin-right:auto;box-shadow:0 22px 48px -18px rgba(0,0,0,.9)}
+.oto-vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.oto-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(7,8,12,.52);border:0;width:100%;cursor:pointer;color:#fff;font-family:var(--sans)}
+.oto-play .o-btn{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--cta1),var(--cta2));display:grid;place-items:center;box-shadow:0 14px 34px rgba(230,59,23,.75)}
+.oto-play span{font-size:.82rem;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(7,8,12,.82);border:1px solid rgba(230,194,128,.45);color:#F5DFA9}
 .prod-row{display:grid;grid-template-columns:108px 1fr;gap:14px;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-@media(min-width:640px){.prod-row{grid-template-columns:170px 1fr;gap:22px}}
+@media(min-width:640px){.oto-vsl{position:relative;margin-bottom:18px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,107,61,.45);background:#090B12;aspect-ratio:4/5;max-width:420px;margin-left:auto;margin-right:auto;box-shadow:0 22px 48px -18px rgba(0,0,0,.9)}
+.oto-vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.oto-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(7,8,12,.52);border:0;width:100%;cursor:pointer;color:#fff;font-family:var(--sans)}
+.oto-play .o-btn{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--cta1),var(--cta2));display:grid;place-items:center;box-shadow:0 14px 34px rgba(230,59,23,.75)}
+.oto-play span{font-size:.82rem;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(7,8,12,.82);border:1px solid rgba(230,194,128,.45);color:#F5DFA9}
+.prod-row{grid-template-columns:170px 1fr;gap:22px}}
 .prod-row img{width:100%;border-radius:14px;border:1px solid rgba(230,194,128,.36);box-shadow:0 12px 26px -10px #000}
 .prod-row span{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 .prod-row h2{font-size:clamp(1.18rem,4.5vw,1.65rem);line-height:1.1;color:#fff;margin-bottom:5px}
@@ -232,6 +242,14 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
   </div>
 
   <section class="card">
+    <div class="oto-vsl" id="otoVslBox">
+      <video id="otoVslVid" src="oto1-vsl.mp4" poster="img/oto1-cover.webp" preload="none" playsinline aria-label="Video rápido de 50 segundos sobre Acelerador Agencia IA"></video>
+      <button type="button" class="oto-play" id="otoPlayBtn" aria-label="Reproducir video de 50 segundos">
+        <div class="o-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+        <span>▶ Ver explicación rápida (50 seg · con subtítulos)</span>
+      </button>
+    </div>
+
     <div class="prod-row">
       <img src="img/oto1-cover.webp" width="720" height="720" alt="Acelerador Agencia IA — 10 Nichos y 30 Guiones Faceless">
       <div>
@@ -373,6 +391,17 @@ try { checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel'); } cat
       if(nPrev) nPrev.innerHTML=NICHES[b.dataset.n]||NICHES.barber;
     });
   });
+
+  // Interactive Mini-VSL Player on OTO1
+  var oVid=document.getElementById('otoVslVid'), oPlay=document.getElementById('otoPlayBtn');
+  if(oVid && oPlay){
+    oPlay.addEventListener('click',function(){
+      oPlay.style.display='none';
+      oVid.controls=true;
+      try{oVid.play();}catch(e){}
+      try{fbq('trackCustom','OTO1_Video_Play',{content_name:'Acelerador Agencia IA'});}catch(e){}
+    });
+  }
 
   // Smart Fallback if Hotmart 1-Click widget doesn't mount or renders invalid ?undefined iframe (e.g. D+3 email / direct visit)
   function checkFallback(){
