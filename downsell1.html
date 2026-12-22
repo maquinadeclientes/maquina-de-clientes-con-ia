@@ -311,15 +311,21 @@ try { checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel'); } cat
     else if(tz.indexOf('santiago')!==-1)setFx('CL');
   }catch(e){}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
-  setTimeout(function(){
+  function checkFallback(){
     var w=document.getElementById('hotmart-sales-funnel'), fb=document.getElementById('dsFallbackCta');
-    if(w && fb && w.children.length===0){
+    if(!w || !fb) return;
+    var ifr=w.querySelector('iframe');
+    var badIframe = !ifr || !ifr.src || ifr.src.indexOf('undefined')!==-1 || location.search.indexOf('src=poscompra')!==-1;
+    if(badIframe){
+      w.style.display='none';
       var dBtn=document.getElementById('dsDirectBtn'), decBtn=document.getElementById('dsDeclineBtn');
-      if(dBtn && location.search){ dBtn.href += (dBtn.href.indexOf('?')===-1?'?':'&') + location.search.slice(1); }
-      if(decBtn && location.search){ decBtn.href += location.search; }
+      if(dBtn && location.search && dBtn.href.indexOf('poscompra')===-1){ dBtn.href += (dBtn.href.indexOf('?')===-1?'?':'&') + location.search.slice(1); }
+      if(decBtn && location.search && decBtn.href.indexOf('?')===-1){ decBtn.href += location.search; }
       fb.classList.add('show');
     }
-  }, 2600);
+  }
+  setTimeout(checkFallback, 1200);
+  setTimeout(checkFallback, 2600);
 })();
 </script>
 </body>
