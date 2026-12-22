@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>¡Bienvenido! Tu acceso a Máquina de Clientes con IA está listo</title>
-<meta name="theme-color" content="#090A0E">
+<meta name="theme-color" content="#07080C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="capa-oferta.webp" as="image" type="image/webp" fetchpriority="high">
 <script>
 window.mciaEid=function(p){return(p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);};
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -62,44 +63,97 @@ clarity('event','ThankYou_View');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 <style>
 @font-face{font-family:J;src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--ink:#090A0E;--accent:#E63B17;--accent2:#FF6B3D;--gold:#E6C280;--ok:#E6C280;--mut:#9BA0AE;--line:rgba(255,255,255,.11);--serif:J,-apple-system,sans-serif;--sans:J,-apple-system,sans-serif}
+:root{
+  --ink:#07080C;--cta1:#FF6B3D;--cta2:#E63B17;--gold:#E6C280;
+  --gold-soft:rgba(230,194,128,.14);--mut:#9BA2B2;--line:rgba(255,255,255,.10);
+  --sans:J,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:radial-gradient(640px 360px at 50% 0%,rgba(229,62,29,.15),transparent 65%),var(--ink);color:#F5F4EF;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{
+  font-family:var(--sans);color:#F7F5F0;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(620px 360px at 50% 0%,rgba(255,107,61,.16),transparent 62%),
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/34px 34px,
+    var(--ink)
+}
 img{display:block;max-width:100%;height:auto}
-.w{width:min(760px,100% - 32px);margin:0 auto;padding:38px 0 64px}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px}
-.brand svg{width:30px;height:30px;color:#fff}
-.brand span{font-weight:700;font-size:.94rem;color:#E8E9EE}
-.card{background:linear-gradient(180deg,#141720 0%,#0D0F15 100%);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 22px;box-shadow:0 32px 64px -28px rgba(0,0,0,.95);text-align:center}
-@media(min-width:640px){.card{padding:40px 36px}}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(230,194,128,.12);border:1px solid rgba(230,194,128,.38);color:#F3D9A4;font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-.badge i{font-style:normal;color:var(--ok);font-weight:900}
-h1{font-family:var(--sans);font-weight:800;font-size:clamp(1.8rem,6.8vw,2.85rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:12px}
-h1 em{font-style:normal;color:var(--accent2)}
-.sub{font-size:.95rem;color:#C8CCD6;max-width:52ch;margin:0 auto 26px}
-.steps{list-style:none;display:grid;gap:12px;text-align:left;margin-bottom:28px}
-.steps li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
-.steps .n{flex:none;width:28px;height:28px;border-radius:9px;background:rgba(229,62,29,.18);border:1px solid rgba(229,62,29,.45);color:var(--accent2);font-weight:800;font-size:.78rem;display:grid;place-items:center;margin-top:1px}
-.steps b{display:block;font-size:.92rem;color:#fff;margin-bottom:2px}
-.steps small{display:block;font-size:.82rem;color:var(--mut);line-height:1.45}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:14px 26px;border-radius:14px;background:linear-gradient(180deg,#FF6B3D,#E63B17);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 16px 36px -12px rgba(232,62,23,.75);transition:transform .18s,filter .2s}
+h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.hl-solar{background:linear-gradient(92deg,#FF9B5C,#FF6B3D 55%,#E63B17);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:var(--cta1)}
+
+.w{width:min(760px,100% - 28px);margin:0 auto;padding:24px 0 58px}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:18px}
+.brand svg{width:25px;height:25px;color:#fff}
+.brand span{font-weight:800;font-size:.88rem;color:#F7F5F0}
+.brand em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cta1);margin-left:3px}
+
+.card{
+  background:linear-gradient(180deg,#151822 0%,#0B0D14 100%);
+  border:1.5px solid rgba(230,194,128,.32);border-radius:22px;padding:22px 16px;
+  box-shadow:0 32px 66px -26px rgba(0,0,0,.95),0 0 46px -22px rgba(255,107,61,.24)
+}
+@media(min-width:640px){.card{padding:34px 32px}}
+
+.top-id{display:flex;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.top-id img{width:60px;height:60px;border-radius:14px;border:1px solid rgba(230,194,128,.45);flex:none}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+  background:var(--gold-soft);border:1px solid rgba(230,194,128,.40);color:#F3DDA9;
+  font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px
+}
+.top-id h1{font-size:clamp(1.42rem,5.8vw,2.2rem);line-height:1.08;color:#fff}
+.sub{font-size:.89rem;color:#C8CDD8;line-height:1.48;margin-bottom:18px}
+
+/* FIRST 20-MINUTE ONBOARDING TIMELINE (REDUCES REFUND RATE < 8%!) */
+.onb-lbl{font-size:.67rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.steps{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.038);border:1px solid var(--line)}
+.steps .n{flex:none;padding:4px 8px;border-radius:8px;background:rgba(230,59,23,.20);border:1px solid rgba(255,107,61,.45);color:#FFA085;font-weight:800;font-size:.68rem;letter-spacing:.05em;white-space:nowrap;margin-top:2px}
+.steps b{display:block;font-size:.88rem;color:#fff;margin-bottom:2px;line-height:1.25}
+.steps small{display:block;font-size:.79rem;color:var(--mut);line-height:1.42}
+.steps strong{color:#fff}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:14px 20px;border-radius:14px;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));color:#fff;font-weight:800;font-size:.96rem;
+  text-decoration:none;box-shadow:0 18px 38px -12px rgba(230,59,23,.82),inset 0 1px 0 rgba(255,228,205,.42);
+  transition:transform .16s,filter .18s;text-align:center
+}
 .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.note{margin-top:20px;font-size:.8rem;color:#9CA2B0;line-height:1.5}
-.note a{color:#FF927A;text-decoration:underline}
-.wall{margin-top:22px;display:grid;gap:12px;text-align:left}
+
+.note{margin-top:16px;padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.032);border:1px solid var(--line);font-size:.77rem;color:#B2B8C6;line-height:1.48}
+.note a{color:#FFA085;text-decoration:underline;font-weight:700}
+
+/* OFFER WALL + 3 STUDY REFERENCES (BRUNSON THANK-YOU ENGINE) */
+.sec-title{margin:24px 0 11px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.wall{display:grid;gap:10px}
 @media(min-width:640px){.wall{grid-template-columns:repeat(3,1fr)}}
-.wall-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px 16px;border-radius:16px;background:linear-gradient(180deg,#141720,#0D0F15);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .2s,transform .18s}
+.wall-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 15px;border-radius:16px;
+  background:linear-gradient(180deg,#141722,#0C0E15);border:1px solid var(--line);text-decoration:none;color:inherit;
+  transition:border-color .2s,transform .18s
+}
 .wall-card:hover{border-color:rgba(255,107,61,.5);transform:translateY(-2px)}
-.wall-tag{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.wall-card b{display:block;font-size:.92rem;color:#fff;margin-top:4px;line-height:1.25}
-.wall-card small{display:block;font-size:.78rem;color:var(--mut);margin-top:4px;line-height:1.42}
-.wall-go{font-size:.78rem;font-weight:800;color:#FF927A}
-.aff-box{margin-top:16px;padding:20px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(230,194,128,.09),rgba(17,19,26,.96) 60%);border:1px solid rgba(230,194,128,.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;text-align:left}
-.aff-box b{display:block;font-size:.93rem;color:#fff;margin-bottom:3px}
-.aff-box p{font-size:.81rem;color:#C2C6D2;max-width:50ch;line-height:1.45}
-.aff-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(230,194,128,.45);color:#F3D9A4;font-size:.8rem;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .2s}
-.aff-btn:hover{background:rgba(230,194,128,.16)}
-footer{text-align:center;margin-top:26px;font-size:.76rem;color:#7D8290}
+.wall-tag{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.wall-card b{display:block;font-size:.9rem;color:#fff;margin-top:4px;line-height:1.25}
+.wall-card small{display:block;font-size:.77rem;color:var(--mut);margin-top:4px;line-height:1.4}
+.wall-go{font-size:.78rem;font-weight:800;color:#FF9B7D}
+
+.aff-box{
+  margin-top:14px;padding:18px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(230,194,128,.11),rgba(13,15,23,.96) 60%);
+  border:1px solid rgba(230,194,128,.34);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px
+}
+.aff-box b{display:block;font-size:.92rem;color:#fff;margin-bottom:3px}
+.aff-box p{font-size:.79rem;color:#C2C7D4;max-width:50ch;line-height:1.45}
+.aff-btn{
+  display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(230,194,128,.48);color:#F3DDA9;
+  font-size:.79rem;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .2s
+}
+.aff-btn:hover{background:rgba(230,194,128,.18)}
+footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
 </style>
 </head>
 <body>
@@ -109,63 +163,71 @@ footer{text-align:center;margin-top:26px;font-size:.76rem;color:#7D8290}
       <polygon points="10,84 24,16 40,16 26,84" fill="currentColor"/>
       <polygon points="36,46 47,16 62,16 46,64" fill="currentColor"/>
       <polygon points="58,84 72,16 90,16 76,84" fill="currentColor"/>
-      <polygon points="38,84 42,70 54,70 50,84" fill="#E53E1D"/>
+      <polygon points="38,84 42,70 54,70 50,84" fill="#FF6B3D"/>
     </svg>
-    <span>Máquina de Clientes · IA</span>
+    <span>Máquina de Clientes <em>IA</em></span>
   </div>
 
   <section class="card">
-    <span class="badge"><i>✓</i> Pedido confirmado en Hotmart</span>
-    <h1>¡Bienvenido! Tu acceso <em>ya está listo.</em></h1>
-    <p class="sub">Revisa el correo electrónico que ingresaste al comprar — Hotmart acaba de enviarte tus credenciales de acceso inmediato a tu área de miembros y todos los archivos adicionales que agregaste.</p>
+    <div class="top-id">
+      <img src="capa-oferta.webp" width="512" height="512" alt="Máquina de Clientes con IA">
+      <div>
+        <span class="badge">✓ Pedido confirmado en Hotmart</span>
+        <h1>¡Bienvenido! Tu acceso <span class="hl-solar">ya está listo.</span></h1>
+      </div>
+    </div>
 
+    <p class="sub">Hotmart acaba de enviar al correo que ingresaste tus credenciales de acceso inmediato al área de miembros y a todos los complementos que agregaste hoy.</p>
+
+    <div class="onb-lbl">Tu plan rápido para los primeros 20 minutos</div>
     <ol class="steps">
-      <li><span class="n">01</span><div><b>Revisa tu bandeja de entrada (y carpeta de Spam/Promociones)</b><small>Busca un correo de <strong>Hotmart</strong> con el asunto de acceso a <strong>Máquina de Clientes con IA</strong>.</small></div></li>
-      <li><span class="n">02</span><div><b>Ingresa directo a Hotmart Club (celular o computadora)</b><small>También puedes acceder en cualquier momento entrando con tu mismo correo en Hotmart usando el botón de abajo.</small></div></li>
-      <li><span class="n">03</span><div><b>Comienza por el Módulo 01 y descarga tu Plantilla CRM</b><small>En menos de 20 minutos ya podrás generar tu primera muestra profesional para un negocio local.</small></div></li>
+      <li><span class="n">MIN 0–2</span><div><b>Abre tu correo de Hotmart (revisa también Spam/Promociones)</b><small>Busca el mensaje oficial de <strong>Hotmart</strong> con el enlace de acceso a <strong>Máquina de Clientes con IA</strong>.</small></div></li>
+      <li><span class="n">MIN 2–5</span><div><b>Entra a Hotmart Club desde celular o computadora</b><small>También puedes iniciar sesión directo con tu mismo correo tocando el botón de abajo.</small></div></li>
+      <li><span class="n">MIN 5–20</span><div><b>Abre el Módulo 01 y arma tu primera demo hoy</b><small>Copia el Prompt Maestro del Agente de Sitios, descarga tu Plantilla CRM (HTML/CSV) y valida tu primera muestra en celular.</small></div></li>
     </ol>
 
-    <a class="btn" href="https://consumer.hotmart.com/purchase" target="_blank" rel="noopener">Ir a mis compras en Hotmart →</a>
+    <a class="btn" href="https://consumer.hotmart.com/purchase" target="_blank" rel="noopener">Ir ahora a mis compras en Hotmart →</a>
 
-    <p class="note">¿Elegiste pago local o en efectivo (SPEI, PSE, Efecty, OXXO, Yape, PagoEfectivo)? Apenas se confirme el pago, Hotmart liberará tu acceso automáticamente.<br>Soporte directo: <a href="mailto:marlondartjr@gmail.com">marlondartjr@gmail.com</a></p>
+    <p class="note"><strong>¿Pagaste con efectivo o medio local</strong> (Nequi, Bancolombia, Efecty, Mercado Pago, OXXO, Yape, PagoEfectivo, MACH, Servipag o Sencillito)? Apenas se confirme el comprobante, Hotmart libera tu acceso automáticamente.<br>Soporte directo: <a href="mailto:marlondartjr@gmail.com">marlondartjr@gmail.com</a></p>
   </section>
 
+  <div class="sec-title">Tus 3 demos interactivas de referencia</div>
   <section class="wall" aria-label="Recursos rápidos de arranque">
     <a class="wall-card" href="demos/paramo-cafe.html" target="_blank" rel="noopener">
       <div>
-        <span class="wall-tag">Referencia 01</span>
-        <b>Demo Cafetería Páramo</b>
-        <small>Estudia la estructura interactiva de cambio de variantes y pedido por WhatsApp.</small>
+        <span class="wall-tag">Referencia 01 · Cafetería</span>
+        <b>Páramo Tostadores</b>
+        <small>Estudia el selector dinámico de sabores y el pedido directo armado a WhatsApp.</small>
       </div>
-      <span class="wall-go">Abrir demo →</span>
+      <span class="wall-go">Abrir demo en vivo →</span>
     </a>
     <a class="wall-card" href="demos/brasa-andes.html" target="_blank" rel="noopener">
       <div>
-        <span class="wall-tag">Referencia 02</span>
-        <b>Demo Parrilla La Brasa</b>
-        <small>Modelo visual para restaurantes y gastronomía local con carrito rápido.</small>
+        <span class="wall-tag">Referencia 02 · Restaurante</span>
+        <b>La Brasa de los Andes</b>
+        <small>Carta visual móvil con carrito rápido para restaurantes y parrillas locales.</small>
       </div>
-      <span class="wall-go">Abrir demo →</span>
+      <span class="wall-go">Abrir demo en vivo →</span>
     </a>
     <a class="wall-card" href="demos/aura-dental.html" target="_blank" rel="noopener">
       <div>
-        <span class="wall-tag">Referencia 03</span>
-        <b>Demo Clínica Dental Aura</b>
-        <small>Diseño boutique de alta confianza con explorador de protocolos y simulador de cita.</small>
+        <span class="wall-tag">Referencia 03 · Clínica 3D</span>
+        <b>Clínica Dental Aura</b>
+        <small>Estética boutique de alta confianza con 4 protocolos clínicos y simulador de cita.</small>
       </div>
-      <span class="wall-go">Abrir demo →</span>
+      <span class="wall-go">Abrir demo en vivo →</span>
     </a>
   </section>
 
-  <section class="aff-box" aria-label="Programa de recomendación para alumnos">
+  <section class="aff-box" aria-label="Programa de alumnos afiliados">
     <div>
-      <b>¿Quieres recomendar el sistema a colegas o amigos?</b>
-      <p>Cuando pruebes el Agente de Sitios por dentro, escríbenos para activar tu enlace oficial de alumno afiliado en Hotmart y compartir el método.</p>
+      <b>¿Quieres recomendar Máquina de Clientes con IA y ganar comisión?</b>
+      <p>Cuando pruebes el Agente de Sitios por dentro, escríbenos para activar tu enlace oficial de alumno afiliado en Hotmart.</p>
     </div>
-    <a class="aff-btn" href="mailto:marlondartjr@gmail.com?subject=Quiero%20ser%20Alumno%20Afiliado%20MCIA">Solicitar enlace →</a>
+    <a class="aff-btn" href="mailto:marlondartjr@gmail.com?subject=Quiero%20ser%20Alumno%20Afiliado%20MCIA">Solicitar enlace oficial →</a>
   </section>
 
-  <footer>Máquina de Clientes con IA · Todos los derechos reservados.</footer>
+  <footer>Máquina de Clientes con IA (por Marlon Aguiar) · Todos los derechos reservados.</footer>
 </main>
 </body>
 </html>

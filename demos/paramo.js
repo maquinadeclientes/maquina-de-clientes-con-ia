@@ -29,9 +29,9 @@
   if (reduzido) abrir();
   else {
     const primeiro = $(".viajante .produto.ativo");
-    if (primeiro && !primeiro.complete) primeiro.addEventListener("load", () => setTimeout(abrir, 300), { once: true });
-    else setTimeout(abrir, 300);
-    setTimeout(abrir, 2200); // nunca prende a pessoa esperando
+    if (primeiro && !primeiro.complete) primeiro.addEventListener("load", () => setTimeout(abrir, 40), { once: true });
+    else setTimeout(abrir, 40);
+    setTimeout(abrir, 600); // nunca prende a pessoa esperando
   }
 
   const recado = $("#recado");
