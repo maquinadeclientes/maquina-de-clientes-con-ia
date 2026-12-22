@@ -1,1 +1,13 @@
+# Pastas internas, segredos operacionais e midias pesadas (nunca publicar no GitHub Pages)
 brand-kit/
+.agents/
+cofre-ecossistema/
+recuperador-automatico/
+biblioteca-criativos/
+capas-hotmart/
+criativos-muse/
+criativos-remarketing/
+organico-viral/
+remotion-cinema/
+*.env
+.env.*

@@ -328,8 +328,10 @@ header .go:hover{background:#fff}
   .cta-row{flex-direction:row;align-items:center;gap:14px}
   .cta .btn{width:auto}
   .price-line,.hero-proof{justify-content:flex-start}
-  .player-wrap,.player-wrap.playing{width:min(336px,100%,calc((100svh - 150px)*.5625));max-width:none;margin-right:0}
-  .player{aspect-ratio:9/16}
+  .player-wrap{width:min(410px,100%);max-width:none;margin-right:0}
+  .player-wrap.playing{width:min(336px,100%,calc((100svh - 150px)*.5625))}
+  .player{aspect-ratio:540/560}
+  .player.playing{aspect-ratio:9/16}
   .player video,.poster-img{object-position:50% 50%}
   .play{justify-content:flex-end;padding:16px;background:linear-gradient(180deg,rgba(9,10,14,0) 0%,rgba(9,10,14,.08) 54%,rgba(9,10,14,.85) 78%,rgba(9,10,14,.96) 100%)}
   .play span.o{width:50px;height:50px}
@@ -444,7 +446,7 @@ header .go:hover{background:#fff}
 .mod p{color:var(--mut-d);font-size:.89rem;line-height:1.48}
 .mod .get{
   display:inline-block;margin-top:8px;padding:5px 10px;border-radius:8px;
-  background:#ECFDF3;color:#14532D;font-weight:700;font-size:.78rem;line-height:1.35
+  background:rgba(232,65,30,.08);color:#9A2B12;border:1px solid rgba(232,65,30,.18);font-weight:700;font-size:.78rem;line-height:1.35
 }
 
 /* NLP Value Contrast + Radical Honesty Qualifier (Hormozi / Big Launchers) */
@@ -463,7 +465,7 @@ header .go:hover{background:#fff}
 @media(min-width:740px){.qual-grid{grid-template-columns:1fr 1fr;gap:16px}}
 .q-box{border-radius:16px;padding:18px;background:#fff;border:1px solid var(--line-l)}
 .q-box h4{font-size:.86rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:7px}
-.q-box.yes h4{color:#15803D}
+.q-box.yes h4{color:var(--dark)}
 .q-box.no h4{color:#B91C1C}
 .q-box ul{list-style:none;display:grid;gap:6px;font-size:.84rem;color:var(--mut-d);line-height:1.42}
 .q-box.yes li::before{content:"✓ ";color:#16A34A;font-weight:800}
@@ -769,7 +771,7 @@ header .go:hover{background:#fff}
   flex:none;font-size:.64rem;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;
   background:rgba(229,62,29,.18);color:#FF9C85;border:1px solid rgba(229,62,29,.35)
 }
-.f-ext.zip{background:rgba(52,211,153,.14);color:#6EE7B7;border-color:rgba(52,211,153,.35)}
+.f-ext.zip{background:rgba(230,194,128,.16);color:#F3D9A4;border-color:rgba(230,194,128,.35)}
 
 /* GODFATHER OFFER RATIONALE BOX (TRANSPARENCY) */
 .rationale-box{
@@ -818,6 +820,8 @@ details p{padding:0 0 18px;color:var(--mut-d);font-size:.9rem;line-height:1.55;m
 .faq-cta strong{color:var(--dark)}
 .faq-cta .btn{width:100%}
 @media(min-width:640px){.faq-cta .btn{width:auto}}
+.faq-ps{margin-top:22px;padding:15px 18px;border-radius:14px;background:#fff;border:1px solid var(--line-l);border-left:3px solid var(--accent);font-size:.86rem;color:var(--mut-d);line-height:1.52}
+.faq-ps strong{color:var(--dark)}
 
 footer{padding:36px 0 112px;font-size:.8rem;color:var(--mut);background:var(--ink);border-top:1px solid var(--line)}
 footer .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0}
@@ -978,8 +982,8 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
           <img class="ds-img" id="img-paramo" src="demos/img/paramo-bourbon.webp" width="1000" height="1320" loading="lazy" decoding="async" alt="Páramo Tostadores Bourbon Rosado">
           <div class="ds-switcher" role="group" aria-label="Cambiar variante Páramo">
             <button type="button" data-target="paramo" data-src="demos/img/paramo-bourbon.webp" data-bg1="#6B1D36" data-bg2="#B03A5E" aria-pressed="true" title="Bourbon Rosado"><img src="demos/img/thumb-paramo-bourbon.webp" width="120" height="158" loading="lazy" decoding="async" alt="Bourbon"></button>
-            <button type="button" data-target="paramo" data-src="demos/img/paramo-loja.webp" data-bg1="#4A2715" data-bg2="#8B4D2B" aria-pressed="false" title="Loja Altura"><img src="demos/img/thumb-paramo-loja.webp" width="120" height="158" loading="lazy" decoding="async" alt="Loja"></button>
-            <button type="button" data-target="paramo" data-src="demos/img/paramo-pichincha.webp" data-bg1="#1E4A32" data-bg2="#3D855E" aria-pressed="false" title="Pichincha"><img src="demos/img/thumb-paramo-pichincha.webp" width="120" height="158" loading="lazy" decoding="async" alt="Pichincha"></button>
+            <button type="button" data-target="paramo" data-src="demos/img/paramo-loja.webp" data-bg1="#4A2715" data-bg2="#8B4D2B" aria-pressed="false" title="Sierra Altura"><img src="demos/img/thumb-paramo-loja.webp" width="120" height="158" loading="lazy" decoding="async" alt="Sierra Altura"></button>
+            <button type="button" data-target="paramo" data-src="demos/img/paramo-pichincha.webp" data-bg1="#1E4A32" data-bg2="#3D855E" aria-pressed="false" title="Cumbre Natural"><img src="demos/img/thumb-paramo-pichincha.webp" width="120" height="158" loading="lazy" decoding="async" alt="Cumbre Natural"></button>
           </div>
         </div>
         <div class="ds-body">
@@ -1056,7 +1060,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
         <p>Agente de Sitios + Plantilla CRM + 5 servicios por <s>US$39,90</s> <strong>US$12 una sola vez</strong>.</p>
       </div>
       <div class="mid-close-cta">
-        <a class="btn" data-checkout href="#oferta">Quiero crear sitios así · US$12 →</a>
+        <a class="btn" data-scroll-offer="mid" href="#oferta">Ver oferta y precio en mi moneda · US$12 →</a>
         <div class="click-trigger">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span>Moneda local · 7 días de garantía Hotmart</span>
@@ -1296,7 +1300,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
             <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">🇵🇪 Perú</button>
             <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">🇨🇱 Chile</button>
             <button type="button" class="fx-chip" data-fx="CR" aria-pressed="false">🇨🇷 Costa Rica</button>
-            <button type="button" class="fx-chip" data-fx="PA" aria-pressed="false">🇵🇦 PA / 🇪🇨 EC</button>
+            <button type="button" class="fx-chip" data-fx="PA" aria-pressed="false">🌎 USD (PA / Otros)</button>
           </div>
         </div>
         <div class="fx-readout">
@@ -1307,14 +1311,14 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
       </div>
 
       <div class="offer-cta">
-        <a class="btn" data-checkout href="#oferta">Ir al checkout seguro de Hotmart · US$12 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" data-checkout href="#oferta">Quiero mi acceso por US$12 ahora <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="pay-badges">
           <span>Checkout oficial Hotmart</span>
           <span>Entrega inmediata al correo</span>
           <span>Garantía total 7 días</span>
         </div>
         <div class="pay-mini-faq">
-          <div><strong>• ¿Sin tarjeta internacional?</strong> Puedes pagar con PayPal, Google Pay o el medio local habilitado en tu país dentro de Hotmart.</div>
+          <div><strong>• ¿Sin tarjeta internacional o tarjeta rechazada?</strong> Dentro de Hotmart puedes pagar al instante con <strong>PSE, Yape, SPEI, Webpay, PayPal, Google Pay</strong> o en efectivo (<strong>Efecty / OXXO / PagoEfectivo</strong>).</div>
           <div><strong>• ¿Tiene mensualidades?</strong> Nunca. Pagas US$12 una sola vez y el acceso es tuyo.</div>
           <div><strong>• ¿Qué nombre aparece en Hotmart?</strong> Verás <strong>Máquina de Clientes con IA</strong> · Autor: <strong>Marlon Aguiar</strong> (checkout oficial verificado).</div>
         </div>
@@ -1324,11 +1328,11 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
             <span>Visa / Mastercard</span>
             <span>Google Pay</span>
             <span>PayPal</span>
-            <span>OXXO (MX)</span>
-            <span>Efecty / PSE (CO)</span>
+            <span>SPEI / OXXO / Kueski (MX)</span>
+            <span>PSE / Efecty (CO)</span>
+            <span>Yape / PagoEfectivo (PE)</span>
             <span>Webpay (CL)</span>
-            <span>PagoEfectivo (PE)</span>
-            <span>USD (PA/EC)</span>
+            <span>USD (Panamá / LATAM)</span>
           </div>
         </div>
       </div>
@@ -1360,7 +1364,7 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
     <h2 id="h-faq">5 dudas directas antes de comprar</h2>
     <details data-faq="codigo"><summary>¿Necesito saber programar, diseñar o salir en cámara?</summary><p>No. El método está diseñado desde cero: el Agente de Sitios y los prompts guiados hacen el trabajo pesado y los formatos de video funcionan sin mostrar tu rostro.</p></details>
     <details data-faq="mensualidades"><summary>¿Me van a cobrar mensualidades ocultas después de pagar US$12?</summary><p>Jamás. Son US$12 una sola vez en Hotmart. No hay suscripciones ni renovaciones automáticas, y puedes comenzar practicando con planes gratuitos de inteligencia artificial.</p></details>
-    <details data-faq="pago"><summary>¿Puedo pagar en mi moneda local desde mi país y cuándo recibo el acceso?</summary><p>Sí. Hotmart convierte automáticamente el precio a tu moneda local (o USD) y muestra todos los medios de pago habilitados en tu país (México, Colombia, Chile, Perú, Ecuador, Panamá, Costa Rica y toda LATAM) antes de confirmar. Apenas se aprueba el pago, el enlace de acceso llega de inmediato a tu correo electrónico.</p></details>
+    <details data-faq="pago"><summary>¿Puedo pagar en mi moneda local desde mi país y cuándo recibo el acceso?</summary><p>Sí. Hotmart convierte automáticamente el precio a tu moneda local (o USD) y muestra todos los medios de pago habilitados en tu país (México, Colombia, Chile, Perú, Panamá, Costa Rica y toda LATAM) antes de confirmar. Apenas se aprueba el pago, el enlace de acceso llega de inmediato a tu correo electrónico.</p></details>
     <details data-faq="garantia_celular"><summary>¿Cómo funciona la garantía de 7 días y si solo tengo celular?</summary><p>Tienes 7 días completos para pedir el reembolso del 100% desde Hotmart o escribiendo a marlondartjr@gmail.com. Puedes ver todas las clases, probar el Agente de Sitios y usar la Plantilla CRM directamente desde tu celular o computadora.</p></details>
     <details data-faq="tiempo"><summary>¿En cuánto tiempo puedo crear mi primer sitio profesional?</summary><p>En 15 a 20 minutos siguiendo los 3 pasos con el Agente de Sitios ya puedes tener tu primer sitio profesional listo para mostrar a negocios locales. Los resultados comerciales dependen siempre de tu ejecución y constancia.</p></details>
 
@@ -1373,6 +1377,10 @@ dialog button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:10px;
           <span>Reembolso 100% directo en Hotmart si no te convence</span>
         </div>
       </div>
+    </div>
+
+    <div class="faq-ps">
+      <strong>P.D.</strong> Si bajaste directo hasta aquí: hoy recibes el <strong>Agente de Sitios con IA + Plantilla CRM + 5 servicios + las 3 demos interactivas</strong> por un <strong>pago único de US$12</strong> (valor regular US$39,90), en tu moneda local y con <strong>7 días completos de garantía en Hotmart</strong>. Pruébalo por dentro, arma tu primera muestra en 15–20 minutos y decide sin riesgo.
     </div>
   </div>
 </section>
@@ -1426,7 +1434,7 @@ try {
 utmKeys.forEach(function(k){ var v = CQ.get(k); if(v) savedUtms[k] = v; });
 if(!savedUtms.src && savedUtms.utm_source) savedUtms.src = savedUtms.utm_source;
 if(!savedUtms.sck && savedUtms.utm_content) {
-  savedUtms.sck = [savedUtms.utm_campaign || "", savedUtms.utm_content || ""].filter(Boolean).join("|").slice(0, 120);
+  savedUtms.sck = [savedUtms.utm_content || "", savedUtms.utm_campaign || ""].filter(Boolean).join("|").slice(0, 120);
 }
 try {
   sessionStorage.setItem("mcia_utms", JSON.stringify(savedUtms));
@@ -1536,8 +1544,8 @@ $$("[data-scroll-offer]").forEach(function(a){
 
 var FX = {
   CO: { price: "COP $49.000", short: "≈ COP $49.000", methods: "PSE · Efecty · Tarjeta · PayPal · Google Pay" },
-  MX: { price: "MX$ 240",     short: "≈ MX$ 240",     methods: "OXXO · Tarjeta · PayPal · Google Pay" },
-  PE: { price: "S/ 45",       short: "≈ S/ 45",       methods: "PagoEfectivo · Tarjeta · PayPal · Google Pay" },
+  MX: { price: "MX$ 240",     short: "≈ MX$ 240",     methods: "SPEI · OXXO · Kueski Pay · Tarjeta · PayPal · Google Pay" },
+  PE: { price: "S/ 45",       short: "≈ S/ 45",       methods: "Yape · PagoEfectivo · Tarjeta · PayPal · Google Pay" },
   CL: { price: "CLP $11.500", short: "≈ CLP $11.500", methods: "Webpay · Tarjeta · PayPal · Google Pay" },
   CR: { price: "₡ 6.100",     short: "≈ ₡ 6.100",     methods: "Tarjeta · PayPal · Google Pay" },
   PA: { price: "US$ 12",      short: "US$ 12 directo", methods: "Tarjeta · PayPal · Google Pay (USD)" }

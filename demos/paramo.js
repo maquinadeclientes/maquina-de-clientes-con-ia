@@ -1,17 +1,15 @@
-/* Site de Produto — modelo. © 2026 Enzo Barbatto — Sparo Automações. Uso conforme LICENCA.md.
+/* Motor Interactivo de Demos · Máquina de Clientes con IA.
  *
- * Partes (cada uma funciona sozinha; apague a que o seu site não usar):
- *   1. abertura e menu
- *   2. revelações e títulos que se montam letra por letra
- *   3. trocador de variante: produto, flutuantes, textos e cor do "mundo" mudam juntos
- *   4. o produto que viaja com a rolagem, de parada em parada (só no computador)
- *   5. cartões: o produto salta pra cima do cartão quando ele aparece
- *   6. seleção (o "+" dos cartões) e o fecho
- *   7. monte o seu: toque e o item cai no produto
- *   8. cena presa curta: a lista acende com a rolagem
- *
- * Regra de ouro: sem JavaScript ou com "reduzir movimento", a página já está
- * completa. Tudo aqui só ANIMA o que já está visível.
+ * Módulos:
+ *   1. Apertura y menú sticky
+ *   2. Revelaciones y títulos letra por letra
+ *   3. Selector de variante: producto, flotantes, textos y paleta dinámica
+ *   4. Producto sincronizado con scroll (desktop)
+ *   5. Tarjetas de catálogo interactivas
+ *   6. Selección ("+") y resumen de pedido para WhatsApp
+ *   7. Configurador interactivo ("arma tu pedido")
+ *   8. Escena destacada progresiva
+ *   9. Checkout Hotmart con preservación 100% de UTMs/SCK
  */
 (() => {
   "use strict";
@@ -352,7 +350,7 @@
   utmKeys.forEach((k) => { const v = q.get(k); if (v) utms[k] = v; });
   if (!utms.src && utms.utm_source) utms.src = utms.utm_source;
   if (!utms.sck && utms.utm_content) {
-    utms.sck = [utms.utm_campaign || "", utms.utm_content || ""].filter(Boolean).join("|").slice(0, 120);
+    utms.sck = [utms.utm_content || "", utms.utm_campaign || ""].filter(Boolean).join("|").slice(0, 120);
   }
   try {
     sessionStorage.setItem("mcia_utms", JSON.stringify(utms));

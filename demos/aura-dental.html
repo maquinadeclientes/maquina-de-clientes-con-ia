@@ -341,7 +341,7 @@ details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
   <div class="w">
     <a class="demo-back" href="../index.html#ejemplos">← Volver a Máquina de Clientes con IA</a>
     <span class="demo-note">Sitio demo clínico creado con IA en 15–20 min</span>
-    <a class="demo-buy" data-checkout href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Crear sitios así · US$12 →</a>
+    <a class="demo-buy" data-checkout data-pos="demo_aura_topbar" href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Crear sitios así · US$12 →</a>
   </div>
 </div>
 
@@ -571,7 +571,7 @@ details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
       <span class="cc-pill">● Hecho con Máquina de Clientes con IA</span>
       <h2>¿Te imaginas entregar sitios así a clínicas en <em>15–20 minutos?</em></h2>
       <p>Una clínica odontológica suele pagar entre <strong>US$200 y US$400</strong> por una presencia web de este nivel. Aprende a crearla sin programar con nuestro Agente de Sitios + CRM + 5 servicios.</p>
-      <a class="btn-emerald" data-checkout href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Sí, quiero crear sitios así · US$12 →</a>
+      <a class="btn-emerald" data-checkout data-pos="demo_aura_footer" href="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10">Sí, quiero crear sitios así · US$12 →</a>
       <p class="cc-trust">🔒 Pago único en tu moneda local · Acceso inmediato · 7 días de garantía Hotmart</p>
     </div>
     <p class="cc-disc">Clínica Dental Aura es un sitio concepto demostrativo creado con Máquina de Clientes con IA. Clínica y testimonios ficticios con fines ilustrativos.</p>
@@ -743,11 +743,16 @@ details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
   try { utms = Object.assign(utms, JSON.parse(sessionStorage.getItem("mcia_utms") || "{}")); } catch(e){}
   utmKeys.forEach(function(k){ var v = q.get(k); if(v) utms[k] = v; });
   if(!utms.src && utms.utm_source) utms.src = utms.utm_source;
-  if(!utms.sck && utms.utm_content) utms.sck = [utms.utm_campaign || "", utms.utm_content || ""].filter(Boolean).join("|").slice(0, 120);
+  if(!utms.sck && utms.utm_content) utms.sck = [utms.utm_content || "", utms.utm_campaign || ""].filter(Boolean).join("|").slice(0, 120);
   try {
     sessionStorage.setItem("mcia_utms", JSON.stringify(utms));
     localStorage.setItem("mcia_utms_v2", JSON.stringify({ exp: Date.now() + 7*86400000, data: utms }));
   } catch(e){}
+  if(typeof window.clarity === "function"){
+    if(utms.utm_content) window.clarity("set", "ad_creative", utms.utm_content);
+    if(utms.utm_campaign) window.clarity("set", "campaign", utms.utm_campaign);
+    if(utms.utm_source) window.clarity("set", "source", utms.utm_source);
+  }
 
   var checkoutHref = CHECKOUT;
   try {
@@ -759,9 +764,10 @@ details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
   $$("[data-checkout]").forEach(function(a){
     a.href = checkoutHref;
     a.addEventListener("click", function(){
+      var pos = a.getAttribute("data-pos") || "demo_aura_v2_checkout";
       var p = {
         content_name: "Máquina de Clientes con IA",
-        button_position: "demo_aura_v2_checkout",
+        button_position: pos,
         value: 12,
         currency: "USD",
         utm_content: utms.utm_content || "direct"
@@ -775,6 +781,21 @@ details p{padding-bottom:18px;font-size:.89rem;color:var(--mut);max-width:64ch}
       if(typeof window.clarity === "function"){
         window.clarity("event", "CTA_Click");
       }
+      try {
+        var cu = navigator.userAgent;
+        fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp", {
+          method: "POST", keepalive: true,
+          headers: { apikey: "sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO", "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({
+            evento: "clique_comprar",
+            utm_source: (utms.utm_source || "").slice(0, 100) || null,
+            utm_content: (utms.utm_content || "").slice(0, 150) || null,
+            sck: (utms.sck || "").slice(0, 100) || null,
+            tem_fbclid: Boolean(utms.fbclid || q.has("fbclid")),
+            aparelho: /Android/i.test(cu) ? "android" : /iPhone|iPad/i.test(cu) ? "ios" : "desktop"
+          })
+        }).catch(function(){});
+      } catch(e){}
     });
   });
 })();

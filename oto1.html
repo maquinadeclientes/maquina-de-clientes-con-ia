@@ -65,12 +65,13 @@ clarity('event','OTO1_View');
 <style>
 :root{--ink:#090A0E;--ink2:#12141C;--accent:#E53E1D;--accent2:#FF6242;--gold:#E6C280;--ok:#34D399;--mut:#9BA0AE;--line:rgba(255,255,255,.11);--serif:'Instrument Serif',Georgia,serif;--sans:'Plus Jakarta Sans',-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:radial-gradient(640px 360px at 50% 0%,rgba(229,62,29,.16),transparent 65%),var(--ink);color:#F5F4EF;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:radial-gradient(640px 360px at 50% 0%,rgba(229,62,29,.16),transparent 65%),var(--ink);color:#F5F4EF;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
 .top-strip{background:linear-gradient(90deg,#161923,#1E1210,#161923);border-bottom:1px solid rgba(229,62,29,.35);padding:11px 16px;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#FFD5C8}
 .top-strip strong{color:#fff}
 .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px 16px 0;font-size:.73rem;font-weight:700;color:var(--mut)}
 .steps span{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.steps span.done{color:var(--ok);border-color:rgba(52,211,153,.35)}
+.steps span.done{color:var(--gold);border-color:rgba(230,194,128,.38)}
 .steps span.now{color:#fff;border-color:var(--accent2);background:rgba(229,62,29,.16)}
 .w{width:min(820px,100% - 32px);margin:0 auto;padding:24px 0 64px}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px}
@@ -85,7 +86,7 @@ h1 em{font-style:italic;color:var(--accent2)}
 @media(min-width:680px){.card{padding:34px 32px}}
 .prod-row{display:grid;gap:22px;align-items:center;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 @media(min-width:680px){.prod-row{grid-template-columns:230px 1fr;gap:28px}}
-.prod-row img{width:100%;max-width:230px;margin:0 auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);display:block}
+.prod-row img{width:100%;max-width:230px;height:auto;margin:0 auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);display:block}
 .prod-row h2{font-family:var(--serif);font-weight:400;font-size:1.95rem;line-height:1.05;margin-bottom:8px}
 .prod-row p{font-size:.9rem;color:#C2C6D2}
 .list{list-style:none;display:grid;gap:12px;margin-bottom:26px}
@@ -136,7 +137,7 @@ footer{text-align:center;margin-top:28px;font-size:.76rem;color:#7D8290}
       <img src="img/oto1-cover.webp" width="720" height="720" alt="Acelerador Agencia IA — 10 Nichos y 30 Guiones Faceless">
       <div>
         <h2>Acelerador Agencia IA</h2>
-        <p>Diseñado para pasar de hacer 1 sitio suelto a operar con blueprints listos por rubro, prompts copiables en ZIP y un plan diario ejecutable de 30 días.</p>
+        <p>Diseñado para pasar de hacer 1 sitio suelto a operar con blueprints listos por rubro, prompts copiables en CSV/Excel y un plan diario ejecutable de 30 días.</p>
       </div>
     </div>
 

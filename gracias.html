@@ -63,18 +63,20 @@ clarity('event','ThankYou_View');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 <style>
-:root{--ink:#090A0E;--accent:#E53E1D;--accent2:#FF6242;--ok:#34D399;--mut:#9BA0AE;--line:rgba(255,255,255,.11);--serif:'Instrument Serif',Georgia,serif;--sans:'Plus Jakarta Sans',-apple-system,sans-serif}
+:root{--ink:#090A0E;--accent:#E53E1D;--accent2:#FF6242;--gold:#E6C280;--ok:#34D399;--mut:#9BA0AE;--line:rgba(255,255,255,.11);--serif:'Instrument Serif',Georgia,serif;--sans:'Plus Jakarta Sans',-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:radial-gradient(640px 340px at 50% 0%,rgba(52,211,153,.12),transparent 65%),var(--ink);color:#F5F4EF;line-height:1.55;-webkit-font-smoothing:antialiased}
-.w{width:min(720px,100% - 32px);margin:0 auto;padding:42px 0 64px}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:28px}
+body{font-family:var(--sans);background:radial-gradient(640px 360px at 50% 0%,rgba(229,62,29,.15),transparent 65%),var(--ink);color:#F5F4EF;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.w{width:min(760px,100% - 32px);margin:0 auto;padding:38px 0 64px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px}
 .brand svg{width:30px;height:30px;color:#fff}
 .brand span{font-weight:700;font-size:.94rem;color:#E8E9EE}
 .card{background:linear-gradient(180deg,#141720 0%,#0D0F15 100%);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 22px;box-shadow:0 32px 64px -28px rgba(0,0,0,.95);text-align:center}
 @media(min-width:640px){.card{padding:40px 36px}}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6EE7B7;font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(230,194,128,.12);border:1px solid rgba(230,194,128,.38);color:#F3D9A4;font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.badge i{font-style:normal;color:var(--ok);font-weight:900}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,7.5vw,3.4rem);line-height:1;margin-bottom:12px}
-h1 em{font-style:italic;color:var(--ok)}
+h1 em{font-style:italic;color:var(--accent2)}
 .sub{font-size:.95rem;color:#C8CCD6;max-width:52ch;margin:0 auto 26px}
 .steps{list-style:none;display:grid;gap:12px;text-align:left;margin-bottom:28px}
 .steps li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
@@ -83,8 +85,21 @@ h1 em{font-style:italic;color:var(--ok)}
 .steps small{display:block;font-size:.82rem;color:var(--mut);line-height:1.45}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:14px 26px;border-radius:14px;background:linear-gradient(180deg,#FF6B3D,#E63B17);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 16px 36px -12px rgba(232,62,23,.75);transition:transform .18s,filter .2s}
 .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.note{margin-top:20px;font-size:.8rem;color:#9CA2B0}
+.note{margin-top:20px;font-size:.8rem;color:#9CA2B0;line-height:1.5}
 .note a{color:#FF927A;text-decoration:underline}
+.wall{margin-top:22px;display:grid;gap:12px;text-align:left}
+@media(min-width:640px){.wall{grid-template-columns:repeat(3,1fr)}}
+.wall-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px 16px;border-radius:16px;background:linear-gradient(180deg,#141720,#0D0F15);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .2s,transform .18s}
+.wall-card:hover{border-color:rgba(255,107,61,.5);transform:translateY(-2px)}
+.wall-tag{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.wall-card b{display:block;font-size:.92rem;color:#fff;margin-top:4px;line-height:1.25}
+.wall-card small{display:block;font-size:.78rem;color:var(--mut);margin-top:4px;line-height:1.42}
+.wall-go{font-size:.78rem;font-weight:800;color:#FF927A}
+.aff-box{margin-top:16px;padding:20px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(230,194,128,.09),rgba(17,19,26,.96) 60%);border:1px solid rgba(230,194,128,.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;text-align:left}
+.aff-box b{display:block;font-size:.93rem;color:#fff;margin-bottom:3px}
+.aff-box p{font-size:.81rem;color:#C2C6D2;max-width:50ch;line-height:1.45}
+.aff-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(230,194,128,.45);color:#F3D9A4;font-size:.8rem;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .2s}
+.aff-btn:hover{background:rgba(230,194,128,.16)}
 footer{text-align:center;margin-top:26px;font-size:.76rem;color:#7D8290}
 </style>
 </head>
@@ -101,7 +116,7 @@ footer{text-align:center;margin-top:26px;font-size:.76rem;color:#7D8290}
   </div>
 
   <section class="card">
-    <span class="badge">✓ Pedido confirmado en Hotmart</span>
+    <span class="badge"><i>✓</i> Pedido confirmado en Hotmart</span>
     <h1>¡Bienvenido! Tu acceso <em>ya está listo.</em></h1>
     <p class="sub">Revisa el correo electrónico que ingresaste al comprar — Hotmart acaba de enviarte tus credenciales de acceso inmediato a tu área de miembros y todos los archivos adicionales que agregaste.</p>
 
@@ -113,7 +128,42 @@ footer{text-align:center;margin-top:26px;font-size:.76rem;color:#7D8290}
 
     <a class="btn" href="https://consumer.hotmart.com/purchase" target="_blank" rel="noopener">Ir a mis compras en Hotmart →</a>
 
-    <p class="note">¿Elegiste pago en efectivo (Efecty, OXXO, PagoEfectivo)? Apenas realices el pago en el punto autorizado, Hotmart liberará tu acceso automáticamente.<br>Soporte directo: <a href="mailto:marlondartjr@gmail.com">marlondartjr@gmail.com</a></p>
+    <p class="note">¿Elegiste pago local o en efectivo (SPEI, PSE, Efecty, OXXO, Yape, PagoEfectivo)? Apenas se confirme el pago, Hotmart liberará tu acceso automáticamente.<br>Soporte directo: <a href="mailto:marlondartjr@gmail.com">marlondartjr@gmail.com</a></p>
+  </section>
+
+  <section class="wall" aria-label="Recursos rápidos de arranque">
+    <a class="wall-card" href="demos/paramo-cafe.html" target="_blank" rel="noopener">
+      <div>
+        <span class="wall-tag">Referencia 01</span>
+        <b>Demo Cafetería Páramo</b>
+        <small>Estudia la estructura interactiva de cambio de variantes y pedido por WhatsApp.</small>
+      </div>
+      <span class="wall-go">Abrir demo →</span>
+    </a>
+    <a class="wall-card" href="demos/brasa-andes.html" target="_blank" rel="noopener">
+      <div>
+        <span class="wall-tag">Referencia 02</span>
+        <b>Demo Parrilla La Brasa</b>
+        <small>Modelo visual para restaurantes y gastronomía local con carrito rápido.</small>
+      </div>
+      <span class="wall-go">Abrir demo →</span>
+    </a>
+    <a class="wall-card" href="demos/aura-dental.html" target="_blank" rel="noopener">
+      <div>
+        <span class="wall-tag">Referencia 03</span>
+        <b>Demo Clínica Dental Aura</b>
+        <small>Diseño boutique de alta confianza con explorador de protocolos y simulador de cita.</small>
+      </div>
+      <span class="wall-go">Abrir demo →</span>
+    </a>
+  </section>
+
+  <section class="aff-box" aria-label="Programa de recomendación para alumnos">
+    <div>
+      <b>¿Quieres recomendar el sistema a colegas o amigos?</b>
+      <p>Cuando pruebes el Agente de Sitios por dentro, escríbenos para activar tu enlace oficial de alumno afiliado en Hotmart y compartir el método.</p>
+    </div>
+    <a class="aff-btn" href="mailto:marlondartjr@gmail.com?subject=Quiero%20ser%20Alumno%20Afiliado%20MCIA">Solicitar enlace →</a>
   </section>
 
   <footer>Máquina de Clientes con IA · Todos los derechos reservados.</footer>

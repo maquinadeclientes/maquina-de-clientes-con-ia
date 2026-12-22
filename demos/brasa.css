@@ -1,6 +1,4 @@
-﻿/* Site de Produto â€” modelo. Â© 2026 Enzo Barbatto â€” Sparo AutomaÃ§Ãµes. Uso conforme LICENCA.md.
-   Troque as cores e fontes do :root pelas da marca. A cor do "mundo" de cada variante
-   vem do botÃ£o do trocador (data-cor / data-cor-luz) e sÃ³ a primeira precisa estar aqui. */
+/* brasa.css — Estilos interactivos de demo · Máquina de Clientes con IA */
 
 :root {
   --mundo: #6E1D11;          /* [TROQUE] cor da variante 1 (o topo comeÃ§a nela) */

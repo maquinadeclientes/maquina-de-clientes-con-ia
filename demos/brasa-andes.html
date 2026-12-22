@@ -293,7 +293,7 @@
   try{utms=Object.assign(utms,JSON.parse(sessionStorage.getItem("mcia_utms")||"{}"));}catch(e){}
   keys.forEach(function(k){var v=q.get(k);if(v)utms[k]=v;});
   if(!utms.src&&utms.utm_source)utms.src=utms.utm_source;
-  if(!utms.sck&&utms.utm_content)utms.sck=[utms.utm_campaign||"",utms.utm_content||""].filter(Boolean).join("|").slice(0,120);
+  if(!utms.sck&&utms.utm_content)utms.sck=[utms.utm_content||"",utms.utm_campaign||""].filter(Boolean).join("|").slice(0,120);
   try{sessionStorage.setItem("mcia_utms",JSON.stringify(utms));localStorage.setItem("mcia_utms_v2",JSON.stringify({exp:Date.now()+7*86400000,data:utms}));}catch(e){}
   if(typeof window.clarity==="function"){
     if(utms.utm_content)clarity("set","ad_creative",utms.utm_content);
