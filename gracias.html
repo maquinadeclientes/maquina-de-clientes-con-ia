@@ -140,6 +140,22 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;text-wrap
 .wall-card small{display:block;font-size:.77rem;color:var(--mut);margin-top:4px;line-height:1.4}
 .wall-go{font-size:.78rem;font-weight:800;color:#FF9B7D}
 
+.asc-grid{display:grid;gap:12px;margin-top:8px}
+@media(min-width:640px){.asc-grid{grid-template-columns:1fr 1fr}}
+.asc-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px 16px;border-radius:18px;
+  background:linear-gradient(180deg,#161926 0%,#0B0D14 100%);border:1.5px solid rgba(230,194,128,.34);
+  text-decoration:none;color:inherit;transition:transform .18s,border-color .2s
+}
+.asc-card:hover{transform:translateY(-2px);border-color:var(--cta1)}
+.asc-top{display:flex;gap:12px;align-items:center}
+.asc-top img{width:64px;height:64px;border-radius:12px;border:1px solid rgba(230,194,128,.45);flex:none;object-fit:cover}
+.asc-badge{font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#FFA085}
+.asc-card h3{font-size:1rem;color:#fff;line-height:1.18;margin-top:2px}
+.asc-card p{font-size:.78rem;color:#BFC5D4;line-height:1.42}
+.asc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);font-size:.8rem;font-weight:800}
+.asc-foot span{color:var(--gold)}
+.asc-foot em{font-style:normal;color:#FF8E69}
 .aff-box{
   margin-top:14px;padding:18px;border-radius:18px;
   background:linear-gradient(135deg,rgba(230,194,128,.11),rgba(13,15,23,.96) 60%);
@@ -219,12 +235,38 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
     </a>
   </section>
 
+  <div class="sec-title">Siguientes niveles exclusivos para alumnos (opcionales)</div>
+  <section class="asc-grid" aria-label="Escalera de valor exclusiva para alumnos">
+    <a class="asc-card" href="club-ia.html?src=gracias_wall">
+      <div class="asc-top">
+        <img src="img/club-ia-cover.webp" width="720" height="720" loading="lazy" alt="Club Mensual Laboratorio de Demos IA">
+        <div>
+          <div class="asc-badge">Recurrente · Cancela en 1 clic</div>
+          <h3>Club Laboratorio de Demos IA</h3>
+        </div>
+      </div>
+      <p>Recibe cada mes <strong>5 demos móviles nuevas listas</strong>, 15 prompts actualizados y 10 guiones faceless para mantener tu catálogo siempre por delante.</p>
+      <div class="asc-foot"><span>US$19 / mes</span><em>Ver detalles del Club →</em></div>
+    </a>
+    <a class="asc-card" href="agencia-express.html?src=gracias_wall">
+      <div class="asc-top">
+        <img src="img/agencia-express-cover.webp" width="720" height="720" loading="lazy" alt="Agencia Express IA — 50 Sitios + Revisión 30 días">
+        <div>
+          <div class="asc-badge">Edición VIP · Cupos limitados</div>
+          <h3>Agencia Express IA (50 Sitios)</h3>
+        </div>
+      </div>
+      <p>Bóveda Done-For-You con <strong>50 sitios editables</strong>, contratos comerciales editables y <strong>revisión directa de tus primeras 3 demos reales</strong> durante 30 días.</p>
+      <div class="asc-foot"><span>US$147 pago único</span><em>Explorar Agencia Express →</em></div>
+    </a>
+  </section>
+
   <section class="aff-box" aria-label="Programa de alumnos afiliados">
     <div>
-      <b>¿Quieres recomendar Máquina de Clientes con IA y ganar comisión?</b>
-      <p>Cuando pruebes el Agente de Sitios por dentro, escríbenos para activar tu enlace oficial de alumno afiliado en Hotmart.</p>
+      <b>Recomienda Máquina de Clientes con IA y gana 50% de comisión en USD</b>
+      <p>Con solo 2 colegas que activen el sistema con tu enlace oficial de alumno afiliado en Hotmart, recuperas tu inversión y generas ingresos adicionales directos a tu cuenta.</p>
     </div>
-    <a class="aff-btn" href="mailto:marlondartjr@gmail.com?subject=Quiero%20ser%20Alumno%20Afiliado%20MCIA">Solicitar enlace oficial →</a>
+    <a class="aff-btn" href="mailto:marlondartjr@gmail.com?subject=Quiero%20ser%20Alumno%20Afiliado%20MCIA%20(50%25)">Solicitar enlace 50% →</a>
   </section>
 
   <footer>Máquina de Clientes con IA (por Marlon Aguiar) · Todos los derechos reservados.</footer>

@@ -134,11 +134,22 @@ h1{font-size:clamp(1.62rem,6.5vw,2.65rem);line-height:1.06;color:#fff;margin-bot
 .prod-row h2{font-size:clamp(1.18rem,4.5vw,1.65rem);line-height:1.1;color:#fff;margin-bottom:5px}
 .prod-row p{font-size:.81rem;color:#C2C7D4;line-height:1.4}
 
-/* 10 NICHES AT A GLANCE (SYSTEM 1 INSTANT PROOF!) */
-.nichos-box{margin-bottom:16px;padding:12px;border-radius:13px;background:rgba(255,255,255,.032);border:1px solid var(--line)}
+/* 10 NICHES AT A GLANCE + INTERACTIVE TICKET PREVIEW (SYSTEM 1 INSTANT PROOF!) */
+.nichos-box{margin-bottom:16px;padding:13px;border-radius:14px;background:rgba(255,255,255,.032);border:1px solid var(--line)}
 .nichos-lbl{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .nichos-pills{display:flex;flex-wrap:wrap;gap:6px}
-.nichos-pills span{font-size:.71rem;font-weight:700;color:#EEF0F6;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}
+.nicho-btn{font:700 .71rem var(--sans);color:#EEF0F6;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:border-color .16s,background .16s}
+.nicho-btn[aria-pressed="true"]{background:rgba(230,59,23,.24);border-color:var(--cta1);color:#fff}
+.nicho-preview{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(230,194,128,.08);border:1px solid rgba(230,194,128,.28);font-size:.77rem;color:#E6E9F2;line-height:1.42}
+.nicho-preview b{color:var(--gold)}
+
+/* HORMOZI VALUE STACK */
+.vstack{margin-bottom:16px;padding:14px;border-radius:14px;background:rgba(255,255,255,.028);border:1px solid var(--line)}
+.vstack-h{font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.vstack-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:.79rem;color:#D6DBE6}
+.vstack-row:last-child{border-bottom:0;padding-bottom:0;font-weight:800;color:#fff}
+.vstack-row s{color:#8E94A3}
+.vstack-row strong{color:var(--gold)}
 
 .list{list-style:none;display:grid;gap:9px;margin-bottom:18px}
 .list li{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.038);border:1px solid var(--line)}
@@ -166,6 +177,16 @@ h1{font-size:clamp(1.62rem,6.5vw,2.65rem);line-height:1.06;color:#fff;margin-bot
   font-size:.74rem;font-weight:700;color:#FFD5C2;text-align:center
 }
 .funnel-box{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px 0}
+.fb-cta-wrap{display:none;width:100%;flex-direction:column;gap:10px;align-items:center}
+.fb-cta-wrap.show{display:flex}
+.btn-solar{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:14px 20px;border-radius:15px;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));color:#fff;font-weight:800;font-size:.98rem;text-decoration:none;text-align:center;
+  box-shadow:0 18px 38px -12px rgba(230,59,23,.82),inset 0 1px 0 rgba(255,228,205,.42)
+}
+.btn-solar:hover{filter:brightness(1.06)}
+.no-thanks{font-size:.77rem;color:#9BA2B2;text-decoration:underline;padding:6px 10px;text-align:center}
+.no-thanks:hover{color:#fff}
 
 /* 3D GOLDEN SHIELD GUARANTEE */
 .guar{
@@ -221,11 +242,20 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
     </div>
 
     <div class="nichos-box">
-      <div class="nichos-lbl">Los 10 nichos de mayor ticket incluidos listos para usar</div>
-      <div class="nichos-pills">
-        <span>Barberías</span><span>Gimnasios</span><span>Clínicas Estéticas</span><span>Inmobiliarias</span><span>Veterinarias</span>
-        <span>Estudios Jurídicos</span><span>Talleres / Detailing</span><span>Hoteles Boutique</span><span>Academias</span><span>Ópticas</span>
+      <div class="nichos-lbl">Toca cualquier nicho para ver su ticket y ángulo de cierre</div>
+      <div class="nichos-pills" role="group" aria-label="10 nichos incluidos">
+        <button type="button" class="nicho-btn" data-n="barber" aria-pressed="true">Barberías</button>
+        <button type="button" class="nicho-btn" data-n="gym" aria-pressed="false">Gimnasios</button>
+        <button type="button" class="nicho-btn" data-n="estetica" aria-pressed="false">Clínicas Estéticas</button>
+        <button type="button" class="nicho-btn" data-n="inmo" aria-pressed="false">Inmobiliarias</button>
+        <button type="button" class="nicho-btn" data-n="vet" aria-pressed="false">Veterinarias</button>
+        <button type="button" class="nicho-btn" data-n="legal" aria-pressed="false">Estudios Jurídicos</button>
+        <button type="button" class="nicho-btn" data-n="taller" aria-pressed="false">Talleres / Detailing</button>
+        <button type="button" class="nicho-btn" data-n="hotel" aria-pressed="false">Hoteles Boutique</button>
+        <button type="button" class="nicho-btn" data-n="acad" aria-pressed="false">Academias</button>
+        <button type="button" class="nicho-btn" data-n="optica" aria-pressed="false">Ópticas</button>
       </div>
+      <div class="nicho-preview" id="nichoPreview"><b>Barberías (Ref. US$150–250):</b> Sitio móvil con catálogo de cortes, galería de trabajos y botón directo de reserva a WhatsApp en 1 toque.</div>
     </div>
 
     <ul class="list">
@@ -234,6 +264,15 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
       <li><span class="n">03</span><div><b>30 Guiones Faceless (15–30s) para Reels y TikTok</b><small>Gancho de 3 segundos + visual exacto de pantalla para atraer negocios locales sin mostrar tu cara.</small></div></li>
       <li><span class="n">04</span><div><b>Protocolo 30 Días + Recurrencia Mensual (US$35–50/mes)</b><small>Hoja de ruta semana a semana para prospectar, cerrar 50/50 y sumar mantenimiento mensual opcional.</small></div></li>
     </ul>
+
+    <div class="vstack" aria-label="Desglose de valor">
+      <div class="vstack-h">Resumen de valor incluido en tu actualización</div>
+      <div class="vstack-row"><span>10 Blueprints de nichos de alto ticket</span><s>US$97</s></div>
+      <div class="vstack-row"><span>Planilla CSV/Excel con 10 prompts copiables</span><s>US$47</s></div>
+      <div class="vstack-row"><span>30 Guiones Faceless para Reels &amp; TikTok</span><s>US$47</s></div>
+      <div class="vstack-row"><span>Protocolo 30 días + guion mantenimiento mensual</span><s>US$26</s></div>
+      <div class="vstack-row"><span>Valor total por separado: <s>US$217</s></span><strong>Solo hoy: US$29</strong></div>
+    </div>
 
     <div class="price-box">
       <div class="was">Valor por separado: <s>US$79,00</s> · Descuento único solo en esta pantalla</div>
@@ -256,9 +295,13 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
       <span>Compra 1-clic Hotmart · Sin reingresar tu tarjeta</span>
     </div>
 
-    <!-- HOTMART 1-CLICK SALES FUNNEL WIDGET -->
+    <!-- HOTMART 1-CLICK SALES FUNNEL WIDGET + SMART FALLBACK (FOR D+3 EMAIL / DIRECT VISITS) -->
     <div class="funnel-box">
       <div id="hotmart-sales-funnel"></div>
+      <div class="fb-cta-wrap" id="otoFallbackCta">
+        <a class="btn-solar" id="otoDirectBtn" href="https://pay.hotmart.com/F108985058I?off=wcrw3shj&checkoutMode=10" target="_blank" rel="noopener">Sí, agregar el Acelerador Agencia IA (US$29) →</a>
+        <a class="no-thanks" id="otoDeclineBtn" href="downsell1.html">No gracias, prefiero ver la edición esencial sin guiones (US$17) →</a>
+      </div>
     </div>
 
     <div class="guar">
@@ -309,6 +352,38 @@ try { checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel'); } cat
     else if(tz.indexOf('santiago')!==-1)setFx('CL');
   }catch(e){}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
+
+  // Interactive 10-niche ticket & angle preview
+  var NICHES={
+    barber:'<b>Barberías (Ref. US$150–250):</b> Sitio móvil con catálogo de cortes, galería de trabajos y botón directo de reserva a WhatsApp en 1 toque.',
+    gym:'<b>Gimnasios (Ref. US$200–350):</b> Landing con tabla de planes, horarios en vivo y botón de clase de prueba gratis por WhatsApp.',
+    estetica:'<b>Clínicas Estéticas (Ref. US$250–450):</b> Diseño boutique de alta confianza con tratamientos, antes/después y agenda inmediata.',
+    inmo:'<b>Inmobiliarias (Ref. US$300–500):</b> Vitrina rápida de propiedades destacadas con filtro de zona y contacto directo al asesor.',
+    vet:'<b>Veterinarias (Ref. US$180–300):</b> Servicios de urgencias 24h, peluquería canina y reserva rápida desde celular.',
+    legal:'<b>Estudios Jurídicos (Ref. US$250–450):</b> Página sobria de autoridad con áreas de práctica y consulta inicial precalificada.',
+    taller:'<b>Talleres / Detailing (Ref. US$180–320):</b> Catálogo de paquetes de estética automotriz + cotizador rápido por WhatsApp.',
+    hotel:'<b>Hoteles Boutique (Ref. US$300–500):</b> Galería inmersiva de habitaciones y reserva directa sin comisiones de apps.',
+    acad:'<b>Academias / Idiomas (Ref. US$200–350):</b> Temario visual, horarios por nivel e inscripción instantánea para nuevos alumnos.',
+    optica:'<b>Ópticas (Ref. US$180–300):</b> Catálogo móvil de marcos, examen visual y agendamiento en 1 clic por ubicación.'
+  };
+  var nBtns=[].slice.call(document.querySelectorAll('.nicho-btn')), nPrev=document.getElementById('nichoPreview');
+  nBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      nBtns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+      if(nPrev) nPrev.innerHTML=NICHES[b.dataset.n]||NICHES.barber;
+    });
+  });
+
+  // Smart Fallback if Hotmart 1-Click widget doesn't mount (e.g. D+3 email or Hotmart Club visit)
+  setTimeout(function(){
+    var w=document.getElementById('hotmart-sales-funnel'), fb=document.getElementById('otoFallbackCta');
+    if(w && fb && w.children.length===0){
+      var dBtn=document.getElementById('otoDirectBtn'), decBtn=document.getElementById('otoDeclineBtn');
+      if(dBtn && location.search){ dBtn.href += (dBtn.href.indexOf('?')===-1?'?':'&') + location.search.slice(1); }
+      if(decBtn && location.search){ decBtn.href += location.search; }
+      fb.classList.add('show');
+    }
+  }, 2600);
 })();
 </script>
 </body>

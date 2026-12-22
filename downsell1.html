@@ -157,6 +157,16 @@ h1{font-size:clamp(1.6rem,6.4vw,2.6rem);line-height:1.06;color:#fff;margin-botto
   font-size:.74rem;font-weight:700;color:#FFD5C2;text-align:center
 }
 .funnel-box{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px 0}
+.fb-cta-wrap{display:none;width:100%;flex-direction:column;gap:10px;align-items:center}
+.fb-cta-wrap.show{display:flex}
+.btn-solar{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:14px 20px;border-radius:15px;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));color:#fff;font-weight:800;font-size:.98rem;text-decoration:none;text-align:center;
+  box-shadow:0 18px 38px -12px rgba(230,59,23,.82),inset 0 1px 0 rgba(255,228,205,.42)
+}
+.btn-solar:hover{filter:brightness(1.06)}
+.no-thanks{font-size:.77rem;color:#9BA2B2;text-decoration:underline;padding:6px 10px;text-align:center}
+.no-thanks:hover{color:#fff}
 
 .guar{
   margin-top:16px;padding:14px;border-radius:15px;
@@ -244,9 +254,13 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
       <span>Compra 1-clic Hotmart · Sin reingresar tu tarjeta</span>
     </div>
 
-    <!-- HOTMART 1-CLICK SALES FUNNEL WIDGET -->
+    <!-- HOTMART 1-CLICK SALES FUNNEL WIDGET + SMART FALLBACK -->
     <div class="funnel-box">
       <div id="hotmart-sales-funnel"></div>
+      <div class="fb-cta-wrap" id="dsFallbackCta">
+        <a class="btn-solar" id="dsDirectBtn" href="https://pay.hotmart.com/S108986052Y?off=ta30mosq&checkoutMode=10" target="_blank" rel="noopener">Sí, agregar Pack 10 Nichos Listos por US$17 →</a>
+        <a class="no-thanks" id="dsDeclineBtn" href="gracias.html">No gracias, ir directo a mi área de miembros →</a>
+      </div>
     </div>
 
     <div class="guar">
@@ -297,6 +311,15 @@ try { checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel'); } cat
     else if(tz.indexOf('santiago')!==-1)setFx('CL');
   }catch(e){}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
+  setTimeout(function(){
+    var w=document.getElementById('hotmart-sales-funnel'), fb=document.getElementById('dsFallbackCta');
+    if(w && fb && w.children.length===0){
+      var dBtn=document.getElementById('dsDirectBtn'), decBtn=document.getElementById('dsDeclineBtn');
+      if(dBtn && location.search){ dBtn.href += (dBtn.href.indexOf('?')===-1?'?':'&') + location.search.slice(1); }
+      if(decBtn && location.search){ decBtn.href += location.search; }
+      fb.classList.add('show');
+    }
+  }, 2600);
 })();
 </script>
 </body>
