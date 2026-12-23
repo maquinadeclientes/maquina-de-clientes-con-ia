@@ -11,9 +11,8 @@
 <link rel="preload" href="img/agencia-express-cover.webp" as="image" type="image/webp" fetchpriority="high">
 <script>
 window.MCIA_BACKEND_CFG = {
-  // Reemplaza por tu enlace oficial de Hotmart cuando publiques el producto US$147 (mientras tanto abre WhatsApp VIP 1-clic)
+  // Reemplaza por tu enlace oficial de Hotmart cuando publiques el producto US$147 (mientras tanto solicita reserva por correo)
   checkoutUrl: "",
-  whatsappNumber: "5534992197736",
   supportEmail: "marlondartjr@gmail.com",
   productName: "Agencia Express IA · 50 Sitios + Revisión 30 Días",
   value: 147,
@@ -49,6 +48,7 @@ body{
     var(--ink)
 }
 img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cta1);outline-offset:3px}
 h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .hl-solar{background:linear-gradient(92deg,#FF9B5C,#FF6B3D 55%,#E63B17);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:var(--cta1)}
 .hl-gold{color:var(--gold)}
@@ -131,7 +131,14 @@ h1{font-size:clamp(1.75rem,6.8vw,2.9rem);line-height:1.05;color:#fff;margin-bott
   background:linear-gradient(135deg,rgba(230,194,128,.12),rgba(13,15,23,.96) 58%);
   border:1px solid rgba(230,194,128,.38);display:grid;grid-template-columns:66px 1fr;gap:14px;align-items:center
 }
-.guar img{width:66px;height:66px;border-radius:12px;border:1px solid rgba(230,194,128,.45)}
+.guar-shield-15{
+  width:66px;height:66px;border-radius:14px;border:1.5px solid rgba(230,194,128,.55);
+  background:radial-gradient(circle at 50% 30%,rgba(230,194,128,.24),#0D0F17 78%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+  box-shadow:0 12px 24px -10px #000
+}
+.guar-shield-15 strong{font-size:1.55rem;font-weight:800;color:#F5DFA9;letter-spacing:-.04em}
+.guar-shield-15 span{font-size:.55rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:2px}
 .guar b{display:block;font-size:.88rem;color:#fff;margin-bottom:3px}
 .guar p{font-size:.78rem;color:#C2C7D4;line-height:1.45}
 
@@ -229,7 +236,7 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
           <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">Perú</button>
           <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">Chile</button>
         </div>
-        <div class="fx-val" id="fxOut"><em>US$147</em> pago único en tu moneda local (o en cuotas con tarjeta en Hotmart)</div>
+        <div class="fx-val" id="fxOut" aria-live="polite"><em>US$147</em> pago único en tu moneda local (o en cuotas con tarjeta en Hotmart)</div>
       </div>
     </div>
 
@@ -237,7 +244,7 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
     <div class="cta-sub">Pago seguro en tu moneda local · Nequi · Bancolombia · OXXO · Mercado Pago · Yape · MACH · Tarjeta</div>
 
     <div class="guar">
-      <img src="img/shield-7.webp" width="260" height="260" loading="lazy" alt="Garantía de 15 días Agencia Express IA">
+      <div class="guar-shield-15" aria-hidden="true"><strong>15</strong><span>DÍAS</span></div>
       <div>
         <b>Garantía Doble de 15 Días sin Letras Pequeñas</b>
         <p>Descarga los 50 sitios, prueba el CRM y solicita tu primera revisión. Si durante los próximos 15 días sientes que no acelera brutalmente tu operación, solicitas el reembolso del 100% sin preguntas.</p>
@@ -294,16 +301,24 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
 
   var cfg=window.MCIA_BACKEND_CFG||{};
-  var waMsg='Hola, ya soy alumno de Máquina de Clientes con IA y quiero reservar mi cupo en Agencia Express IA (Bóveda 50 Sitios + Revisión 30 días — US$147).';
-  var rawTarget = cfg.checkoutUrl
+  var mailSubj='Reserva VIP — Agencia Express IA (50 Sitios + Revisión 30 días — US$147)';
+  var mailBody='Hola, ya soy alumno de Máquina de Clientes con IA y quiero recibir el enlace oficial de Hotmart para reservar mi cupo en Agencia Express IA (US$147).';
+  var hasLiveCheckout = Boolean(cfg.checkoutUrl);
+  var rawTarget = hasLiveCheckout
     ? cfg.checkoutUrl
-    : ('https://wa.me/' + (cfg.whatsappNumber || '5534992197736') + '?text=' + encodeURIComponent(waMsg));
+    : ('mailto:' + (cfg.supportEmail || 'marlondartjr@gmail.com') + '?subject=' + encodeURIComponent(mailSubj) + '&body=' + encodeURIComponent(mailBody));
+  if(!hasLiveCheckout){
+    var mBtn = document.getElementById('mainCta');
+    var sBtn = document.getElementById('stickyCta');
+    if(mBtn) mBtn.textContent = 'Solicitar enlace VIP de reserva por correo (US$147) →';
+    if(sBtn) sBtn.textContent = 'Pedir cupo →';
+  }
   ['mainCta','stickyCta'].forEach(function(id){
     var el=document.getElementById(id);
     if(!el)return;
-    el.target='_blank';el.rel='noopener';
+    if(hasLiveCheckout){ el.target='_blank'; el.rel='noopener'; }
     if(window.MCIA_TRACK){
-      // InitiateCheckout dispara SOMENTE se destino for checkout real Hotmart (NUNCA em WhatsApp!)
+      // InitiateCheckout dispara SOMENTE se destino for checkout real Hotmart (NUNCA em email/waitlist!)
       window.MCIA_TRACK.bindCheckoutLink(el, {
         targetUrl: rawTarget,
         position: 'agencia_' + id,

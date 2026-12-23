@@ -39,6 +39,7 @@ body{
     var(--ink)
 }
 img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cta1);outline-offset:3px}
 h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 
 /* TOP BAR + EVERGREEN BFCACHE TIMER */
@@ -93,12 +94,7 @@ h1{font-size:clamp(1.62rem,6.5vw,2.65rem);line-height:1.06;color:#fff;margin-bot
 .oto-play .o-btn{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--cta1),var(--cta2));display:grid;place-items:center;box-shadow:0 14px 34px rgba(230,59,23,.75)}
 .oto-play span{font-size:.82rem;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(7,8,12,.82);border:1px solid rgba(230,194,128,.45);color:#F5DFA9}
 .prod-row{display:grid;grid-template-columns:108px 1fr;gap:14px;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-@media(min-width:640px){.oto-vsl{position:relative;margin-bottom:18px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,107,61,.45);background:#090B12;aspect-ratio:4/5;max-width:420px;margin-left:auto;margin-right:auto;box-shadow:0 22px 48px -18px rgba(0,0,0,.9)}
-.oto-vsl video{width:100%;height:100%;object-fit:cover;display:block}
-.oto-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(7,8,12,.52);border:0;width:100%;cursor:pointer;color:#fff;font-family:var(--sans)}
-.oto-play .o-btn{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--cta1),var(--cta2));display:grid;place-items:center;box-shadow:0 14px 34px rgba(230,59,23,.75)}
-.oto-play span{font-size:.82rem;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(7,8,12,.82);border:1px solid rgba(230,194,128,.45);color:#F5DFA9}
-.prod-row{grid-template-columns:170px 1fr;gap:22px}}
+@media(min-width:640px){.prod-row{grid-template-columns:170px 1fr;gap:22px}}
 .prod-row img{width:100%;border-radius:14px;border:1px solid rgba(230,194,128,.36);box-shadow:0 12px 26px -10px #000}
 .prod-row span{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 .prod-row h2{font-size:clamp(1.18rem,4.5vw,1.65rem);line-height:1.1;color:#fff;margin-bottom:5px}
@@ -233,7 +229,7 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
         <button type="button" class="nicho-btn" data-n="acad" aria-pressed="false">Academias</button>
         <button type="button" class="nicho-btn" data-n="optica" aria-pressed="false">Ópticas</button>
       </div>
-      <div class="nicho-preview" id="nichoPreview"><b>Barberías (Ref. US$150–250):</b> Sitio móvil con catálogo de cortes, galería de trabajos y botón directo de reserva a WhatsApp en 1 toque.</div>
+      <div class="nicho-preview" id="nichoPreview" aria-live="polite"><b>Barberías (Ref. US$150–250):</b> Sitio móvil con catálogo de cortes, galería de trabajos y botón directo de reserva a WhatsApp en 1 toque.</div>
     </div>
 
     <ul class="list">
@@ -249,11 +245,11 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
       <div class="vstack-row"><span>Planilla CSV/Excel con 10 prompts copiables</span><s>US$47</s></div>
       <div class="vstack-row"><span>30 Guiones Faceless para Reels &amp; TikTok</span><s>US$47</s></div>
       <div class="vstack-row"><span>Protocolo 30 días + guion mantenimiento mensual</span><s>US$26</s></div>
-      <div class="vstack-row"><span>Valor total por separado: <s>US$217</s></span><strong>Solo hoy: US$29</strong></div>
+      <div class="vstack-row"><span>Valor acumulado por separado: <s>US$217</s> · Precio público: <s>US$79</s></span><strong>Solo hoy: US$29</strong></div>
     </div>
 
     <div class="price-box">
-      <div class="was">Valor por separado: <s>US$79,00</s> · Descuento único solo en esta pantalla</div>
+      <div class="was">Precio público: <s>US$79,00</s> (valor acumulado <s>US$217</s>) · Solo en esta pantalla</div>
       <div class="now"><sup>US$</sup>29</div>
       <div class="meta">Pago único en 1 clic · Sin mensualidades · Acceso inmediato junto a tu compra</div>
       <div class="fx-row">
@@ -264,7 +260,7 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
           <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">Perú</button>
           <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">Chile</button>
         </div>
-        <div class="fx-val" id="fxOut"><em>US$29</em> pago único en tu moneda local</div>
+        <div class="fx-val" id="fxOut" aria-live="polite"><em>US$29</em> pago único en tu moneda local</div>
       </div>
     </div>
 

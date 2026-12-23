@@ -39,6 +39,7 @@ body{
     var(--ink)
 }
 img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cta1);outline-offset:3px}
 h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 
 .top-strip{
@@ -205,7 +206,7 @@ footer{text-align:center;margin-top:22px;font-size:.74rem;color:#7D8290}
           <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">Perú</button>
           <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">Chile</button>
         </div>
-        <div class="fx-val" id="fxOut"><em>US$17</em> pago único en tu moneda local</div>
+        <div class="fx-val" id="fxOut" aria-live="polite"><em>US$17</em> pago único en tu moneda local</div>
       </div>
     </div>
 

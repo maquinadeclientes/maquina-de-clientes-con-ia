@@ -7,10 +7,12 @@
 <meta name="description" content="Crea sitios web nivel agencia en 15–20 min con IA y sin programar. Recibe el Agente de Sitios IA, Plantilla CRM, 5 servicios y 3 demos interactivas. Pago único de US$12 en tu moneda local con 7 días de garantía en Hotmart.">
 
 <meta name="theme-color" content="#07080C">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crea sitios web nivel agencia en 15–20 min con IA — Máquina de Clientes">
 <meta property="og:description" content="Sin código y sin mostrar tu cara. Agente de Sitios IA + Plantilla CRM + 5 servicios + 3 demos en vivo. Pago único US$12 con 7 días de garantía Hotmart.">
 <meta property="og:image" content="https://maquinadeclientes.github.io/maquina-de-clientes-con-ia/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Máquina de Clientes con IA — Sitios web y 5 servicios con IA para negocios locales.">
@@ -24,6 +26,36 @@
 <link rel="canonical" href="https://maquinadeclientes.github.io/maquina-de-clientes-con-ia/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Máquina de Clientes con IA",
+      "description": "Sistema paso a paso con Agente de Sitios IA, Plantilla CRM interactiva, 6 módulos y 3 demos reales para crear sitios web para negocios locales en 15–20 minutos sin programar.",
+      "image": "https://maquinadeclientes.github.io/maquina-de-clientes-con-ia/og.jpg",
+      "brand": { "@type": "Brand", "name": "Máquina de Clientes con IA" },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "12.00",
+        "availability": "https://schema.org/InStock",
+        "url": "https://maquinadeclientes.github.io/maquina-de-clientes-con-ia/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Necesito saber programar, diseñar o salir en cámara?", "acceptedAnswer": { "@type": "Answer", "text": "No. El Agente de Sitios y los prompts guiados hacen el trabajo pesado desde cero, y los formatos de video funcionan 100% sin mostrar tu rostro." } },
+        { "@type": "Question", "name": "¿Hay mensualidades ocultas o costos obligatorios después de pagar US$12?", "acceptedAnswer": { "@type": "Answer", "text": "No. Pagas US$12 una sola vez en Hotmart. No existen suscripciones obligatorias y puedes comenzar con herramientas gratuitas de IA." } },
+        { "@type": "Question", "name": "¿Puedo pagar en mi moneda local o sin tarjeta internacional?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Hotmart convierte los US$12 a tu moneda local y habilita medios como Nequi, Bancolombia, Efecty, Mercado Pago, OXXO, Yape, PagoEfectivo, MACH, Servipag, Google Pay, Apple Pay, PayPal o tarjeta." } },
+        { "@type": "Question", "name": "¿Cómo funciona la garantía de 7 días en Hotmart?", "acceptedAnswer": { "@type": "Answer", "text": "Tienes 7 días desde la compra para revisar el sistema completo y solicitar el reembolso del 100% en 1 clic directo desde Hotmart." } }
+      ]
+    }
+  ]
+}
+</script>
 
 <!-- CRITICAL 4G PRELOADS: 100% LOCAL FONT (ZERO GOOGLE FONTS BLOCKING!) -->
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
@@ -120,8 +152,8 @@ p{text-wrap:pretty}
 .js [data-revela]{opacity:0;transform:translateY(14px);transition:opacity .42s var(--ease),transform .42s var(--ease)}
 .js [data-revela].visto{opacity:1;transform:none}
 
-/* Performance Off-Screen */
-.belief,.ex,.timeline-sec,.inside-sec,.offer,.faq{content-visibility:auto;contain-intrinsic-size:auto 620px;scroll-margin-top:86px}
+/* Anchor scroll offset (no content-visibility layout jump on anchor clicks!) */
+.belief,.ex,.timeline-sec,.inside-sec,.proof-real,.offer,.faq{scroll-margin-top:86px}
 
 @keyframes sheen{0%,72%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(270%) skewX(-20deg)}}
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.42;transform:scale(.8)}}
@@ -780,6 +812,70 @@ header .go:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,
 .fast-list .fl-v{font-size:.69rem;color:#8E94A3;font-weight:700;white-space:nowrap}
 .fast-list .fl-v.inc{color:var(--gold);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:99px;background:var(--gold-soft);border:1px solid rgba(230,194,128,.3)}
 
+/* VERIFICABLE PROOF STRIP + READY-FOR-REAL-DATA SOCIAL PROOF SECTION (ZERO FAKE REVIEWS!) */
+.verif-wrap{
+  margin-top:26px;padding:18px 16px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(230,194,128,.09),rgba(13,15,23,.94) 62%);
+  border:1px solid rgba(230,194,128,.28)
+}
+.verif-head{margin-bottom:12px}
+.verif-head h3{font-size:clamp(1.1rem,4.3vw,1.45rem);color:#fff;line-height:1.18}
+.verif-head p{font-size:.82rem;color:#B8C0D0;margin-top:4px;line-height:1.42}
+.verif-grid{display:grid;gap:8px}
+@media(min-width:680px){.verif-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.verif-item{
+  padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  font-size:.78rem;color:#DCE0EA;line-height:1.4
+}
+.verif-item b{display:block;color:var(--gold);font-size:.79rem;margin-bottom:2px}
+
+.proof-real{padding:46px 0 50px;background:var(--ink);border-top:1px solid var(--line)}
+@media(min-width:860px){.proof-real{padding:70px 0 74px}}
+.proof-real-sub{margin-top:8px;color:#BCC1CE;font-size:.9rem;max-width:58ch;line-height:1.48}
+.proof-real-grid{display:grid;gap:12px;margin-top:20px}
+@media(min-width:740px){.proof-real-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.pr-card{
+  padding:16px;border-radius:16px;background:var(--ink2);border:1px solid rgba(230,194,128,.26);
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px
+}
+.pr-card img{width:100%;border-radius:11px;border:1px solid rgba(255,255,255,.10);object-fit:cover}
+.pr-quote{font-size:.84rem;color:#ECEEF4;line-height:1.48}
+.pr-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.pr-meta b{display:block;font-size:.81rem;color:#fff}
+.pr-meta span{display:block;font-size:.7rem;color:var(--mut)}
+.pr-badge{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding:3px 8px;border-radius:99px;background:var(--gold-soft);border:1px solid rgba(230,194,128,.34);white-space:nowrap}
+.proof-real-disc{margin-top:12px;font-size:.73rem;color:#8E94A3}
+
+/* TRANSPARENT ORDER BUMP PRE-ANNOUNCEMENT (ZERO SURPRISE AT HOTMART CHECKOUT!) */
+.bump-pre{
+  margin-top:11px;padding:12px;border-radius:12px;
+  background:rgba(230,194,128,.06);border:1px dashed rgba(230,194,128,.36)
+}
+.bump-pre-h{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.bump-pre-p{font-size:.74rem;color:#C8CDD8;line-height:1.4;margin-bottom:8px}
+.bump-pre-list{list-style:none;display:grid;gap:6px}
+.bump-pre-list li{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:8px 10px;border-radius:9px;background:rgba(7,8,12,.55);border:1px solid rgba(255,255,255,.08);
+  font-size:.75rem;color:#ECEEF4;line-height:1.34
+}
+.bump-pre-list li small{display:block;font-size:.69rem;color:#9BA2B2;margin-top:2px}
+.bump-pre-price{flex:none;font-size:.69rem;font-weight:800;color:var(--gold);padding:2px 7px;border-radius:99px;background:var(--gold-soft);border:1px solid rgba(230,194,128,.30);white-space:nowrap}
+.bump-pre-note{margin-top:7px;font-size:.69rem;color:#9BA2B2;line-height:1.35}
+
+.faq-support{
+  margin-top:14px;padding:14px 16px;border-radius:14px;background:#0F1119;
+  border:1px solid rgba(230,194,128,.34);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px
+}
+.faq-support-txt{color:#E6E9F2;font-size:.82rem;line-height:1.42}
+.faq-support-txt strong{color:#E6C280;display:block;font-size:.85rem;margin-bottom:2px}
+.faq-support-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:10px;
+  background:rgba(230,194,128,.14);border:1px solid rgba(230,194,128,.55);
+  color:#F5DFA9;font-weight:800;font-size:.79rem;text-decoration:none;white-space:nowrap
+}
+.faq-support-btn:hover{background:rgba(230,194,128,.24);color:#fff}
+
 .latam-pay{
   margin-top:11px;padding:10px;border-radius:12px;background:rgba(255,255,255,.035);
   border:1px solid var(--line);text-align:center
@@ -1340,6 +1436,32 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
         </div>
       </div>
     </div>
+
+    <!-- VERIFIABLE PROOF TODAY (100% HONEST — ZERO INVENTED TESTIMONIALS!) -->
+    <div class="verif-wrap" data-revela>
+      <div class="verif-head">
+        <span class="kicker-tag">Transparencia total</span>
+        <h3>No creas en promesas: <span class="hl-solar">compruébalo tú mismo hoy.</span></h3>
+        <p>Antes de pagar US$12, todo el nivel real del método está abierto para que lo inspecciones en tu propio celular:</p>
+      </div>
+      <div class="verif-grid">
+        <div class="verif-item"><b>1. 3 Demos reales navegables</b>Abre Páramo Café, La Brasa y Clínica Aura arriba y toca cada botón: ese es el acabado real que aprendes a generar.</div>
+        <div class="verif-item"><b>2. Mini-CRM funcional en esta página</b>Cambia los estados en la pestaña «CRM en Vivo» para comprobar la plantilla editable (HTML + CSV/Excel) que recibes.</div>
+        <div class="verif-item"><b>3. Temario y archivos exactos visibles</b>Sin cajas negras: los 6 módulos en Hotmart Club y los 7 entregables descargables están listados arriba punto por punto.</div>
+        <div class="verif-item"><b>4. Garantía directa de Hotmart (7 días)</b>Entras, descargas el sistema completo y, si no cumple tus expectativas, pides reembolso del 100% en 1 clic sin preguntas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6B. READY-FOR-REAL-DATA SOCIAL PROOF SECTION (AUTO-HYDRATED FROM assets/provas-reais.json ONLY WHEN enabled=true) -->
+<section class="proof-real" id="resultados" hidden aria-labelledby="h-resultados">
+  <div class="w">
+    <span class="kicker-tag" id="prKicker">Resultados reales verificados</span>
+    <h2 id="h-resultados">Experiencias reales de alumnos</h2>
+    <p class="proof-real-sub" id="prSub"></p>
+    <div class="proof-real-grid" id="prGrid"></div>
+    <p class="proof-real-disc" id="prDisc"></p>
   </div>
 </section>
 
@@ -1422,6 +1544,16 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
         <li><span>Bono · 3 Sitios Demo Interactivos</span><span class="fl-v inc">Incluido</span></li>
       </ul>
 
+      <div class="bump-pre" id="opcionales-checkout" aria-label="Complementos opcionales disponibles en el checkout">
+        <div class="bump-pre-h">Opcionales disponibles en el checkout (1 clic en Hotmart)</div>
+        <p class="bump-pre-p">El sistema completo cuesta solo <strong>US$12 pago único</strong>. En la pantalla de Hotmart verás 2 extras 100% opcionales por si quieres acelerar aún más:</p>
+        <ul class="bump-pre-list">
+          <li><div><strong>Pack de plantillas y prompts</strong><small>10 plantillas listas (clínicas, restaurantes, estética, barbería, gimnasio y más) + prompts para entregar en 15 min.</small></div><span class="bump-pre-price">+ US$7 opcional</span></li>
+          <li><div><strong>Kit Comercial y Contratos Listos para Cerrar</strong><small>Contrato 50/50 editable, propuesta profesional y guiones de WhatsApp para responder objeciones y cerrar.</small></div><span class="bump-pre-price">+ US$9 opcional</span></li>
+        </ul>
+        <p class="bump-pre-note">Ningún extra es obligatorio: puedes entrar únicamente con los US$12 y usar todo el sistema completo.</p>
+      </div>
+
       <div class="latam-pay">
         <div class="latam-pay-title">Medios activos hoy en Hotmart según tu país</div>
         <div class="latam-pills">
@@ -1466,7 +1598,7 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
       <div class="trust-mini">
         <span>Checkout oficial verificado · Soporte directo</span>
         <b>Autor en Hotmart: Marlon Aguiar</b>
-        <p>Al abrir el checkout verás <strong>Pago único. Es tuyo. Para siempre.</strong> y el nombre del autor <strong>Marlon Aguiar</strong>. Soporte real en español por correo (<strong>marlondartjr@gmail.com</strong>) y WhatsApp.</p>
+        <p>Al abrir el checkout verás <strong>Pago único. Es tuyo. Para siempre.</strong> y el nombre del autor <strong>Marlon Aguiar</strong>. Soporte real en español por correo (<strong>marlondartjr@gmail.com</strong>).</p>
       </div>
     </div>
   </div>
@@ -1476,10 +1608,13 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
 <section class="paper faq" id="faq" aria-labelledby="h-faq">
   <div class="w">
     <span class="kicker-tag">05 · Claridad antes de entrar</span>
-    <h2 id="h-faq">5 dudas directas antes de comprar</h2>
+    <h2 id="h-faq">8 dudas directas antes de comprar</h2>
     <details data-faq="codigo"><summary>¿Necesito saber programar, diseñar o salir en cámara?</summary><p>No. Está diseñado desde cero: el Agente de Sitios y los prompts guiados hacen el trabajo pesado, y los formatos de video funcionan 100% sin mostrar tu rostro.</p></details>
-    <details data-faq="mensualidades"><summary>¿Hay mensualidades ocultas o costos obligatorios después de pagar US$12?</summary><p>Jamás. Pagas US$12 una sola vez en Hotmart. No existen suscripciones ni cobros recurrentes, y empiezas practicando con herramientas gratuitas de inteligencia artificial.</p></details>
+    <details data-faq="mensualidades"><summary>¿Hay mensualidades ocultas o costos obligatorios después de pagar US$12?</summary><p>Jamás. Pagas US$12 una sola vez en Hotmart. No existen suscripciones ni cobros recurrentes. En el checkout verás complementos opcionales de 1 clic, pero no necesitas agregar ninguno para usar el método completo con herramientas gratuitas de IA.</p></details>
     <details data-faq="pago"><summary>¿Puedo pagar en mi moneda local o sin tarjeta internacional?</summary><p>Sí. Hotmart convierte los US$12 a tu moneda local y habilita medios locales según tu país (Nequi, Bancolombia, Efecty, Mercado Pago, OXXO, Yape, PagoEfectivo, MACH, Servipag, Sencillito, Google Pay, Apple Pay, PayPal o tarjeta). Al aprobarse el pago, recibes acceso al instante en tu correo.</p></details>
+    <details data-faq="voucher"><summary>¿Qué pasa si pago con Efecty, PagoEfectivo, OXXO o transferencia local?</summary><p>Al elegir un medio local o en efectivo en Hotmart se genera tu código o comprobante en segundos. En cuanto realizas el pago y la red local lo confirma, Hotmart libera automáticamente tu acceso en tu correo electrónico.</p></details>
+    <details data-faq="sin_portafolio"><summary>¿Me sirve si nunca creé ni vendí un sitio web antes?</summary><p>Sí. Precisamente por eso el método se basa en construir una muestra visual real en 15–20 minutos con el Agente de Sitios antes de hablar con el negocio local, en lugar de depender de un portafolio previo. Los resultados comerciales dependen siempre de tu práctica y constancia.</p></details>
+    <details data-faq="acceso"><summary>¿Por cuánto tiempo tengo acceso al sistema y a los archivos?</summary><p>El acceso al sistema principal en Hotmart Club es vitalicio (pago único) e incluye la descarga directa de las guías PDF y la Plantilla CRM (HTML + CSV/Excel) para usar desde celular o computadora.</p></details>
     <details data-faq="garantia_celular"><summary>¿Funciona desde mi celular y cómo pido la garantía de 7 días?</summary><p>Sí, puedes ver los 6 módulos y usar las guías y CRM desde celular o PC. Si dentro de 7 días decides que no es para ti, solicitas el reembolso del 100% en 1 clic desde Hotmart o escribiendo a marlondartjr@gmail.com.</p></details>
     <details data-faq="tiempo"><summary>¿En cuánto tiempo puedo armar mi primer sitio profesional?</summary><p>En 15 a 20 minutos siguiendo la ruta paso a paso con el Agente de Sitios ya tienes tu primera muestra profesional lista para abrir en celular. Los resultados comerciales dependen siempre de tu aplicación práctica.</p></details>
 
@@ -1490,7 +1625,7 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
         <div class="click-trigger">
           <span class="click-trigger-inner">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Reembolso 100% en 1 clic directo desde Hotmart · Acceso vitalicio</span>
+            <span>Reembolso 100% 1 clic Hotmart · Acceso vitalicio</span>
           </span>
         </div>
       </div>
@@ -1500,9 +1635,9 @@ dialog button{margin-top:8px;min-height:44px;padding:0 20px;border-radius:10px;b
       <strong>P.D.</strong> Si bajaste directo hasta aquí: hoy desbloqueas el <strong>Agente de Sitios IA + Plantilla CRM + 5 servicios + las 3 demos en vivo</strong> por un <strong>pago único de US$12</strong> (en tu moneda local, sin mensualidades) con <strong>7 días de garantía total en Hotmart</strong>. Pruébalo por dentro hoy y decide con calma.
     </div>
 
-    <div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#0F1119;border:1px solid rgba(230,194,128,.34);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div style="color:#E6E9F2;font-size:.82rem;line-height:1.42"><strong style="color:#E6C280;display:block;font-size:.85rem;margin-bottom:2px">¿Te quedó 1 duda sobre pago local o acceso?</strong>Habla directo con el equipo de soporte antes de entrar (respuesta rápida).</div>
-      <a href="https://wa.me/5534992197736?text=Hola%2C%20tengo%20una%20duda%20antes%20de%20entrar%20a%20M%C3%A1quina%20de%20Clientes%20con%20IA%20(US%2412)." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:10px;background:rgba(230,194,128,.14);border:1px solid rgba(230,194,128,.55);color:#F5DFA9;font-weight:800;font-size:.79rem;text-decoration:none;white-space:nowrap">Consultar por WhatsApp →</a>
+    <div class="faq-support">
+      <div class="faq-support-txt"><strong>¿Te quedó alguna duda sobre pago local o acceso?</strong>Escríbenos al correo oficial de soporte y te respondemos en español.</div>
+      <a class="faq-support-btn" href="mailto:marlondartjr@gmail.com?subject=Consulta%20sobre%20M%C3%A1quina%20de%20Clientes%20con%20IA%20(US%2412)">Escribir a soporte →</a>
     </div>
   </div>
 </section>
@@ -1697,17 +1832,80 @@ $$(".fx-chip").forEach(function(b){
   });
 });
 
-// Kicker dinâmico por parâmetro ?g=
+// Kicker dinâmico por parâmetro ?g= ou origem orgânica da bio (@clienteuno.ia -> LP -> Checkout)
 var G={
   resultado:"Esta página la hizo una IA, sin programar. Tú puedes aprender a hacerlas.",
   provoca:"Tu ciudad está llena de negocios sin página. ¿Por qué no tú?",
   pregunta:"¿Qué pasa cuando alguien busca un negocio en Google y no lo encuentra?"
 };
 var gq=CQ.get("g");
-if(gq&&Object.prototype.hasOwnProperty.call(G,gq)){
-  var kEl = $("#kicker");
-  if(kEl) kEl.innerHTML = '<i aria-hidden="true"></i>' + G[gq];
+var curSrc = String(CQ.get("src") || "").toLowerCase();
+var curUtmSrc = String(CQ.get("utm_source") || "").toLowerCase();
+var kEl = $("#kicker");
+if(kEl && gq && Object.prototype.hasOwnProperty.call(G,gq)){
+  kEl.textContent = "";
+  var kDot = d.createElement("i"); kDot.setAttribute("aria-hidden","true");
+  kEl.appendChild(kDot); kEl.appendChild(d.createTextNode(G[gq]));
+} else if(kEl && (curSrc.indexOf("org_ig_") === 0 || (curUtmSrc === "instagram" && String(CQ.get("utm_medium") || "").toLowerCase().indexOf("organic") !== -1))){
+  kEl.textContent = "";
+  var bDot = d.createElement("i"); bDot.setAttribute("aria-hidden","true");
+  kEl.appendChild(bDot); kEl.appendChild(d.createTextNode("Desde @clienteuno.ia · Sin código · Celular o PC"));
 }
+
+// 3C) SEÇÃO DE PROVA SOCIAL REAL (auto-hidrata SOMENTE quando assets/provas-reais.json tiver enabled=true e itens reais)
+(function loadRealProof(){
+  var sec = $("#resultados"), grid = $("#prGrid");
+  if(!sec || !grid || typeof fetch !== "function") return;
+  fetch("assets/provas-reais.json", { cache: "no-cache" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if(!data || data.enabled !== true || !Array.isArray(data.items) || data.items.length === 0) return;
+      if(data.kicker && $("#prKicker")) $("#prKicker").textContent = String(data.kicker);
+      if(data.title && $("#h-resultados")) $("#h-resultados").textContent = String(data.title);
+      if(data.subtitle && $("#prSub")) $("#prSub").textContent = String(data.subtitle);
+      if(data.disclaimer && $("#prDisc")) $("#prDisc").textContent = String(data.disclaimer);
+      grid.textContent = "";
+      data.items.forEach(function(item){
+        if(!item || (!item.quote && !item.screenshot)) return;
+        var card = d.createElement("article");
+        card.className = "pr-card";
+        if(item.screenshot){
+          var im = d.createElement("img");
+          im.src = String(item.screenshot);
+          im.alt = String(item.name || "Captura verificada de alumno");
+          im.loading = "lazy";
+          im.decoding = "async";
+          card.appendChild(im);
+        }
+        if(item.quote){
+          var pq = d.createElement("p");
+          pq.className = "pr-quote";
+          pq.textContent = "“" + String(item.quote) + "”";
+          card.appendChild(pq);
+        }
+        var meta = d.createElement("div");
+        meta.className = "pr-meta";
+        var left = d.createElement("div");
+        var nm = d.createElement("b");
+        nm.textContent = String(item.name || "Alumno verificado");
+        var sub = d.createElement("span");
+        sub.textContent = [item.role, item.location].filter(Boolean).join(" · ");
+        left.appendChild(nm);
+        left.appendChild(sub);
+        meta.appendChild(left);
+        if(item.verified_label){
+          var bd = d.createElement("span");
+          bd.className = "pr-badge";
+          bd.textContent = String(item.verified_label);
+          meta.appendChild(bd);
+        }
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+      if(grid.children.length > 0) sec.hidden = false;
+    })
+    .catch(function(){});
+})();
 
 // 4) INTERAÇÃO COM AS 3 DEMOS + UTM FORWARDING
 $$(".ds-switcher button").forEach(function(b){

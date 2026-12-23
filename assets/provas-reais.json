@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "kicker": "04B · Resultados reales verificados",
+  "title": "Experiencias reales de alumnos",
+  "subtitle": "Comentarios y capturas autorizadas de personas que ya aplican el método paso a paso.",
+  "disclaimer": "Resultados individuales compartidos por alumnos reales. El avance siempre depende de tu ejecución y constancia.",
+  "schema_example_do_not_enable_fake": {
+    "name": "Nombre real del alumno",
+    "location": "Ciudad / País",
+    "role": "Contexto real (ej: Emprendedor local)",
+    "quote": "Testimonio textual autorizado sin editar resultados.",
+    "verified_label": "Alumno verificado Hotmart",
+    "screenshot": "img/provas/ejemplo-real.webp"
+  },
+  "items": []
+}

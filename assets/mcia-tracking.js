@@ -323,6 +323,10 @@
     }
   }
 
+  function isMailtoUrl(urlStr) {
+    return /^mailto:/i.test(String(urlStr || "").trim());
+  }
+
   function isWhatsAppUrl(urlStr) {
     try {
       var u = new URL(urlStr, w.location.href);
@@ -668,6 +672,7 @@
       var finalUrl = refreshHref();
       var realCheckout = isRealHotmartCheckout(finalUrl);
       var waDest = isWhatsAppUrl(finalUrl);
+      var mailDest = isMailtoUrl(finalUrl);
 
       if (realCheckout) {
         if (fireIc) {
@@ -695,6 +700,15 @@
           { content_name: prodName, value: val, currency: cur, button_position: position, destination: "whatsapp" },
           false,
           { gaEvent: "whatsapp_cta_click", supaEvent: "clique_whatsapp" }
+        );
+      } else if (mailDest) {
+        // REGRA INVIOLÁVEL: E-mail/Lista de espera JAMAIS dispara InitiateCheckout!
+        onceMeta(
+          "cta_mail_" + position,
+          "CTA_Click",
+          { content_name: prodName, value: val, currency: cur, button_position: position, destination: "email_waitlist" },
+          false,
+          { gaEvent: "email_cta_click", supaEvent: "clique_cta" }
         );
       } else {
         onceMeta(

@@ -11,9 +11,8 @@
 <link rel="preload" href="img/club-ia-cover.webp" as="image" type="image/webp" fetchpriority="high">
 <script>
 window.MCIA_CLUB_CFG = {
-  // Reemplaza por tu enlace oficial de Suscripción Hotmart (US$19/mes) apenas la publiques (mientras tanto abre WhatsApp VIP 1-clic)
+  // Reemplaza por tu enlace oficial de Suscripción Hotmart (US$19/mes) apenas la publiques (mientras tanto solicita aviso por correo)
   checkoutUrl: "",
-  whatsappNumber: "5534992197736",
   supportEmail: "marlondartjr@gmail.com",
   productName: "Club Laboratorio de Demos IA (US$19/mes)",
   value: 19,
@@ -48,6 +47,7 @@ body{
     var(--ink)
 }
 img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cta1);outline-offset:3px}
 h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .hl-solar{background:linear-gradient(92deg,#FF9B5C,#FF6B3D 55%,#E63B17);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:var(--cta1)}
 
@@ -188,7 +188,7 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
           <button type="button" class="fx-chip" data-fx="PE" aria-pressed="false">Perú</button>
           <button type="button" class="fx-chip" data-fx="CL" aria-pressed="false">Chile</button>
         </div>
-        <div class="fx-val" id="fxOut"><em>US$19/mes</em> · Hotmart convierte automáticamente a tu moneda local</div>
+        <div class="fx-val" id="fxOut" aria-live="polite"><em>US$19/mes</em> · Hotmart convierte automáticamente a tu moneda local</div>
       </div>
     </div>
 
@@ -238,16 +238,24 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
   btns.forEach(function(b){b.addEventListener('click',function(){setFx(b.dataset.fx);});});
 
   var cfg=window.MCIA_CLUB_CFG||{};
-  var waMsg='Hola, ya soy alumno de Máquina de Clientes con IA y quiero activar mi membresía del Club Laboratorio de Demos IA (US$19/mes) para recibir las 5 demos nuevas cada mes.';
-  var rawTarget = cfg.checkoutUrl
+  var mailSubj='Lista prioritaria — Club Laboratorio de Demos IA (US$19/mes)';
+  var mailBody='Hola, ya soy alumno de Máquina de Clientes con IA y quiero recibir el enlace oficial de Hotmart para unirme al Club Laboratorio de Demos IA (US$19/mes).';
+  var hasLiveCheckout = Boolean(cfg.checkoutUrl);
+  var rawTarget = hasLiveCheckout
     ? cfg.checkoutUrl
-    : ('https://wa.me/' + (cfg.whatsappNumber || '5534992197736') + '?text=' + encodeURIComponent(waMsg));
+    : ('mailto:' + (cfg.supportEmail || 'marlondartjr@gmail.com') + '?subject=' + encodeURIComponent(mailSubj) + '&body=' + encodeURIComponent(mailBody));
+  if(!hasLiveCheckout){
+    var mBtn = document.getElementById('mainCta');
+    var sBtn = document.getElementById('stickyCta');
+    if(mBtn) mBtn.textContent = 'Solicitar acceso prioritario por correo (US$19/mes) →';
+    if(sBtn) sBtn.textContent = 'Pedir acceso →';
+  }
   ['mainCta','stickyCta'].forEach(function(id){
     var el=document.getElementById(id);
     if(!el)return;
-    el.target='_blank';el.rel='noopener';
+    if(hasLiveCheckout){ el.target='_blank'; el.rel='noopener'; }
     if(window.MCIA_TRACK){
-      // InitiateCheckout dispara SOMENTE se destino for checkout real Hotmart (NUNCA em WhatsApp!)
+      // InitiateCheckout dispara SOMENTE se destino for checkout real Hotmart (NUNCA em email/waitlist!)
       window.MCIA_TRACK.bindCheckoutLink(el, {
         targetUrl: rawTarget,
         position: 'club_' + id,
