@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
 <link rel="dns-prefetch" href="https://pay.hotmart.com">
 
-<!-- ENTERPRISE TRACKING STACK (2-STAGE 4G-SAFE LOADER — ZERO COOKIE GATE) -->
+<!-- ENTERPRISE TRACKING STACK v2.0 (UNIFIED 4G-SAFE — ZERO COOKIE GATE — FROZEN TAXONOMY) -->
 <script>
   window.MCIA_CFG = {
     metaPixelId: "1139251765610400",
@@ -43,51 +43,12 @@
     checkoutUrl: "https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10",
     productName: "Máquina de Clientes con IA",
     value: 12,
-    currency: "USD"
+    currency: "USD",
+    step: "lp",
+    supaPageEvent: "visita"
   };
-  window.mciaEid = function(p){ return (p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8); };
-
-  // STAGE 1 (T=0ms): Immediate Meta Pixel + lightweight stubs (0 blocking bytes on 4G)
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-  document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', window.MCIA_CFG.metaPixelId);
-  fbq('track', 'PageView', {}, { eventID: window.mciaEid('pv') });
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('set', 'linker', { domains: ['maquinadeclientes.github.io', 'pay.hotmart.com'] });
-  if (window.MCIA_CFG.ga4Id) gtag('config', window.MCIA_CFG.ga4Id);
-  if (window.MCIA_CFG.googleAdsId) gtag('config', window.MCIA_CFG.googleAdsId);
-  window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
-
-  // STAGE 2 (Post-paint 4G-safe): GA4/Google Ads + Microsoft Clarity
-  (function(){
-    var s2 = false;
-    function loadStage2(){
-      if (s2) return;
-      s2 = true;
-      var h = document.head || document.getElementsByTagName('head')[0];
-      if (window.MCIA_CFG.ga4Id || window.MCIA_CFG.googleAdsId) {
-        var gs = document.createElement('script'); gs.async = true;
-        gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + (window.MCIA_CFG.ga4Id || window.MCIA_CFG.googleAdsId);
-        h.appendChild(gs);
-      }
-      if (window.MCIA_CFG.clarityId) {
-        var cs = document.createElement('script'); cs.async = true;
-        cs.src = 'https://www.clarity.ms/tag/' + window.MCIA_CFG.clarityId;
-        h.appendChild(cs);
-      }
-    }
-    if (document.readyState === 'complete') { setTimeout(loadStage2, 150); }
-    else { window.addEventListener('load', function(){ setTimeout(loadStage2, 150); }, { once: true }); }
-    setTimeout(loadStage2, 900);
-    window.addEventListener('pointerdown', loadStage2, { once: true, passive: true });
-  })();
 </script>
+<script src="assets/mcia-tracking.js"></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 
 <style>
@@ -1649,120 +1610,40 @@ var $=function(s){return d.querySelector(s)}, $$=function(s){return [].slice.cal
   setInterval(renderCd, 1000);
 })();
 
-// 1) PERSISTÊNCIA DE UTMs 7 DIAS + SCK (utm_content PRIMEIRO!)
-var utmKeys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck"];
+// 1) TRACKING UNIFICADO v2.0 (via assets/mcia-tracking.js — Taxonomia Congelada + UUID + URLSearchParams)
+var TR = window.MCIA_TRACK;
 var CQ = new URLSearchParams(location.search);
-var savedUtms = {};
-try {
-  var lsRaw = JSON.parse(localStorage.getItem("mcia_utms_v2") || "{}");
-  if(lsRaw && lsRaw.exp && lsRaw.exp > Date.now() && lsRaw.data) savedUtms = Object.assign({}, lsRaw.data);
-} catch(e){}
-try {
-  var ssRaw = JSON.parse(sessionStorage.getItem("mcia_utms") || "{}");
-  savedUtms = Object.assign(savedUtms, ssRaw);
-} catch(e){}
-utmKeys.forEach(function(k){ var v = CQ.get(k); if(v) savedUtms[k] = v; });
-if(!savedUtms.src && savedUtms.utm_source) savedUtms.src = savedUtms.utm_source;
-if(!savedUtms.sck && savedUtms.utm_content) {
-  savedUtms.sck = [savedUtms.utm_content || "", savedUtms.utm_campaign || ""].filter(Boolean).join("|").slice(0, 120);
-}
-try {
-  sessionStorage.setItem("mcia_utms", JSON.stringify(savedUtms));
-  localStorage.setItem("mcia_utms_v2", JSON.stringify({ exp: Date.now() + 7*86400000, data: savedUtms }));
-} catch(e){}
-
-var sid = "";
-try {
-  sid = sessionStorage.getItem("mcia_sid") || ("s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8));
-  sessionStorage.setItem("mcia_sid", sid);
-} catch(e){}
-try {
-  var rawFbclid = CQ.get("fbclid");
-  if(rawFbclid && document.cookie.indexOf("_fbc=") === -1){
-    document.cookie = "_fbc=fb.1." + Date.now() + "." + encodeURIComponent(rawFbclid) + ";path=/;max-age=7776000;SameSite=Lax";
-  }
-} catch(e){}
-
-if(typeof window.clarity === "function"){
-  clarity("set", "funnel_step", "lp");
-  if(sid) clarity("set", "session_id", sid);
-  if(savedUtms.utm_content) clarity("set", "ad_creative", savedUtms.utm_content);
-  if(savedUtms.utm_campaign) clarity("set", "campaign", savedUtms.utm_campaign);
-  if(savedUtms.utm_source) clarity("set", "source", savedUtms.utm_source);
-}
-
-// 2) TELEMETRIA UNIFICADA: META PIXEL + SUPABASE + GA4 + CLARITY
-var sent = {}, CU = navigator.userAgent;
-function conta(e){
-  try {
-    var getU = function(k,m){ var x = (savedUtms[k] || CQ.get(k) || "").slice(0,m); return x || null; };
-    fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp",{
-      method:"POST", keepalive:true,
-      headers:{apikey:"sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO","Content-Type":"application/json",Prefer:"return=minimal"},
-      body:JSON.stringify({
-        evento:e,
-        utm_source:getU("utm_source",100),
-        utm_content:getU("utm_content",150),
-        sck:getU("sck",100),
-        tem_fbclid:Boolean(savedUtms.fbclid || CQ.has("fbclid")),
-        aparelho:/Android/i.test(CU)?"android":/iPhone|iPad/i.test(CU)?"ios":"desktop"
-      })
-    }).catch(function(){});
-  } catch(x){}
-}
-
-function trackMeta(name, params, isStandard){
-  var payload = Object.assign({
-    content_name: CFG.productName,
-    content_type: "product",
-    value: CFG.value,
-    currency: CFG.currency,
-    utm_content: savedUtms.utm_content || "direct"
-  }, params || {});
-  if(typeof window.fbq === "function"){
-    fbq(isStandard ? "track" : "trackCustom", name, payload, { eventID: window.mciaEid(name.toLowerCase()) });
-  }
-  if(typeof window.gtag === "function" && CFG.ga4Id){
-    gtag("event", name.toLowerCase(), Object.assign({ send_to: CFG.ga4Id }, payload));
-  }
-  if(typeof window.clarity === "function"){
-    clarity("event", name);
-  }
-}
 
 function once(key, metaName, supaName, params, isStandard){
-  if(sent[key]) return;
-  sent[key] = 1;
-  if(metaName) trackMeta(metaName, params, isStandard);
-  if(supaName) conta(supaName);
+  if(!TR) return;
+  if(metaName === "ViewContent") {
+    TR.trackViewContentOnce((params && params.trigger) || "engaged", supaName);
+    return;
+  }
+  if(metaName === "OfferView" || metaName === "Demo_Click" || metaName === "CTA_Click" || metaName === "Demo_View") {
+    TR.onceMeta(key, metaName, params, Boolean(isStandard), { supaEvent: supaName || "" });
+    return;
+  }
+  // Micro-eventos internos (Scroll/Time/VSL/FAQ/Tabs): apenas Clarity/GA4/Supabase (ZERO ruído no Meta Pixel!)
+  TR.onceInternal(key, metaName || supaName || key, params, supaName || "");
 }
 
-conta("visita");
-setTimeout(function(){ once("vc_12s", "ViewContent", "engajado_12s", { trigger: "time_12s" }, true); }, 12000);
+setTimeout(function(){ if(TR) TR.trackViewContentOnce("time_12s", "engajado_12s"); }, 12000);
 setTimeout(function(){ once("time_30s", "Time_30s", "tempo_30s", { seconds: 30 }, false); }, 30000);
 setTimeout(function(){ once("time_60s", "Time_60s", "tempo_60s", { seconds: 60 }, false); }, 60000);
 
-// 3) CHECKOUT HOTMART LINKS + UTMs + CTA_Click (ZERO DUPLICATE InitiateCheckout!)
+// 3) CHECKOUT HOTMART LINKS + REFRESH DINÂMICO NO CLIQUE (_fbp/_fbc/_ga) + CTA_Click ÚNICO
 var t;
 $$("[data-checkout]").forEach(function(a, idx){
-  if(CHECKOUT){
-    try {
-      var u = new URL(CHECKOUT);
-      Object.keys(savedUtms).forEach(function(k){ if(savedUtms[k]) u.searchParams.set(k, savedUtms[k]); });
-      try {
-        var fbcCookie = (d.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/)||[])[1] || (savedUtms.fbclid ? ("fb.1." + Date.now() + "." + savedUtms.fbclid) : "");
-        var fbpCookie = (d.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/)||[])[1] || "";
-        if(fbcCookie || fbpCookie) u.searchParams.set("xcod", [fbcCookie, fbpCookie].join("|").slice(0, 180));
-      } catch(e){}
-      a.href = u.toString();
-    } catch(e){ a.href = CHECKOUT; }
-    a.addEventListener("click", function(){
-      conta("clique_comprar");
-      var btnPos = a.id === "vslCta" ? "vsl_post_watch" : a.closest("#bar") ? "sticky_bar" : a.closest("#oferta") ? "oferta_principal" : a.closest("#faq") ? "faq" : "hero_ou_mid";
-      if(!sent["cta_"+btnPos]){
-        sent["cta_"+btnPos] = 1;
-        trackMeta("CTA_Click", { button_position: btnPos, button_index: idx }, false);
-      }
+  if(CHECKOUT && TR){
+    var btnPos = a.id === "vslCta" ? "vsl_post_watch" : a.closest("#bar") ? "sticky_bar" : a.closest("#oferta") ? "oferta_principal" : a.closest("#faq") ? "faq" : "hero_ou_mid_" + idx;
+    TR.bindCheckoutLink(a, {
+      targetUrl: CHECKOUT,
+      position: btnPos,
+      fireInitiateCheckout: false,
+      productName: CFG.productName,
+      value: CFG.value,
+      currency: CFG.currency
     });
   } else {
     a.addEventListener("click",function(){if(a.closest("#oferta")){$("#toast").hidden=false;clearTimeout(t);t=setTimeout(function(){$("#toast").hidden=true},2600)}});
@@ -1843,11 +1724,7 @@ $$(".ds-switcher button").forEach(function(b){
 });
 
 $$("[data-ex]").forEach(function(a){
-  try {
-    var du = new URL(a.getAttribute("href"), location.href);
-    Object.keys(savedUtms).forEach(function(k){ if(savedUtms[k]) du.searchParams.set(k, savedUtms[k]); });
-    a.href = du.toString();
-  } catch(e){}
+  if(TR) TR.bindInternalLink(a);
   a.addEventListener("click",function(){
     var ex = a.dataset.ex || "demo";
     once("ex_"+ex, "Demo_Click", "demo_click", { demo: ex }, false);

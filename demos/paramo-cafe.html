@@ -5,40 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <script>
-    window.mciaEid=function(p){return(p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);};
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init','1139251765610400');
-    fbq('track','PageView',{},{eventID:window.mciaEid('pv_paramo')});
-    fbq('trackCustom','Demo_View',{demo:'paramo-cafe'},{eventID:window.mciaEid('demo_paramo')});
-
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){dataLayer.push(arguments);};
-    gtag('js',new Date());
-    gtag('set','linker',{domains:['maquinadeclientes.github.io','pay.hotmart.com']});
-    gtag('config','G-YBEZRSXCGY');
-    gtag('config','AW-17435559267');
-    gtag('event','demo_view',{send_to:'G-YBEZRSXCGY',demo:'paramo-cafe'});
-
-    window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
-    clarity('set','funnel_step','demo');
-    clarity('set','demo_page','paramo-cafe');
-    (function(){
-      var s2=false;
-      function loadS2(){
-        if(s2)return; s2=true;
-        var h=document.head||document.getElementsByTagName('head')[0];
-        var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-YBEZRSXCGY'; h.appendChild(g);
-        var c=document.createElement('script'); c.async=true; c.src='https://www.clarity.ms/tag/ztpa622kx1'; h.appendChild(c);
-      }
-      if(document.readyState==='complete'){setTimeout(loadS2,150);}else{window.addEventListener('load',function(){setTimeout(loadS2,150);},{once:true});}
-      setTimeout(loadS2,900);
-      window.addEventListener('pointerdown',loadS2,{once:true,passive:true});
-    })();
+    window.MCIA_PAGE = {
+      metaPixelId: "1139251765610400",
+      productName: "Máquina de Clientes con IA",
+      value: 12,
+      currency: "USD",
+      step: "demo",
+      demo: "paramo-cafe"
+    };
   </script>
+  <script src="../assets/mcia-tracking.js"></script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
   <title>Páramo Tostadores · Café de Especialidad (Demo)</title>
   <meta name="description" content="Café de altura de especialidad tostado artesanalmente. Sitio demo interactivo creado con Máquina de Clientes con IA.">
@@ -309,34 +285,19 @@
 <script src="paramo.js" defer></script>
 <script>
 (function(){
+  if(!window.MCIA_TRACK) return;
   var CHECKOUT="https://pay.hotmart.com/C108866500U?off=2oxmxq1d&checkoutMode=10";
-  var keys=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck"];
-  var q=new URLSearchParams(location.search), utms={};
-  try{var ls=JSON.parse(localStorage.getItem("mcia_utms_v2")||"{}");if(ls&&ls.exp>Date.now()&&ls.data)utms=Object.assign({},ls.data);}catch(e){}
-  try{utms=Object.assign(utms,JSON.parse(sessionStorage.getItem("mcia_utms")||"{}"));}catch(e){}
-  keys.forEach(function(k){var v=q.get(k);if(v)utms[k]=v;});
-  if(!utms.src&&utms.utm_source)utms.src=utms.utm_source;
-  if(!utms.sck&&utms.utm_content)utms.sck=[utms.utm_content||"",utms.utm_campaign||""].filter(Boolean).join("|").slice(0,120);
-  try{sessionStorage.setItem("mcia_utms",JSON.stringify(utms));localStorage.setItem("mcia_utms_v2",JSON.stringify({exp:Date.now()+7*86400000,data:utms}));}catch(e){}
-  if(typeof window.clarity==="function"){
-    if(utms.utm_content)clarity("set","ad_creative",utms.utm_content);
-    if(utms.utm_campaign)clarity("set","campaign",utms.utm_campaign);
-    if(utms.utm_source)clarity("set","source",utms.utm_source);
-  }
-  var href=CHECKOUT;
-  try{var u=new URL(CHECKOUT);Object.keys(utms).forEach(function(k){if(utms[k])u.searchParams.set(k,utms[k]);});var fbc=(document.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/)||[])[1]||(utms.fbclid?("fb.1."+Date.now()+"."+utms.fbclid):"");var fbp=(document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/)||[])[1]||"";if(fbc||fbp)u.searchParams.set("xcod",[fbc,fbp].join("|").slice(0,180));href=u.toString();}catch(e){}
-  document.querySelectorAll("[data-checkout]").forEach(function(a){
-    a.href=href;
-    a.addEventListener("click",function(){
-      var pos=a.getAttribute("data-pos")||"demo_paramo_checkout";
-      var p={content_name:"Máquina de Clientes con IA",button_position:pos,value:12,currency:"USD",utm_content:utms.utm_content||"direct"};
-      if(typeof window.fbq==="function")fbq("trackCustom","CTA_Click",p,{eventID:window.mciaEid("cta_paramo")});
-      if(typeof window.gtag==="function")gtag("event","cta_click",Object.assign({send_to:"G-YBEZRSXCGY"},p));
-      if(typeof window.clarity==="function")clarity("event","CTA_Click");
-      try{
-        var cu=navigator.userAgent;
-        fetch("https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({evento:"clique_comprar",utm_source:(utms.utm_source||"").slice(0,100)||null,utm_content:(utms.utm_content||"").slice(0,150)||null,sck:(utms.sck||"").slice(0,100)||null,tem_fbclid:Boolean(utms.fbclid||q.has("fbclid")),aparelho:/Android/i.test(cu)?"android":/iPhone|iPad/i.test(cu)?"ios":"desktop"})}).catch(function(){});
-      }catch(e){}
+  document.querySelectorAll(".demo-strip-back").forEach(function(a){
+    window.MCIA_TRACK.bindInternalLink(a);
+  });
+  document.querySelectorAll("[data-checkout]").forEach(function(a, idx){
+    window.MCIA_TRACK.bindCheckoutLink(a, {
+      targetUrl: CHECKOUT,
+      position: a.getAttribute("data-pos") || ("demo_paramo_" + idx),
+      fireInitiateCheckout: false,
+      productName: "Máquina de Clientes con IA",
+      value: 12,
+      currency: "USD"
     });
   });
 })();

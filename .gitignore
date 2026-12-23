@@ -9,5 +9,11 @@ criativos-muse/
 criativos-remarketing/
 organico-viral/
 remotion-cinema/
+esteira-followup-30dias/
+supabase-webhook/
+tests-local/
+ferramentas-github/
+*.bak
+*.log
 *.env
 .env.*

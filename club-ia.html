@@ -19,51 +19,16 @@ window.MCIA_CLUB_CFG = {
   value: 19,
   currency: "USD"
 };
-window.mciaEid=function(p){return(p||"ev")+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);};
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1139251765610400');
-fbq('track','PageView',{},{eventID:window.mciaEid('pv_club')});
-fbq('trackCustom','ClubIA_View',{content_name:window.MCIA_CLUB_CFG.productName,value:19,currency:'USD'},{eventID:window.mciaEid('club')});
-
-window.dataLayer=window.dataLayer||[];
-window.gtag=function(){dataLayer.push(arguments);};
-gtag('js',new Date());
-gtag('set','linker',{domains:['maquinadeclientes.github.io','pay.hotmart.com']});
-gtag('config','G-YBEZRSXCGY');
-gtag('config','AW-17435559267');
-gtag('event','club_view',{send_to:'G-YBEZRSXCGY',content_name:'Club Laboratorio de Demos IA',value:19,currency:'USD'});
-
-window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
-clarity('set','funnel_step','club_ia_19');
-clarity('event','ClubIA_View');
-
-(function(){
-  var utms={}, cq=new URLSearchParams(location.search);
-  try{var ls=JSON.parse(localStorage.getItem('mcia_utms_v2')||'{}');if(ls&&ls.exp>Date.now()&&ls.data)utms=Object.assign({},ls.data);}catch(e){}
-  ['utm_source','utm_campaign','utm_content','sck','src'].forEach(function(k){var v=cq.get(k);if(v)utms[k]=v;});
-  try{
-    var cu=navigator.userAgent;
-    fetch('https://hukhmpftivtweugztsqa.supabase.co/rest/v1/eventos_lp',{
-      method:'POST',keepalive:true,
-      headers:{apikey:'sb_publishable_4iIx_sAZNl7gH2uTugNbPg_xcVDjSjO','Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({evento:'club_19_vista',utm_source:(utms.utm_source||utms.src||'').slice(0,100)||null,utm_content:(utms.utm_content||'').slice(0,150)||null,sck:(utms.sck||'').slice(0,100)||null,tem_fbclid:Boolean(utms.fbclid||cq.has('fbclid')),aparelho:/Android/i.test(cu)?'android':/iPhone|iPad/i.test(cu)?'ios':'desktop'})
-    }).catch(function(){});
-  }catch(e){}
-  var s2=false;
-  function loadS2(){
-    if(s2)return; s2=true;
-    var h=document.head||document.getElementsByTagName('head')[0];
-    var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-YBEZRSXCGY'; h.appendChild(g);
-    var c=document.createElement('script'); c.async=true; c.src='https://www.clarity.ms/tag/ztpa622kx1'; h.appendChild(c);
-  }
-  if(document.readyState==='complete'){setTimeout(loadS2,150);}else{window.addEventListener('load',function(){setTimeout(loadS2,150);},{once:true});}
-  setTimeout(loadS2,900);
-})();
+window.MCIA_PAGE = {
+  metaPixelId: "1139251765610400",
+  productName: window.MCIA_CLUB_CFG.productName,
+  value: 19,
+  currency: "USD",
+  step: "club_ia_19",
+  supaPageEvent: "club_19_vista"
+};
 </script>
+<script src="assets/mcia-tracking.js"></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139251765610400&ev=PageView&noscript=1" alt=""/></noscript>
 <style>
 @font-face{font-family:J;src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -274,18 +239,26 @@ footer{text-align:center;margin-top:24px;font-size:.74rem;color:#7D8290}
 
   var cfg=window.MCIA_CLUB_CFG||{};
   var waMsg='Hola, ya soy alumno de Máquina de Clientes con IA y quiero activar mi membresía del Club Laboratorio de Demos IA (US$19/mes) para recibir las 5 demos nuevas cada mes.';
-  var target = cfg.checkoutUrl
-    ? cfg.checkoutUrl + (location.search ? ((cfg.checkoutUrl.indexOf('?')===-1?'?':'&')+location.search.slice(1)) : '')
+  var rawTarget = cfg.checkoutUrl
+    ? cfg.checkoutUrl
     : ('https://wa.me/' + (cfg.whatsappNumber || '5534992197736') + '?text=' + encodeURIComponent(waMsg));
   ['mainCta','stickyCta'].forEach(function(id){
     var el=document.getElementById(id);
     if(!el)return;
-    el.href=target;
     el.target='_blank';el.rel='noopener';
-    el.addEventListener('click',function(){
-      try{fbq('track','InitiateCheckout',{content_name:cfg.productName,value:19,currency:'USD'},{eventID:window.mciaEid('ic_club')});}catch(e){}
-      try{gtag('event','begin_checkout',{send_to:'G-YBEZRSXCGY',value:19,currency:'USD'});}catch(e){}
-    });
+    if(window.MCIA_TRACK){
+      // InitiateCheckout dispara SOMENTE se destino for checkout real Hotmart (NUNCA em WhatsApp!)
+      window.MCIA_TRACK.bindCheckoutLink(el, {
+        targetUrl: rawTarget,
+        position: 'club_' + id,
+        fireInitiateCheckout: true,
+        productName: cfg.productName,
+        value: 19,
+        currency: 'USD'
+      });
+    } else {
+      el.href=rawTarget;
+    }
   });
 })();
 </script>
